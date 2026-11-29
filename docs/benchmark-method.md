@@ -82,3 +82,9 @@ The recorded profile of the Python implementation includes subprocess waits.
 Native work counters can show work avoided but do not identify native CPU
 hotspots such as decompression versus xdiff. Those remain a follow-up question
 if this architecture becomes competitive.
+
+## Uninstrumented & Stage 3 extensions (`v2` / `v3`, 2026-11-29)
+
+End-to-end speedup ratios against native Git are measured exclusively with `bench/uninstrumented.py` (15 interleaved shuffled repetitions per configuration, one warm-up, stdout discarded to `/dev/null`, no `psutil` sampler or `/usr/bin/time` overhead). Internal stage breakdowns are captured in a separate pass (`--breakdown-output`) outside the ratio timer.
+
+Stage 3 adds `bench/prepare_extended.py` (`results/v3/workloads_extended.json`, 9 workloads including `zlib` at 512 and 1,244 commits plus 256-commit / 16,000-line `deep_persistent` and `deep_rewrite`) and `bench/fair_output.py` (`results/v3/fair_output.json`) comparing equal-byte `--format porcelain` and `--format line-porcelain` outputs against `git blame --porcelain` and `git blame --line-porcelain` after verifying 100% oracle parity via `src.oracle.parse`.

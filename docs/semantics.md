@@ -80,3 +80,9 @@ produce identity summaries without spawning diff. At most the requested number
 of diff tasks run at once. See `docs/benchmark-method.md` for details.
 The early report describes the original forward eager implementation; its
 checkpoint is preserved at commit eb8ff39.
+
+## Standalone C engine (`v2` / `v3`)
+
+`native/pb_blame` preserves the exact boundary algebra and conservative scope checks using run-length interval summaries (`pb_summary_t` in `native/pb_intervals.c`), associative interval composition (`pb_compose`), and parallel binary-tree reduction within each window (`pb_pool.h`).
+
+In `v3` (`--backend native`), repository validation (`pb_git_native.c`) inspects `.git/config`, `.gitattributes`, `shallow`, `info/grafts`, `info/attributes`, `refs/replace`, and `packed-refs`, walks the commit chain in-process via `mmap` packfiles (v2) and loose objects, and validates trees in parallel across worker threads before lazily decompressing only the blobs needed by processed windows. In `sequential` and `windowed` modes, binary NUL detection runs lazily on blobs actually read by executed windows (matching eager vs lazy trade-offs documented above); `full` mode inspects every differing blob in history. Complex revisions, non-v2 packs, alternates, worktree `.git` files, or repository format extensions automatically fall back to `--backend subproc`.

@@ -1,0 +1,101 @@
+[
+  {
+    "name": "zlib_deflate",
+    "kind": "real",
+    "repo": ".bench-workloads/zlib",
+    "revision": "8f5eceefe8b384d7c18813519cb337efef21a0f3",
+    "path": "deflate.c",
+    "selection": "128th commit of zlib initial linear prefix",
+    "commits": 128,
+    "head_lines": 1941,
+    "head_bytes": 70650
+  },
+  {
+    "name": "zlib_inflate",
+    "kind": "real",
+    "repo": ".bench-workloads/zlib",
+    "revision": "8f5eceefe8b384d7c18813519cb337efef21a0f3",
+    "path": "inflate.c",
+    "selection": "128th commit of zlib initial linear prefix",
+    "commits": 128,
+    "head_lines": 1501,
+    "head_bytes": 53123
+  },
+  {
+    "name": "persistent",
+    "kind": "generated",
+    "repo": ".bench-workloads/persistent",
+    "revision": "aa88eaf04f641769fc2affdb764c8d9513cb2f60",
+    "path": "file.txt",
+    "selection": "48 revisions, 12000 lines, 64 local edits/edge",
+    "commits": 48,
+    "head_lines": 12000,
+    "head_bytes": 236416
+  },
+  {
+    "name": "recent_rewrite",
+    "kind": "generated",
+    "repo": ".bench-workloads/recent_rewrite",
+    "revision": "0a963725954b33a007d43c562c67c29fa7283c6f",
+    "path": "file.txt",
+    "selection": "48 revisions, 12000 lines, rewrite at rev 44",
+    "commits": 48,
+    "head_lines": 12000,
+    "head_bytes": 334272
+  },
+  {
+    "name": "zlib_deflate_512",
+    "kind": "real",
+    "repo": ".bench-workloads/zlib",
+    "revision": "a9e14e85415eb326000f352bce3fcb04a125406d",
+    "path": "deflate.c",
+    "selection": "512th commit of zlib initial linear prefix",
+    "commits": 512,
+    "head_lines": 2217,
+    "head_bytes": 82276
+  },
+  {
+    "name": "zlib_deflate_1244",
+    "kind": "real",
+    "repo": ".bench-workloads/zlib",
+    "revision": "a28e8d5acad59823917e4e556a87584a803ac15e",
+    "path": "deflate.c",
+    "selection": "1244th commit (end of zlib initial linear prefix)",
+    "commits": 1244,
+    "head_lines": 2221,
+    "head_bytes": 84522
+  },
+  {
+    "name": "zlib_inflate_1244",
+    "kind": "real",
+    "repo": ".bench-workloads/zlib",
+    "revision": "a28e8d5acad59823917e4e556a87584a803ac15e",
+    "path": "inflate.c",
+    "selection": "1244th commit (end of zlib initial linear prefix)",
+    "commits": 1244,
+    "head_lines": 1440,
+    "head_bytes": 52882
+  },
+  {
+    "name": "deep_persistent",
+    "kind": "generated",
+    "repo": ".bench-workloads/deep_persistent",
+    "revision": "c473cbb547c086f820e213c5760540a5ce1de513",
+    "path": "file.txt",
+    "selection": "256 revisions, 16000 lines, 64 local edits/edge",
+    "commits": 256,
+    "head_lines": 16000,
+    "head_bytes": 318056
+  },
+  {
+    "name": "deep_rewrite",
+    "kind": "generated",
+    "repo": ".bench-workloads/deep_rewrite",
+    "revision": "c16211b9ef5c12ed6fc27013fb85021929f73b36",
+    "path": "file.txt",
+    "selection": "256 revisions, 16000 lines, rewrite at rev 250",
+    "commits": 256,
+    "head_lines": 16000,
+    "head_bytes": 461120
+  }
+]

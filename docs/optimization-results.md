@@ -1,5 +1,7 @@
 # Process-overhead fixes: results (2026-11-29)
 
+> **Update:** All three next steps below—plus in-process `.git` packfile/loose-object I/O, parallel tree validation, and parallel `zlib` decompression—have now been implemented in `native/pb_blame` (`v2` & `v3`), achieving **2.08–11.43×** uninstrumented speedup over native `git blame --line-porcelain`. See [v2-v3-results.md](v2-v3-results.md).
+
 The profile in `profiling-observations.md` showed 273 Git subprocess launches per
 zlib `deflate.c` query, with most time spent waiting on them. This change removes
 almost all of them. Measured on a different machine (Apple Silicon, macOS 26) from

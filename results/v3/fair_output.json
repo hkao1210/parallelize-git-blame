@@ -1,0 +1,722 @@
+[
+  {
+    "workload": "zlib_deflate",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 737210,
+    "median_seconds": 0.016666666000674013,
+    "min_seconds": 0.016314917000272544,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.6491550260045872
+  },
+  {
+    "workload": "zlib_deflate",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 182901,
+    "median_seconds": 0.010819250001077307,
+    "min_seconds": 0.010627083998770104,
+    "vs_git_line_porcelain": 1.5404640801362812,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "zlib_deflate",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 735958,
+    "median_seconds": 0.005737374998716405,
+    "min_seconds": 0.005515290999028366,
+    "vs_git_line_porcelain": 2.9049288227460757,
+    "vs_git_porcelain": 1.8857491454712034
+  },
+  {
+    "workload": "zlib_deflate",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 735958,
+    "median_seconds": 0.006210375000591739,
+    "min_seconds": 0.0059453750000102445,
+    "vs_git_line_porcelain": 2.683681098015172,
+    "vs_git_porcelain": 1.742125072970058
+  },
+  {
+    "workload": "zlib_deflate",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 181649,
+    "median_seconds": 0.005786084000646952,
+    "min_seconds": 0.005489166000188561,
+    "vs_git_line_porcelain": 2.8804742549210287,
+    "vs_git_porcelain": 1.8698743398588042
+  },
+  {
+    "workload": "zlib_deflate",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 181649,
+    "median_seconds": 0.006140374998722109,
+    "min_seconds": 0.005817874998683692,
+    "vs_git_line_porcelain": 2.71427494316594,
+    "vs_git_porcelain": 1.7619852213144853
+  },
+  {
+    "workload": "zlib_deflate",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 104443,
+    "median_seconds": 0.005550915999265271,
+    "min_seconds": 0.00531924999995681,
+    "vs_git_line_porcelain": 3.002507334443548,
+    "vs_git_porcelain": 1.949092726769665
+  },
+  {
+    "workload": "zlib_deflate",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 104447,
+    "median_seconds": 0.005995166999127832,
+    "min_seconds": 0.005744250000134343,
+    "vs_git_line_porcelain": 2.780016970853131,
+    "vs_git_porcelain": 1.804661989007358
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 588298,
+    "median_seconds": 0.013601457998447586,
+    "min_seconds": 0.013350125000215485,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.6740116390154005
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 139208,
+    "median_seconds": 0.009167540998532786,
+    "min_seconds": 0.008978166999440873,
+    "vs_git_line_porcelain": 1.4836539046429598,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 587680,
+    "median_seconds": 0.004862249999860069,
+    "min_seconds": 0.004649000000426895,
+    "vs_git_line_porcelain": 2.7973588356910946,
+    "vs_git_porcelain": 1.885452413758367
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 587680,
+    "median_seconds": 0.005116042000736343,
+    "min_seconds": 0.004929208000248764,
+    "vs_git_line_porcelain": 2.658589979615092,
+    "vs_git_porcelain": 1.791920589630288
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 138590,
+    "median_seconds": 0.0049270839990640525,
+    "min_seconds": 0.004641833000277984,
+    "vs_git_line_porcelain": 2.760549241910898,
+    "vs_git_porcelain": 1.8606423191230856
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 138590,
+    "median_seconds": 0.005214333001276827,
+    "min_seconds": 0.00479112500033807,
+    "vs_git_line_porcelain": 2.608475138645156,
+    "vs_git_porcelain": 1.7581426035291459
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 80754,
+    "median_seconds": 0.0047922079993441,
+    "min_seconds": 0.0045088330007274635,
+    "vs_git_line_porcelain": 2.83824450030324,
+    "vs_git_porcelain": 1.9130098275758332
+  },
+  {
+    "workload": "zlib_inflate",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 80758,
+    "median_seconds": 0.005076166999060661,
+    "min_seconds": 0.004859041000599973,
+    "vs_git_line_porcelain": 2.6794740994463977,
+    "vs_git_porcelain": 1.8059967294671806
+  },
+  {
+    "workload": "persistent",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 3919324,
+    "median_seconds": 0.04696091700134275,
+    "min_seconds": 0.04649816699929943,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.3242288262722931
+  },
+  {
+    "workload": "persistent",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 876496,
+    "median_seconds": 0.015226083000015933,
+    "min_seconds": 0.015008292000857182,
+    "vs_git_line_porcelain": 3.0842414954189867,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "persistent",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 3919132,
+    "median_seconds": 0.007082292000632151,
+    "min_seconds": 0.0068619590001617325,
+    "vs_git_line_porcelain": 6.630751315697109,
+    "vs_git_porcelain": 2.149880716391937
+  },
+  {
+    "workload": "persistent",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 3919132,
+    "median_seconds": 0.007345166999584762,
+    "min_seconds": 0.007062624999889522,
+    "vs_git_line_porcelain": 6.393444424612476,
+    "vs_git_porcelain": 2.0729389816292394
+  },
+  {
+    "workload": "persistent",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 876304,
+    "median_seconds": 0.006852291999166482,
+    "min_seconds": 0.006515707998914877,
+    "vs_git_line_porcelain": 6.853315212932419,
+    "vs_git_porcelain": 2.2220423475631286
+  },
+  {
+    "workload": "persistent",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 876304,
+    "median_seconds": 0.007055207999655977,
+    "min_seconds": 0.006966499999180087,
+    "vs_git_line_porcelain": 6.656205884168495,
+    "vs_git_porcelain": 2.158133821250682
+  },
+  {
+    "workload": "persistent",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 662362,
+    "median_seconds": 0.006569291001142119,
+    "min_seconds": 0.0062919579995650565,
+    "vs_git_line_porcelain": 7.148551798539333,
+    "vs_git_porcelain": 2.3177665591870977
+  },
+  {
+    "workload": "persistent",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 662366,
+    "median_seconds": 0.006831458998931339,
+    "min_seconds": 0.006522124998809886,
+    "vs_git_line_porcelain": 6.874214865183112,
+    "vs_git_porcelain": 2.2288186172818696
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 4476085,
+    "median_seconds": 0.0483271249995596,
+    "min_seconds": 0.047807041000851314,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.2584478592831534
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 961257,
+    "median_seconds": 0.012490042001445545,
+    "min_seconds": 0.012066332999893348,
+    "vs_git_line_porcelain": 3.869252400749847,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 4476068,
+    "median_seconds": 0.007142500000554719,
+    "min_seconds": 0.007004082999628736,
+    "vs_git_line_porcelain": 6.7661358062031915,
+    "vs_git_porcelain": 1.7486933147323083
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 4476068,
+    "median_seconds": 0.005485083000166924,
+    "min_seconds": 0.005187290998946992,
+    "vs_git_line_porcelain": 8.810646073740159,
+    "vs_git_porcelain": 2.277092616659665
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 961240,
+    "median_seconds": 0.006848125000033178,
+    "min_seconds": 0.006663874999503605,
+    "vs_git_line_porcelain": 7.056986401288741,
+    "vs_git_porcelain": 1.8238630284033999
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 961240,
+    "median_seconds": 0.005222750000029919,
+    "min_seconds": 0.004907167000055779,
+    "vs_git_line_porcelain": 9.25319515567139,
+    "vs_git_porcelain": 2.3914684795125165
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 662362,
+    "median_seconds": 0.006757041999662761,
+    "min_seconds": 0.006456291999711539,
+    "vs_git_line_porcelain": 7.152112566707677,
+    "vs_git_porcelain": 1.8484481822177388
+  },
+  {
+    "workload": "recent_rewrite",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 662364,
+    "median_seconds": 0.005093833000501036,
+    "min_seconds": 0.0048147919987968635,
+    "vs_git_line_porcelain": 9.48737914941579,
+    "vs_git_porcelain": 2.451992831374136
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 871562,
+    "median_seconds": 0.024237290999735706,
+    "min_seconds": 0.02391104199887195,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.706653850068759
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 221183,
+    "median_seconds": 0.017127375000200118,
+    "min_seconds": 0.016789082999821403,
+    "vs_git_line_porcelain": 1.4151200052227801,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 869945,
+    "median_seconds": 0.009984040998460841,
+    "min_seconds": 0.009615375000066706,
+    "vs_git_line_porcelain": 2.4276033124735936,
+    "vs_git_porcelain": 1.7154752271991378
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 869945,
+    "median_seconds": 0.010803749999467982,
+    "min_seconds": 0.0103914999999688,
+    "vs_git_line_porcelain": 2.2434146477777848,
+    "vs_git_porcelain": 1.5853175981528207
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 219566,
+    "median_seconds": 0.009886957999697188,
+    "min_seconds": 0.00971929099978297,
+    "vs_git_line_porcelain": 2.4514406757344402,
+    "vs_git_porcelain": 1.7323199917229026
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 219566,
+    "median_seconds": 0.010670291998394532,
+    "min_seconds": 0.010369334000642993,
+    "vs_git_line_porcelain": 2.2714740143364853,
+    "vs_git_porcelain": 1.6051458575620168
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 119565,
+    "median_seconds": 0.009690749999208492,
+    "min_seconds": 0.009445415998925455,
+    "vs_git_line_porcelain": 2.501074839585721,
+    "vs_git_porcelain": 1.7673941647033535
+  },
+  {
+    "workload": "zlib_deflate_512",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 119569,
+    "median_seconds": 0.010524332999921171,
+    "min_seconds": 0.010029082999608363,
+    "vs_git_line_porcelain": 2.3029764451502293,
+    "vs_git_porcelain": 1.6274071715830738
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 891695,
+    "median_seconds": 0.031104624998988584,
+    "min_seconds": 0.030752667000342626,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.7743904644308461
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 230657,
+    "median_seconds": 0.024087124998914078,
+    "min_seconds": 0.02368866600045294,
+    "vs_git_line_porcelain": 1.291338214933948,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 890160,
+    "median_seconds": 0.015615207999871927,
+    "min_seconds": 0.015217749998555519,
+    "vs_git_line_porcelain": 1.9919443275583455,
+    "vs_git_porcelain": 1.5425426929382968
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 890160,
+    "median_seconds": 0.016374790999179822,
+    "min_seconds": 0.015750625001601293,
+    "vs_git_line_porcelain": 1.8995433285558605,
+    "vs_git_porcelain": 1.4709882404068881
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 229122,
+    "median_seconds": 0.015602125000441447,
+    "min_seconds": 0.015211750000162283,
+    "vs_git_line_porcelain": 1.9936146517290758,
+    "vs_git_porcelain": 1.5438361760486188
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 229122,
+    "median_seconds": 0.016356874999473803,
+    "min_seconds": 0.015806416000486934,
+    "vs_git_line_porcelain": 1.901623934889104,
+    "vs_git_porcelain": 1.4725994421115864
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 119801,
+    "median_seconds": 0.01527712499955669,
+    "min_seconds": 0.014745542001037393,
+    "vs_git_line_porcelain": 2.0360260847437703,
+    "vs_git_porcelain": 1.5766791853580457
+  },
+  {
+    "workload": "zlib_deflate_1244",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 119805,
+    "median_seconds": 0.01599062499917636,
+    "min_seconds": 0.015466167000340647,
+    "vs_git_line_porcelain": 1.9451788157492724,
+    "vs_git_porcelain": 1.5063279265291223
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 575070,
+    "median_seconds": 0.024133459000950097,
+    "min_seconds": 0.02381887500087032,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.826817158700041
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 150617,
+    "median_seconds": 0.01995395800076949,
+    "min_seconds": 0.01940795899827208,
+    "vs_git_line_porcelain": 1.2094572415166671,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 574120,
+    "median_seconds": 0.013447375000396278,
+    "min_seconds": 0.012740415999360266,
+    "vs_git_line_porcelain": 1.7946594781687069,
+    "vs_git_porcelain": 1.4838552505735485
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 574120,
+    "median_seconds": 0.013915833000282873,
+    "min_seconds": 0.013468334000208415,
+    "vs_git_line_porcelain": 1.7342446550242105,
+    "vs_git_porcelain": 1.4339032381578505
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 149667,
+    "median_seconds": 0.013312540999322664,
+    "min_seconds": 0.013050249999650987,
+    "vs_git_line_porcelain": 1.8128364075782375,
+    "vs_git_porcelain": 1.4988842477018278
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 149667,
+    "median_seconds": 0.014082083000175771,
+    "min_seconds": 0.01386395800000173,
+    "vs_git_line_porcelain": 1.7137705409525612,
+    "vs_git_porcelain": 1.4169748893342289
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 77536,
+    "median_seconds": 0.012955959000464645,
+    "min_seconds": 0.012481541998567991,
+    "vs_git_line_porcelain": 1.8627304238987317,
+    "vs_git_porcelain": 1.5401374765120723
+  },
+  {
+    "workload": "zlib_inflate_1244",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 77540,
+    "median_seconds": 0.013584667000031914,
+    "min_seconds": 0.013115249999827938,
+    "vs_git_line_porcelain": 1.7765219420463823,
+    "vs_git_porcelain": 1.4688588244910687
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 5561538,
+    "median_seconds": 0.11655870899994625,
+    "min_seconds": 0.11554824999984703,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.618134849111678
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 1236082,
+    "median_seconds": 0.07204900000033376,
+    "min_seconds": 0.0707835419998446,
+    "vs_git_line_porcelain": 1.617769975980323,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 5560916,
+    "median_seconds": 0.03205091600102605,
+    "min_seconds": 0.03103791600005934,
+    "vs_git_line_porcelain": 3.6366732543998066,
+    "vs_git_porcelain": 2.2479544733768995
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 5560916,
+    "median_seconds": 0.03275983400089899,
+    "min_seconds": 0.03176408299987088,
+    "vs_git_line_porcelain": 3.5579761789008963,
+    "vs_git_porcelain": 2.19930906848785
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 1235460,
+    "median_seconds": 0.030915042001652182,
+    "min_seconds": 0.030061416000535246,
+    "vs_git_line_porcelain": 3.7702911415652305,
+    "vs_git_porcelain": 2.33054834589852
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 1235460,
+    "median_seconds": 0.032446916000480996,
+    "min_seconds": 0.031601083999703405,
+    "vs_git_line_porcelain": 3.5922892948660627,
+    "vs_git_porcelain": 2.22051920124753
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 890366,
+    "median_seconds": 0.030769334000069648,
+    "min_seconds": 0.030058542000915622,
+    "vs_git_line_porcelain": 3.788145333262085,
+    "vs_git_porcelain": 2.341584643989066
+  },
+  {
+    "workload": "deep_persistent",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 890370,
+    "median_seconds": 0.031524374999207794,
+    "min_seconds": 0.02984637499866949,
+    "vs_git_line_porcelain": 3.697415381046424,
+    "vs_git_porcelain": 2.285501298666329
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "git_line_porcelain",
+    "runs": 15,
+    "output_bytes": 6006945,
+    "median_seconds": 0.062189166999814915,
+    "min_seconds": 0.06181920800008811,
+    "vs_git_line_porcelain": 1.0,
+    "vs_git_porcelain": 0.23439707754792227
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "git_porcelain",
+    "runs": 15,
+    "output_bytes": 1304709,
+    "median_seconds": 0.014576958999896306,
+    "min_seconds": 0.014131083999018301,
+    "vs_git_line_porcelain": 4.266264795027365,
+    "vs_git_porcelain": 1.0
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "v3_full_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 6006920,
+    "median_seconds": 0.03056670800106076,
+    "min_seconds": 0.03010720800011768,
+    "vs_git_line_porcelain": 2.034539244384994,
+    "vs_git_porcelain": 0.47689005304040066
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "v3_win_8_line_porcelain",
+    "runs": 15,
+    "output_bytes": 6006920,
+    "median_seconds": 0.006313874999250402,
+    "min_seconds": 0.005987249998725019,
+    "vs_git_line_porcelain": 9.84960377061601,
+    "vs_git_porcelain": 2.3087183388373886
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "v3_full_8_porcelain",
+    "runs": 15,
+    "output_bytes": 1304684,
+    "median_seconds": 0.03040441699886287,
+    "min_seconds": 0.02952658399954089,
+    "vs_git_line_porcelain": 2.0453990945506635,
+    "vs_git_porcelain": 0.47943557018184185
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "v3_win_8_porcelain",
+    "runs": 15,
+    "output_bytes": 1304684,
+    "median_seconds": 0.006119374998888816,
+    "min_seconds": 0.005879041000298457,
+    "vs_git_line_porcelain": 10.16266645059463,
+    "vs_git_porcelain": 2.382099316113697
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "v3_full_8_json",
+    "runs": 15,
+    "output_bytes": 890366,
+    "median_seconds": 0.029975415998706012,
+    "min_seconds": 0.029437125000185915,
+    "vs_git_line_porcelain": 2.074672358258498,
+    "vs_git_porcelain": 0.48629713764524796
+  },
+  {
+    "workload": "deep_rewrite",
+    "configuration": "v3_win_8_json",
+    "runs": 15,
+    "output_bytes": 890367,
+    "median_seconds": 0.00593841599948064,
+    "min_seconds": 0.005535084001166979,
+    "vs_git_line_porcelain": 10.47234936138759,
+    "vs_git_porcelain": 2.4546880853701007
+  }
+]
