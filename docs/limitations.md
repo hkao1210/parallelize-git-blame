@@ -4,8 +4,10 @@ The performance prototype has bounded independent Git diff workers and disjoint
 backward windows. Dense composition is sequential; no parallel composition tree
 or compact interval representation has been implemented. Python blob caching is
 per invocation, eager, and unbounded with history size. Speculative windows save
-diff work, not the full-history validation or initial object reads. Whole-tree
-inspection and per-blob subprocess startup can dominate the cost.
+diff work, not the full-history validation or initial object reads. Since
+2026-11-29 diffs run in-process and history/blob reads use one Git process each;
+the remaining cost is Python startup and GIL-bound dense summary construction
+(see optimization-results.md), which threads cannot parallelize.
 
 Only complete linear histories with a regular target present in every nonempty
 tree are accepted. This excludes many real files created later in a project's

@@ -87,6 +87,31 @@ class Correctness(unittest.TestCase):
             self.assertEqual(actual, expected)
             self.assertEqual(stats['unprocessed_edges'], 0)
 
+    def test_xdiff_matches_git_diff(self):
+        # Code-like lines (indentation, blank lines, braces) make the indent
+        # heuristic slide hunks; a shared multi-KiB tail exercises the ported
+        # trim_common_tail block logic, including CR and missing final LF.
+        from src.diff_map import git_hunks
+        from src.xdiff import hunks
+        rng = random.Random(4242)
+        pool = [b'', b'{', b'}', b'    x = 1;', b'\tif (y) {', b'\t\treturn z;', b'\t}', b'a\r', b'// c']
+        tail = b''.join(b'tail %d\n' % i for i in range(rng.randrange(300, 600)))
+        versions = []
+        content = [rng.choice(pool) for _ in range(40)]
+        for _ in range(25):
+            for _ in range(rng.randrange(1, 4)):
+                pos = rng.randrange(len(content) + 1)
+                content[pos:pos + rng.randrange(4)] = [rng.choice(pool) for _ in range(rng.randrange(5))]
+            body = b'\n'.join(content) + b'\n' + tail
+            versions.append(body if rng.random() < .8 else body.rstrip(b'\n'))
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            commits = create(repo, versions)
+            for i in range(1, len(commits)):
+                with self.subTest(edge=i):
+                    self.assertEqual(hunks(versions[i-1], versions[i]),
+                                     git_hunks(repo, commits[i-1], commits[i], 'file.txt')[0])
+
     def test_reject_rename_source(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)

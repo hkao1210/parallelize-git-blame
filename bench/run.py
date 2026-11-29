@@ -16,7 +16,7 @@ import tempfile
 import threading
 import time
 import psutil
-from src.history import git, git_environment
+from src.history import GIT, git, git_environment
 from src.oracle import blame, parse
 
 OUT = Path('results/performance')
@@ -94,10 +94,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--repeats', type=int, default=10)
     parser.add_argument('--workloads', default=str(OUT/'workloads.json'))
+    parser.add_argument('--output', default=str(OUT))
     args = parser.parse_args()
+    out = Path(args.output)
+    out.mkdir(parents=True, exist_ok=True)
     workloads = json.loads(Path(args.workloads).read_text())
     configurations = [('native', 1), ('sequential', 1)] + [(mode, n) for mode in ('full', 'windowed') for n in (1,2,4,8)]
-    metadata = {'git': git('.', '--version').decode().strip(), 'python': sys.version,
+    metadata = {'git': git('.', '--version').decode().strip(), 'git_executable': GIT, 'python': sys.version,
                 'platform': platform.platform(), 'logical_cpus': os.cpu_count(),
                 'cpu': subprocess.check_output(['sysctl', '-n', 'machdep.cpu.brand_string'], text=True).strip(),
                 'cache_policy': 'one unmeasured warm-up per configuration; no cache flushing; OS cache uncontrolled thereafter',
@@ -106,16 +109,16 @@ def main():
                 'cpu_time': 'RUSAGE_CHILDREN user+system delta, includes waited descendant processes',
                 'bytes': 'blob_bytes: unique blob payloads returned to Python, not physical disk I/O; diff_input_bytes: logical pair payloads (repeats counted); native unknown',
                 'source_sha256': {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for folder in ('src','bench') for p in Path(folder).glob('*.py')}}
-    (OUT/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    (out/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     rows = []
-    with (OUT/'raw.jsonl').open('w') as raw:
+    with (out/'raw.jsonl').open('w') as raw:
         for workload in workloads:
             repo, revision, path = [workload[x] for x in ('repo','revision','path')]
             expected = [list(x) for x in blame(repo, revision, path)]
-            (OUT/(workload['name']+'-oracle.json')).write_text(json.dumps(expected)+'\n')
+            (out/(workload['name']+'-oracle.json')).write_text(json.dumps(expected)+'\n')
             def command(mode, workers):
                 if mode == 'native':
-                    return ['git', '-c', 'core.attributesFile='+os.devnull, '-C', repo, 'blame', '--line-porcelain', revision, '--', path]
+                    return [GIT, '-c', 'core.attributesFile='+os.devnull, '-C', repo, 'blame', '--line-porcelain', revision, '--', path]
                 return [sys.executable, '-m', 'bench.worker', repo, revision, path, '--mode', mode, '--workers', str(workers)]
             for mode, workers in configurations:
                 output = subprocess.check_output(command(mode, workers), env=git_environment())
@@ -139,13 +142,13 @@ def main():
                     raw.write(json.dumps(row)+'\n'); raw.flush()
                     rows.append(row)
                     if not row['correct']:
-                        (OUT/'mismatch.json').write_text(json.dumps({'row': row,'actual': actual,'expected':expected}))
+                        (out/'mismatch.json').write_text(json.dumps({'row': row,'actual': actual,'expected':expected}))
                         raise AssertionError('benchmark correctness failure')
                 print(f'{workload["name"]}: repeat {repeat+1}/{args.repeats}', flush=True)
     summary = summarize(rows)
-    (OUT/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     import csv
-    with (OUT/'summary.csv').open('w') as file:
+    with (out/'summary.csv').open('w') as file:
         writer = csv.DictWriter(file, fieldnames=list(summary[0])); writer.writeheader(); writer.writerows(summary)
 
 if __name__ == '__main__':

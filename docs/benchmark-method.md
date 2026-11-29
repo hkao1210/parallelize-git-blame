@@ -25,8 +25,8 @@ rejected, so creation in many real repositories remains unsupported.
 Native `git -c core.attributesFile=/dev/null -C REPO blame --line-porcelain SHA -- PATH`;
 custom demand-driven sequential; full edge processing with 1/2/4/8 workers;
 and disjoint backward windows starting at 8 revisions with 1/2/4/8 workers.
-Workers are Python coordinator threads launching independent CPU-running Git
-processes. Python dense summary construction and composition are sequential/GIL
+Workers are Python threads. Originally each launched an independent Git diff
+process; since 2026-11-29 each calls in-process xdiff, which releases the GIL. Python dense summary construction and composition are sequential/GIL
 bound; this is **not** a parallel composition-tree implementation.
 
 The full mode computes all differing-blob edge diffs, even if origins could be

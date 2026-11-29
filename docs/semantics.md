@@ -44,9 +44,10 @@ absorption. These tests verify the algebra, not Git matching correctness.
 
 Changed child ranges receive terminal origins immediately. Reintroduced text
 never searches for earlier equal text, so deletion followed by reinsertion does
-not reconnect an old origin. Adjacent matching uses Git diff with Myers,
+not reconnect an old origin. Adjacent matching uses Git's xdiff with Myers,
 indent heuristic enabled, zero context, zero inter-hunk context, and no external
-diff/textconv/rename processing. Unchanged ranges become index mappings. Hunk
+diff/textconv/rename processing (in-process since 2026-11-29, including Git's
+zero-context common-tail trimming; `PARALLEL_BLAME_DIFF=git` uses `git diff`). Unchanged ranges become index mappings. Hunk
 coordinates with zero-length ranges have special insertion/deletion semantics.
 Lines split on LF only; missing final newline is left to Git's diff semantics.
 
@@ -76,6 +77,6 @@ entries are terminal. Full mode intentionally processes every edge; windowed
 mode checks only at disjoint geometric window boundaries. All modes still
 validate the full history and eagerly cache unique blobs. Unchanged blob IDs
 produce identity summaries without spawning diff. At most the requested number
-of Git diff processes run at once. See `docs/benchmark-method.md` for details.
+of diff tasks run at once. See `docs/benchmark-method.md` for details.
 The early report describes the original forward eager implementation; its
 checkpoint is preserved at commit eb8ff39.

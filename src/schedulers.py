@@ -1,9 +1,9 @@
-"""Bounded independent Git processes; dense composition stays sequential."""
+"""Bounded parallel diff workers; dense composition stays sequential."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from time import perf_counter
-from .history import discover, lines
-from .diff_map import edge
+from .history import discover, line_count
+from .diff_map import BACKEND, edge
 from .provenance import Origin, compose, identity
 
 def sequential(repo, revision, path):
@@ -17,25 +17,26 @@ def run(repo, revision, path, mode='sequential', workers=1, window=8):
     if mode == 'sequential' and workers != 1:
         raise ValueError('sequential requires one worker')
     start = perf_counter()
-    stats = dict(mode=mode, workers=workers, initial_window=window, diffs=0,
+    stats = dict(mode=mode, diff_backend=BACKEND, workers=workers, initial_window=window, diffs=0,
                  identity_edges=0, duplicate_diffs=0, diff_input_bytes=0,
                  patch_bytes=0, diff_task_seconds=0.0, summary_task_seconds=0.0,
                  edge_stage_seconds=0.0, compose_seconds=0.0, windows=0)
     commits, blobs = discover(repo, revision, path, stats)
-    summary = identity(len(lines(blobs[-1][1])))
+    summary = identity(line_count(blobs[-1][1]))
     tip = len(commits)-1
     width = 1 if mode == 'sequential' else (window if mode == 'windowed' else tip)
 
     def compute(index):
         details = {}
         if blobs[index-1][0] == blobs[index][0]:
-            return identity(len(lines(blobs[index][1]))), details
+            return identity(line_count(blobs[index][1])), details
         mapping = edge(repo, commits[index-1], commits[index], path,
                        blobs[index-1][1], blobs[index][1], details)
         return mapping, details
 
-    # Threads coordinate real CPU-running Git child processes. Python summary
-    # construction/composition is still GIL-bound and not claimed CPU-parallel.
+    # The xdiff call releases the GIL, so diffs run CPU-parallel across threads
+    # (with the git backend, threads coordinate child processes). Hunk-to-summary
+    # construction and composition remain GIL-bound Python.
     context = ThreadPoolExecutor(max_workers=workers) if workers > 1 else nullcontext(None)
     with context as pool:
         while tip > 0 and (mode == 'full' or any(isinstance(x, int) for x in summary)):
@@ -53,8 +54,9 @@ def run(repo, revision, path, mode='sequential', workers=1, window=8):
             stats['edge_stage_seconds'] += perf_counter()-stage
             stage = perf_counter()
             for mapping, details in mappings:
-                summary = compose(mapping, summary)
+                # Identity edges (unchanged blob) skip compose: it would return summary.
                 if details:
+                    summary = compose(mapping, summary)
                     stats['diffs'] += 1
                     stats['diff_task_seconds'] += details['diff_seconds']
                     stats['summary_task_seconds'] += details['summary_seconds']
