@@ -1,0 +1,206 @@
+[
+  {
+    "workload": "zlibCG_HEAD_deflate",
+    "build": "stock",
+    "threads": null,
+    "runs": 15,
+    "median_ms": 31.64004103746265,
+    "min_ms": 30.904000042937696,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "zlibCG_HEAD_deflate",
+    "build": "patched",
+    "threads": 1,
+    "runs": 15,
+    "median_ms": 32.06825000233948,
+    "min_ms": 30.935583054088056,
+    "speedup_vs_stock": 0.9866469494018042,
+    "counters": null
+  },
+  {
+    "workload": "zlibCG_HEAD_deflate",
+    "build": "patched",
+    "threads": 2,
+    "runs": 15,
+    "median_ms": 21.253750077448785,
+    "min_ms": 20.68125002551824,
+    "speedup_vs_stock": 1.4886803939147757,
+    "counters": {
+      "submitted": 163,
+      "hit": 156,
+      "waited": 7,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_deflate",
+    "build": "patched",
+    "threads": 4,
+    "runs": 15,
+    "median_ms": 21.196833928115666,
+    "min_ms": 20.422999979928136,
+    "speedup_vs_stock": 1.4926776869018643,
+    "counters": {
+      "submitted": 163,
+      "hit": 163,
+      "waited": 0,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_deflate",
+    "build": "patched",
+    "threads": 8,
+    "runs": 15,
+    "median_ms": 21.30983304232359,
+    "min_ms": 20.29108302667737,
+    "speedup_vs_stock": 1.4847625025790758,
+    "counters": {
+      "submitted": 163,
+      "hit": 163,
+      "waited": 0,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_inflate",
+    "build": "stock",
+    "threads": null,
+    "runs": 15,
+    "median_ms": 21.75004198215902,
+    "min_ms": 21.389749948866665,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "zlibCG_HEAD_inflate",
+    "build": "patched",
+    "threads": 1,
+    "runs": 15,
+    "median_ms": 21.938374964520335,
+    "min_ms": 21.49866707623005,
+    "speedup_vs_stock": 0.9914153631403467,
+    "counters": null
+  },
+  {
+    "workload": "zlibCG_HEAD_inflate",
+    "build": "patched",
+    "threads": 2,
+    "runs": 15,
+    "median_ms": 15.654125018045306,
+    "min_ms": 15.001124935224652,
+    "speedup_vs_stock": 1.3894128197575168,
+    "counters": {
+      "submitted": 93,
+      "hit": 89,
+      "waited": 4,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_inflate",
+    "build": "patched",
+    "threads": 4,
+    "runs": 15,
+    "median_ms": 15.69737505633384,
+    "min_ms": 15.340166981332004,
+    "speedup_vs_stock": 1.385584653746484,
+    "counters": {
+      "submitted": 93,
+      "hit": 93,
+      "waited": 0,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_inflate",
+    "build": "patched",
+    "threads": 8,
+    "runs": 15,
+    "median_ms": 16.084000002592802,
+    "min_ms": 15.543917077593505,
+    "speedup_vs_stock": 1.3522781633084326,
+    "counters": {
+      "submitted": 93,
+      "hit": 93,
+      "waited": 0,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_zlib",
+    "build": "stock",
+    "threads": null,
+    "runs": 15,
+    "median_ms": 44.848292018286884,
+    "min_ms": 43.61699998844415,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "zlibCG_HEAD_zlib",
+    "build": "patched",
+    "threads": 1,
+    "runs": 15,
+    "median_ms": 44.81574997771531,
+    "min_ms": 43.70495898183435,
+    "speedup_vs_stock": 1.0007261295546266,
+    "counters": null
+  },
+  {
+    "workload": "zlibCG_HEAD_zlib",
+    "build": "patched",
+    "threads": 2,
+    "runs": 15,
+    "median_ms": 25.968958041630685,
+    "min_ms": 25.21504194010049,
+    "speedup_vs_stock": 1.7269962062548234,
+    "counters": {
+      "submitted": 211,
+      "hit": 190,
+      "waited": 21,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_zlib",
+    "build": "patched",
+    "threads": 4,
+    "runs": 15,
+    "median_ms": 25.570709025487304,
+    "min_ms": 24.65733396820724,
+    "speedup_vs_stock": 1.7538931741620805,
+    "counters": {
+      "submitted": 211,
+      "hit": 211,
+      "waited": 0,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlibCG_HEAD_zlib",
+    "build": "patched",
+    "threads": 8,
+    "runs": 15,
+    "median_ms": 25.92124999500811,
+    "min_ms": 25.436124997213483,
+    "speedup_vs_stock": 1.7301747418401399,
+    "counters": {
+      "submitted": 211,
+      "hit": 211,
+      "waited": 0,
+      "stolen": 0,
+      "missed": 0
+    }
+  }
+]

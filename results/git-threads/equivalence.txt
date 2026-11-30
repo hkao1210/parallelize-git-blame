@@ -1,0 +1,1 @@
+compared 161 blames: 0 mismatches, 0 where stock itself failed

@@ -613,44 +613,74 @@ int main(int argc, char **argv)
             return 1;
         }
 
-        for (size_t s = 0; s < acc.count; s++) {
-            const pb_seg_t *seg = &acc.segs[s];
-            int32_t c_idx = (seg->commit_idx < 0) ? 0 : seg->commit_idx;
+        /*
+         * git blame emits one group per coalesced blame entry: a maximal run of
+         * final lines from one commit whose original line numbers are
+         * consecutive (blame_coalesce). Each group's first header line carries
+         * the group's line count; commit metadata follows the first header
+         * that mentions a commit (porcelain) or every header (line-porcelain).
+         */
+        size_t s = 0;
+        while (s < acc.count) {
+            const pb_seg_t *head_seg = &acc.segs[s];
+            int32_t c_idx = (head_seg->commit_idx < 0) ? 0 : head_seg->commit_idx;
+            int32_t next_orig = ((head_seg->commit_idx < 0) ? head_seg->src_start + 1 : head_seg->src_start)
+                                + head_seg->len;
+            int32_t group_lines = head_seg->len;
+            size_t group_end = s + 1;
+            while (group_end < acc.count) {
+                const pb_seg_t *g = &acc.segs[group_end];
+                int32_t g_commit = (g->commit_idx < 0) ? 0 : g->commit_idx;
+                int32_t g_orig = (g->commit_idx < 0) ? g->src_start + 1 : g->src_start;
+                if (g_commit != c_idx || g_orig != next_orig)
+                    break;
+                group_lines += g->len;
+                next_orig += g->len;
+                group_end++;
+            }
+
             const char *commit_hex = hist.commits[c_idx];
             size_t hex_len = strlen(commit_hex);
             const pb_commit_meta_t *cm = &meta[c_idx];
-            int32_t orig_base = (seg->commit_idx < 0) ? (seg->src_start + 1) : seg->src_start;
-            int32_t final_base = seg->out_start + 1;
+            int group_started = 0;
 
-            for (int32_t k = 0; k < seg->len; k++) {
-                int32_t fline = final_base + k;
-                size_t llen = line_lens[fline - 1];
-                int emit_meta = (fmt == FMT_LINE_PORCELAIN) || !seen_c[c_idx];
-                if (out_ensure(&out, hex_len + 48 + (emit_meta ? cm->meta_len : 0) + llen + 4) < 0) {
-                    free(out.data); free(seen_c); free(line_ptrs); free(line_lens);
-                    pb_commit_meta_free(meta, hist.commit_count);
-                    pb_summary_free(&acc);
-                    pb_history_free(&hist);
-                    fprintf(stderr, "Error: out of memory\n");
-                    return 1;
-                }
-                out_append_mem(&out, commit_hex, hex_len);
-                out.data[out.len++] = ' ';
-                out_append_u32(&out, (uint32_t)(orig_base + k));
-                out.data[out.len++] = ' ';
-                out_append_u32(&out, (uint32_t)fline);
-                if (!seen_c[c_idx]) {
-                    out_append_mem(&out, " 1\n", 3);
-                    seen_c[c_idx] = 1;
-                } else {
+            for (; s < group_end; s++) {
+                const pb_seg_t *seg = &acc.segs[s];
+                int32_t orig_base = (seg->commit_idx < 0) ? (seg->src_start + 1) : seg->src_start;
+                int32_t final_base = seg->out_start + 1;
+
+                for (int32_t k = 0; k < seg->len; k++) {
+                    int32_t fline = final_base + k;
+                    size_t llen = line_lens[fline - 1];
+                    int emit_meta = (fmt == FMT_LINE_PORCELAIN) || !seen_c[c_idx];
+                    if (out_ensure(&out, hex_len + 48 + (emit_meta ? cm->meta_len : 0) + llen + 4) < 0) {
+                        free(out.data); free(seen_c); free(line_ptrs); free(line_lens);
+                        pb_commit_meta_free(meta, hist.commit_count);
+                        pb_summary_free(&acc);
+                        pb_history_free(&hist);
+                        fprintf(stderr, "Error: out of memory\n");
+                        return 1;
+                    }
+                    out_append_mem(&out, commit_hex, hex_len);
+                    out.data[out.len++] = ' ';
+                    out_append_u32(&out, (uint32_t)(orig_base + k));
+                    out.data[out.len++] = ' ';
+                    out_append_u32(&out, (uint32_t)fline);
+                    if (!group_started) {
+                        out.data[out.len++] = ' ';
+                        out_append_u32(&out, (uint32_t)group_lines);
+                        group_started = 1;
+                    }
+                    out.data[out.len++] = '\n';
+                    if (emit_meta) {
+                        out_append_mem(&out, cm->meta_block, cm->meta_len);
+                        seen_c[c_idx] = 1;
+                    }
+                    out.data[out.len++] = '\t';
+                    if (llen > 0)
+                        out_append_mem(&out, line_ptrs[fline - 1], llen);
                     out.data[out.len++] = '\n';
                 }
-                if (emit_meta)
-                    out_append_mem(&out, cm->meta_block, cm->meta_len);
-                out.data[out.len++] = '\t';
-                if (llen > 0)
-                    out_append_mem(&out, line_ptrs[fline - 1], llen);
-                out.data[out.len++] = '\n';
             }
         }
 

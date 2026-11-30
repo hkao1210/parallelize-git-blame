@@ -1,0 +1,158 @@
+[
+  {
+    "workload": "zlib_HEAD_deflate",
+    "build": "stock",
+    "threads": null,
+    "runs": 15,
+    "median_ms": 47.10408300161362,
+    "min_ms": 43.68845792487264,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "zlib_HEAD_deflate",
+    "build": "patched",
+    "threads": 1,
+    "runs": 15,
+    "median_ms": 46.846000012010336,
+    "min_ms": 44.18004094623029,
+    "speedup_vs_stock": 1.0055091787887358,
+    "counters": null
+  },
+  {
+    "workload": "zlib_HEAD_deflate",
+    "build": "patched",
+    "threads": 2,
+    "runs": 15,
+    "median_ms": 35.853291978128254,
+    "min_ms": 33.020334085449576,
+    "speedup_vs_stock": 1.313800780981248,
+    "counters": {
+      "submitted": 163,
+      "hit": 150,
+      "waited": 13,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlib_HEAD_deflate",
+    "build": "patched",
+    "threads": 8,
+    "runs": 15,
+    "median_ms": 34.4515839824453,
+    "min_ms": 32.52037498168647,
+    "speedup_vs_stock": 1.3672544933090844,
+    "counters": {
+      "submitted": 163,
+      "hit": 157,
+      "waited": 6,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlib_HEAD_inflate",
+    "build": "stock",
+    "threads": null,
+    "runs": 15,
+    "median_ms": 42.412125039845705,
+    "min_ms": 35.84970906376839,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "zlib_HEAD_inflate",
+    "build": "patched",
+    "threads": 1,
+    "runs": 15,
+    "median_ms": 39.90225004963577,
+    "min_ms": 35.48575006425381,
+    "speedup_vs_stock": 1.0629005879890938,
+    "counters": null
+  },
+  {
+    "workload": "zlib_HEAD_inflate",
+    "build": "patched",
+    "threads": 2,
+    "runs": 15,
+    "median_ms": 32.84266695845872,
+    "min_ms": 29.34954094234854,
+    "speedup_vs_stock": 1.291372746722761,
+    "counters": {
+      "submitted": 93,
+      "hit": 92,
+      "waited": 1,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlib_HEAD_inflate",
+    "build": "patched",
+    "threads": 8,
+    "runs": 15,
+    "median_ms": 33.41329097747803,
+    "min_ms": 29.509874992072582,
+    "speedup_vs_stock": 1.2693189984917461,
+    "counters": {
+      "submitted": 93,
+      "hit": 91,
+      "waited": 2,
+      "stolen": 0,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlib_HEAD_zlib",
+    "build": "stock",
+    "threads": null,
+    "runs": 15,
+    "median_ms": 62.52949999179691,
+    "min_ms": 57.81154194846749,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "zlib_HEAD_zlib",
+    "build": "patched",
+    "threads": 1,
+    "runs": 15,
+    "median_ms": 59.24037494696677,
+    "min_ms": 57.87887505721301,
+    "speedup_vs_stock": 1.055521678378549,
+    "counters": null
+  },
+  {
+    "workload": "zlib_HEAD_zlib",
+    "build": "patched",
+    "threads": 2,
+    "runs": 15,
+    "median_ms": 41.29720898345113,
+    "min_ms": 38.72950002551079,
+    "speedup_vs_stock": 1.5141338005881733,
+    "counters": {
+      "submitted": 211,
+      "hit": 186,
+      "waited": 14,
+      "stolen": 11,
+      "missed": 0
+    }
+  },
+  {
+    "workload": "zlib_HEAD_zlib",
+    "build": "patched",
+    "threads": 8,
+    "runs": 15,
+    "median_ms": 39.83362496364862,
+    "min_ms": 37.97916695475578,
+    "speedup_vs_stock": 1.5697667497964372,
+    "counters": {
+      "submitted": 211,
+      "hit": 207,
+      "waited": 4,
+      "stolen": 0,
+      "missed": 0
+    }
+  }
+]

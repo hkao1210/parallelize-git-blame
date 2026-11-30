@@ -938,12 +938,28 @@ static int resolve_revision(const char *gitdir, const char *revision, uint8_t oi
     if (strcmp(revision, "HEAD") == 0)
         return resolve_ref_file(gitdir, "HEAD", oid_out);
 
-    const char *prefixes[4] = { "", "refs/heads/", "refs/tags/", "refs/remotes/" };
+    /*
+     * Git's ref_rev_parse_rules, in order: the first match wins, so a tag
+     * shadows a branch of the same name. The bare "%s" rule only resolves
+     * names Git considers safe outside refs/ (all-caps root refs such as
+     * ORIG_HEAD), or full refs/... names.
+     */
+    static const char *const rules[] = {
+        "%s", "refs/%s", "refs/tags/%s", "refs/heads/%s", "refs/remotes/%s", "refs/remotes/%s/HEAD"
+    };
+    int root_ref_syntax = rlen > 0;
+    for (size_t i = 0; i < rlen; i++) {
+        char ch = revision[i];
+        if (!((ch >= 'A' && ch <= 'Z') || ch == '_' || ch == '-'))
+            root_ref_syntax = 0;
+    }
     char cand[512];
-    for (int i = 0; i < 4; i++) {
-        if (strlen(prefixes[i]) + rlen + 1 >= sizeof(cand))
+    for (size_t i = 0; i < sizeof(rules) / sizeof(rules[0]); i++) {
+        if (i == 0 && !root_ref_syntax && strncmp(revision, "refs/", 5) != 0)
             continue;
-        snprintf(cand, sizeof(cand), "%s%s", prefixes[i], revision);
+        if (strlen(rules[i]) + rlen + 1 >= sizeof(cand))
+            continue;
+        snprintf(cand, sizeof(cand), rules[i], revision);
         if (resolve_ref_file(gitdir, cand, oid_out))
             return 1;
     }

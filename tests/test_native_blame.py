@@ -296,6 +296,42 @@ class NativeBlameCorrectness(unittest.TestCase):
                     self.assertIn('\tkeep\r\n', text)
                     self.assertIn('\tlast\n', text)
 
+    def test_porcelain_bytes_match_git(self):
+        # Byte-for-byte, including group line counts on group headers and
+        # metadata placement; parse_porcelain alone ignores both.
+        cases = list(CASES.items()) + [(f'random_{seed}', random_versions(seed)) for seed in range(30)]
+        for name, versions in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as d:
+                repo = Path(d)
+                create(repo, versions)
+                for fmt in ('porcelain', 'line-porcelain'):
+                    expected = git(repo, 'blame', '--' + fmt, 'HEAD', '--', 'file.txt')
+                    for backend, mode, workers in (('native', 'full', 2), ('subproc', 'windowed', 2),
+                                                   ('native', 'sequential', 1)):
+                        proc = subprocess.run(
+                            [str(BIN), str(repo), 'HEAD', 'file.txt', '--mode', mode,
+                             '--workers', str(workers), '--window', '2',
+                             '--backend', backend, '--format', fmt],
+                            env=git_environment(), capture_output=True, check=True)
+                        self.assertEqual(proc.stdout, expected, f'{fmt} {backend} {mode}')
+
+    def test_ambiguous_tag_and_branch_prefers_tag(self):
+        # Git's ref_rev_parse_rules try refs/tags/<name> before refs/heads/<name>.
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            commits = create(repo, [b'a\n', b'a\nb\n', b'a\nb\nc\n'])
+            git(repo, 'tag', '-a', 'same', '-m', 'tag', commits[0])
+            git(repo, 'branch', 'same', commits[1])
+            git(repo, 'pack-refs', '--all')
+            git(repo, 'tag', 'loose', commits[0])
+            git(repo, 'branch', 'loose', commits[1])
+            for name in ('same', 'loose'):
+                with self.subTest(ref=name):
+                    actual, stats = run_native_blame(repo, name, 'file.txt')
+                    self.assertEqual(stats['io_backend'], 'native')
+                    self.assertEqual(actual, blame(repo, name, 'file.txt'))
+                    self.assertEqual(len(actual), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

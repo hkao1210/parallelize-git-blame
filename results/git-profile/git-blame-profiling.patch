@@ -1,0 +1,185 @@
+--- git-src/blame.h	2026-11-29 23:30:17
++++ git-prof/blame.h	2026-11-29 23:32:03
+@@ -188,4 +188,11 @@
+ 
+ struct blame_origin *get_blame_suspects(struct commit *commit);
+ 
++/* PB_PROF instrumentation: nanoseconds and call counts per phase. */
++enum { PBP_BLOB, PBP_XDIFF_TOTAL, PBP_CHUNK_CB, PBP_FIND_ORIGIN, PBP_PARSE_COMMIT, PBP_N };
++extern uint64_t pbprof_ns[PBP_N];
++extern uint64_t pbprof_calls[PBP_N];
++#define PBP_BEGIN() uint64_t pbp_t0__ = getnanotime()
++#define PBP_END(k) do { pbprof_ns[k] += getnanotime() - pbp_t0__; pbprof_calls[k]++; } while (0)
++
+ #endif /* BLAME_H */
+--- git-src/blame.c	2026-11-29 23:30:17
++++ git-prof/blame.c	2026-11-29 23:32:25
+@@ -19,6 +19,9 @@
+ #include "tag.h"
+ #include "trace2.h"
+ #include "blame.h"
++#include "trace.h"
++uint64_t pbprof_ns[PBP_N];
++uint64_t pbprof_calls[PBP_N];
+ #include "alloc.h"
+ #include "commit-slab.h"
+ #include "bloom.h"
+@@ -1041,10 +1044,13 @@
+ 		    textconv_object(opt->repo, o->path, o->mode,
+ 				    &o->blob_oid, 1, &file->ptr, &file_size))
+ 			;
+-		else
++		else {
++			PBP_BEGIN();
+ 			file->ptr = odb_read_object(the_repository->objects,
+ 						    &o->blob_oid, &type,
+ 						    &file_size);
++			PBP_END(PBP_BLOB);
++		}
+ 		file->size = file_size;
+ 
+ 		if (!file->ptr)
+@@ -1924,11 +1930,13 @@
+ 			  long start_b, long count_b, void *data)
+ {
+ 	struct blame_chunk_cb_data *d = data;
++	PBP_BEGIN();
+ 	if (start_a - start_b != d->offset)
+ 		die("internal error in blame::blame_chunk_cb");
+ 	blame_chunk(&d->dstq, &d->srcq, start_b, start_a - start_b,
+ 		    start_b + count_b, count_a, d->parent, d->target,
+ 		    d->ignore_diffs);
++	PBP_END(PBP_CHUNK_CB);
+ 	d->offset = start_a + count_a - (start_b + count_b);
+ 	return 0;
+ }
+@@ -1961,7 +1969,10 @@
+ 			 &sb->num_read_blob, ignore_diffs);
+ 	sb->num_get_patch++;
+ 
+-	if (diff_hunks(&file_p, &file_o, blame_chunk_cb, &d, sb->xdl_opts))
++	PBP_BEGIN();
++	int pbp_rc__ = diff_hunks(&file_p, &file_o, blame_chunk_cb, &d, sb->xdl_opts);
++	PBP_END(PBP_XDIFF_TOTAL);
++	if (pbp_rc__)
+ 		die("unable to generate diff (%s -> %s)",
+ 		    oid_to_hex(&parent->commit->object.oid),
+ 		    oid_to_hex(&target->commit->object.oid));
+@@ -2444,9 +2455,19 @@
+ 
+ 			if (sg_origin[i])
+ 				continue;
+-			if (repo_parse_commit(the_repository, p))
++			int pbp_pc__;
++			{
++				PBP_BEGIN();
++				pbp_pc__ = repo_parse_commit(the_repository, p);
++				PBP_END(PBP_PARSE_COMMIT);
++			}
++			if (pbp_pc__)
+ 				continue;
+-			porigin = find(sb->repo, p, origin, sb->bloom_data);
++			{
++				PBP_BEGIN();
++				porigin = find(sb->repo, p, origin, sb->bloom_data);
++				PBP_END(PBP_FIND_ORIGIN);
++			}
+ 			if (!porigin)
+ 				continue;
+ 			if (oideq(&porigin->blob_oid, &origin->blob_oid)) {
+@@ -2607,7 +2628,11 @@
+ 		 * so hold onto it in the meantime.
+ 		 */
+ 		blame_origin_incref(suspect);
+-		repo_parse_commit(the_repository, commit);
++		{
++			PBP_BEGIN();
++			repo_parse_commit(the_repository, commit);
++			PBP_END(PBP_PARSE_COMMIT);
++		}
+ 		if (sb->reverse ||
+ 		    (!(commit->object.flags & UNINTERESTING) &&
+ 		     !(revs->max_age != -1 && commit->date < revs->max_age)))
+@@ -2869,10 +2894,13 @@
+ 		    textconv_object(sb->repo, sb->path, o->mode, &o->blob_oid, 1, (char **) &sb->final_buf,
+ 				    &sb->final_buf_size))
+ 			;
+-		else
++		else {
++			PBP_BEGIN();
+ 			sb->final_buf = odb_read_object(the_repository->objects,
+ 							&o->blob_oid, &type,
+ 							&sb->final_buf_size);
++			PBP_END(PBP_BLOB);
++		}
+ 
+ 		if (!sb->final_buf)
+ 			die(_("cannot read blob %s for path %s"),
+--- git-src/builtin/blame.c	2026-11-29 23:30:17
++++ git-prof/builtin/blame.c	2026-11-29 23:32:35
+@@ -30,6 +30,7 @@
+ #include "odb.h"
+ #include "pager.h"
+ #include "blame.h"
++#include "trace.h"
+ #include "refs.h"
+ #include "setup.h"
+ #include "tag.h"
+@@ -935,6 +936,7 @@
+ 	      struct repository *repo UNUSED)
+ {
+ 	struct rev_info revs;
++	uint64_t pbp_mark[7] = { getnanotime() };
+ 	char *path = NULL;
+ 	struct blame_scoreboard sb;
+ 	struct blame_origin *o;
+@@ -1185,7 +1187,9 @@
+ 	build_ignorelist(&sb, &ignore_revs_file_list, &ignore_rev_list);
+ 	string_list_clear(&ignore_revs_file_list, 0);
+ 	string_list_clear(&ignore_rev_list, 0);
++	pbp_mark[1] = getnanotime();
+ 	setup_scoreboard(&sb, &o);
++	pbp_mark[2] = getnanotime();
+ 
+ 	/*
+ 	 * Changed-path Bloom filters are disabled when looking
+@@ -1261,7 +1265,9 @@
+ 						     _("Blaming lines"),
+ 						     num_lines);
+ 
++	pbp_mark[3] = getnanotime();
+ 	assign_blame(&sb, opt);
++	pbp_mark[4] = getnanotime();
+ 
+ 	stop_progress(&pi.progress);
+ 
+@@ -1288,7 +1294,10 @@
+ 	if (output_option & OUTPUT_ANNOTATE_COMPAT)
+ 		output_option &= ~(OUTPUT_COLOR_LINE | OUTPUT_SHOW_AGE_WITH_COLOR);
+ 
++	pbp_mark[5] = getnanotime();
+ 	output(&sb, output_option);
++	fflush(stdout);
++	pbp_mark[6] = getnanotime();
+ 
+ 	if (show_stats) {
+ 		printf("num read blob: %d\n", sb.num_read_blob);
+@@ -1305,6 +1314,18 @@
+ 
+ 	free(path);
+ 	cleanup_scoreboard(&sb);
++	if (getenv("PB_PROF")) {
++		static const char *names[PBP_N] = { "blob_read", "diff_hunks_total", "blame_chunk_cb", "find_origin", "parse_commit" };
++		fprintf(stderr, "PBPROF cmd_to_setup %.3f\n", (pbp_mark[1] - pbp_mark[0]) / 1e6);
++		fprintf(stderr, "PBPROF setup_scoreboard %.3f\n", (pbp_mark[2] - pbp_mark[1]) / 1e6);
++		fprintf(stderr, "PBPROF setup_to_assign %.3f\n", (pbp_mark[3] - pbp_mark[2]) / 1e6);
++		fprintf(stderr, "PBPROF assign_blame %.3f\n", (pbp_mark[4] - pbp_mark[3]) / 1e6);
++		fprintf(stderr, "PBPROF sort_coalesce %.3f\n", (pbp_mark[5] - pbp_mark[4]) / 1e6);
++		fprintf(stderr, "PBPROF output %.3f\n", (pbp_mark[6] - pbp_mark[5]) / 1e6);
++		fprintf(stderr, "PBPROF cmd_total %.3f\n", (getnanotime() - pbp_mark[0]) / 1e6);
++		for (int k = 0; k < PBP_N; k++)
++			fprintf(stderr, "PBPROF %s %.3f calls %llu\n", names[k], pbprof_ns[k] / 1e6, (unsigned long long)pbprof_calls[k]);
++	}
+ 	release_revisions(&revs);
+ 	return 0;
+ }

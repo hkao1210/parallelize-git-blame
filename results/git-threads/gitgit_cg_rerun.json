@@ -1,0 +1,206 @@
+[
+  {
+    "workload": "git_diff.c",
+    "build": "stock",
+    "threads": null,
+    "runs": 7,
+    "median_ms": 675.1430830918252,
+    "min_ms": 651.6232499852777,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "git_diff.c",
+    "build": "patched",
+    "threads": 1,
+    "runs": 7,
+    "median_ms": 669.3494579521939,
+    "min_ms": 659.660332952626,
+    "speedup_vs_stock": 1.0086556059331941,
+    "counters": null
+  },
+  {
+    "workload": "git_diff.c",
+    "build": "patched",
+    "threads": 2,
+    "runs": 7,
+    "median_ms": 363.60079096630216,
+    "min_ms": 359.1833329992369,
+    "speedup_vs_stock": 1.8568251221279555,
+    "counters": {
+      "submitted": 1881,
+      "hit": 1339,
+      "waited": 149,
+      "stolen": 32,
+      "missed": 159
+    }
+  },
+  {
+    "workload": "git_diff.c",
+    "build": "patched",
+    "threads": 4,
+    "runs": 7,
+    "median_ms": 315.5874580843374,
+    "min_ms": 311.2816669745371,
+    "speedup_vs_stock": 2.139321654890989,
+    "counters": {
+      "submitted": 1881,
+      "hit": 1419,
+      "waited": 110,
+      "stolen": 7,
+      "missed": 143
+    }
+  },
+  {
+    "workload": "git_diff.c",
+    "build": "patched",
+    "threads": 8,
+    "runs": 7,
+    "median_ms": 315.20154199097306,
+    "min_ms": 309.53349999617785,
+    "speedup_vs_stock": 2.141940927151811,
+    "counters": {
+      "submitted": 1881,
+      "hit": 1444,
+      "waited": 96,
+      "stolen": 2,
+      "missed": 137
+    }
+  },
+  {
+    "workload": "git_sequencer.c",
+    "build": "stock",
+    "threads": null,
+    "runs": 7,
+    "median_ms": 527.4352920241654,
+    "min_ms": 515.8331249840558,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "git_sequencer.c",
+    "build": "patched",
+    "threads": 1,
+    "runs": 7,
+    "median_ms": 518.4009580407292,
+    "min_ms": 510.71345794480294,
+    "speedup_vs_stock": 1.0174273095821063,
+    "counters": null
+  },
+  {
+    "workload": "git_sequencer.c",
+    "build": "patched",
+    "threads": 2,
+    "runs": 7,
+    "median_ms": 289.23645906616,
+    "min_ms": 287.20908297691494,
+    "speedup_vs_stock": 1.8235435938023281,
+    "counters": {
+      "submitted": 1328,
+      "hit": 1018,
+      "waited": 78,
+      "stolen": 14,
+      "missed": 96
+    }
+  },
+  {
+    "workload": "git_sequencer.c",
+    "build": "patched",
+    "threads": 4,
+    "runs": 7,
+    "median_ms": 275.1066249329597,
+    "min_ms": 272.7098329924047,
+    "speedup_vs_stock": 1.9172031649644763,
+    "counters": {
+      "submitted": 1328,
+      "hit": 1052,
+      "waited": 57,
+      "stolen": 1,
+      "missed": 96
+    }
+  },
+  {
+    "workload": "git_sequencer.c",
+    "build": "patched",
+    "threads": 8,
+    "runs": 7,
+    "median_ms": 278.50300003774464,
+    "min_ms": 273.4882499789819,
+    "speedup_vs_stock": 1.8938226588319829,
+    "counters": {
+      "submitted": 1328,
+      "hit": 1058,
+      "waited": 55,
+      "stolen": 0,
+      "missed": 93
+    }
+  },
+  {
+    "workload": "git_read-cache.c",
+    "build": "stock",
+    "threads": null,
+    "runs": 7,
+    "median_ms": 424.9268340645358,
+    "min_ms": 412.2314169071615,
+    "speedup_vs_stock": 1.0,
+    "counters": null
+  },
+  {
+    "workload": "git_read-cache.c",
+    "build": "patched",
+    "threads": 1,
+    "runs": 7,
+    "median_ms": 414.4738339819014,
+    "min_ms": 381.7519589792937,
+    "speedup_vs_stock": 1.025219927594008,
+    "counters": null
+  },
+  {
+    "workload": "git_read-cache.c",
+    "build": "patched",
+    "threads": 2,
+    "runs": 7,
+    "median_ms": 321.01883401628584,
+    "min_ms": 316.79687497671694,
+    "speedup_vs_stock": 1.323681943355942,
+    "counters": {
+      "submitted": 1092,
+      "hit": 907,
+      "waited": 25,
+      "stolen": 0,
+      "missed": 72
+    }
+  },
+  {
+    "workload": "git_read-cache.c",
+    "build": "patched",
+    "threads": 4,
+    "runs": 7,
+    "median_ms": 342.9922501090914,
+    "min_ms": 318.0730000603944,
+    "speedup_vs_stock": 1.2388817354601582,
+    "counters": {
+      "submitted": 1092,
+      "hit": 913,
+      "waited": 19,
+      "stolen": 0,
+      "missed": 72
+    }
+  },
+  {
+    "workload": "git_read-cache.c",
+    "build": "patched",
+    "threads": 8,
+    "runs": 7,
+    "median_ms": 329.2613329831511,
+    "min_ms": 311.3246669527143,
+    "speedup_vs_stock": 1.2905458111787458,
+    "counters": {
+      "submitted": 1092,
+      "hit": 914,
+      "waited": 18,
+      "stolen": 0,
+      "missed": 72
+    }
+  }
+]

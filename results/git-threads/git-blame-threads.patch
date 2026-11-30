@@ -1,0 +1,744 @@
+--- git-src/blame.h	2026-11-29 23:30:17
++++ git-par/blame.h	2026-11-30 00:14:54
+@@ -58,6 +58,23 @@
+ 	 * blame list instead of other commits
+ 	 */
+ 	char guilty;
++	/*
++	 * Speculative diff prefetch (--threads): number of queued or running
++	 * worker diffs reading this origin's file buffer, and whether the
++	 * buffer was loaded by lookahead and not yet seen by the normal path
++	 * (so --show-stats counts the read where stock git would).
++	 */
++	int prefetch_pins;
++	char prefetch_held;     /* lookahead holds a reference until it stops */
++	char prefetch_queued;   /* in the lookahead frontier */
++	char prefetch_expanded; /* parents already looked up by lookahead */
++	char prefetch_ahead;    /* expanded before the main loop got here */
++	char prefetch_done;     /* reached by the main loop */
++	char prefetch_dead;     /* main loop will not reach it */
++	int prefetch_pending;   /* known children the main loop has not processed */
++	int prefetch_parents_nr;
++	struct blame_origin **prefetch_parents; /* parents found by expansion */
++	char prefetched;
+ 	char path[FLEX_ARRAY];
+ };
+ 
+@@ -156,6 +173,10 @@
+ 
+ 	void *found_guilty_entry_data;
+ 	struct blame_bloom_data *bloom_data;
++
++	/* number of threads for speculative diffs; <= 1 means stock behavior */
++	int num_threads;
++	struct blame_prefetch *prefetch;
+ };
+ 
+ /*
+--- git-src/blame.c	2026-11-29 23:30:17
++++ git-par/blame.c	2026-11-30 09:51:22
+@@ -19,6 +19,7 @@
+ #include "tag.h"
+ #include "trace2.h"
+ #include "blame.h"
++#include "trace.h"
+ #include "alloc.h"
+ #include "commit-slab.h"
+ #include "bloom.h"
+@@ -27,6 +28,8 @@
+ define_commit_slab(blame_suspects, struct blame_origin *);
+ static struct blame_suspects blame_suspects;
+ 
++static void prefetch_quiesce(struct blame_origin *o);
++
+ struct blame_origin *get_blame_suspects(struct commit *commit)
+ {
+ 	struct blame_origin **result;
+@@ -47,6 +50,8 @@
+ 		struct blame_origin *p, *l = NULL;
+ 		if (o->previous)
+ 			blame_origin_decref(o->previous);
++		prefetch_quiesce(o);
++		free(o->prefetch_parents);
+ 		free(o->file.ptr);
+ 		/* Should be present exactly once in commit chain */
+ 		for (p = get_blame_suspects(o->commit); p; l = p, p = p->next) {
+@@ -1053,15 +1058,22 @@
+ 			    o->path);
+ 		o->file = *file;
+ 	}
+-	else
++	else {
+ 		*file = o->file;
++		if (o->prefetched) {
++			(*num_read_blob)++;
++			o->prefetched = 0;
++		}
++	}
+ 	if (fill_fingerprints)
+ 		fill_origin_fingerprints(o);
+ }
+ 
+ static void drop_origin_blob(struct blame_origin *o)
+ {
++	prefetch_quiesce(o);
+ 	FREE_AND_NULL(o->file.ptr);
++	o->prefetched = 0;
+ 	drop_origin_fingerprints(o);
+ }
+ 
+@@ -1930,6 +1942,555 @@
+ 		    start_b + count_b, count_a, d->parent, d->target,
+ 		    d->ignore_diffs);
+ 	d->offset = start_a + count_a - (start_b + count_b);
++	return 0;
++}
++
++/*
++ * Speculative parallel diffs (--threads=<n>).
++ *
++ * The main loop is unchanged. A lookahead on the main thread runs ahead of
++ * it in the same order (newest commit first), up to a budget of origins.
++ * For each origin it looks up the parents with the same find_origin() the
++ * main loop would call later (so it creates the same origins, only
++ * earlier), loads both file versions with fill_origin_blob(), and queues
++ * the diff for worker threads. When pass_blame_to_parent() needs that diff,
++ * the precomputed hunks are replayed through blame_chunk_cb() in order,
++ * exactly as xdi_diff() would have emitted them. Anything not prefetched is
++ * diffed inline as before. An origin whose known children have all been
++ * processed without passing it lines is "dead" (the main loop will not get
++ * there) and gives its budget back.
++ *
++ * Workers only run diff_hunks() on buffers that stay alive while the job is
++ * queued or running: such origins are "pinned", and every place that frees
++ * or moves an origin's buffer first cancels queued jobs that use it and
++ * waits for running ones (prefetch_quiesce()).
++ *
++ * Not used with -M/-C, --reverse or ignored revisions (stock path), and
++ * the working-tree pseudo-commit is always diffed inline. Visible
++ * differences from stock: none in output or --show-stats; trace2 Bloom
++ * query counts include lookahead's queries.
++ */
++#ifndef NO_PTHREADS
++#include "strmap.h"
++#include "thread-utils.h"
++
++enum prefetch_state { PREFETCH_QUEUED, PREFETCH_RUNNING, PREFETCH_DONE, PREFETCH_CANCELLED };
++
++struct prefetch_job {
++	struct prefetch_job *next_queued;
++	enum prefetch_state state;
++	struct blame_origin *parent, *target; /* pinned while queued/running */
++	mmfile_t file_p, file_o;
++	int xdl_opts;
++	int rc;
++	long *hunks; /* start_a, count_a, start_b, count_b per hunk */
++	size_t nr, alloc;
++};
++
++struct blame_prefetch {
++	pthread_mutex_t mutex;
++	pthread_cond_t work_cond;
++	pthread_cond_t done_cond;
++	struct prefetch_job *queue_head, *queue_tail;
++	int shutdown;
++	int nr_threads;
++	pthread_t *threads;
++	int depth;
++	/* main thread only: */
++	struct strmap jobs; /* "<parent blob> <target blob> <path>" -> job */
++	struct blame_origin **held; /* refs taken by lookahead's find_origin() */
++	size_t held_nr, held_alloc;
++	struct prio_queue frontier; /* found, not yet expanded */
++	int ahead_nr;               /* expanded, main loop not there yet, not dead */
++	struct strbuf key;
++	unsigned long submitted, hit, waited, stolen, missed;
++	unsigned long la_steps, la_new_origins;
++	unsigned long cold, dead, expanded_ahead;
++	uint64_t la_ns;
++};
++
++/* The single active prefetcher; blame runs one scoreboard per process. */
++static struct blame_prefetch *active_prefetch;
++
++static int prefetch_collect(long start_a, long count_a,
++			    long start_b, long count_b, void *data)
++{
++	struct prefetch_job *job = data;
++	ALLOC_GROW(job->hunks, job->nr + 4, job->alloc);
++	job->hunks[job->nr++] = start_a;
++	job->hunks[job->nr++] = count_a;
++	job->hunks[job->nr++] = start_b;
++	job->hunks[job->nr++] = count_b;
++	return 0;
++}
++
++static void prefetch_run_job(struct prefetch_job *job)
++{
++	job->rc = diff_hunks(&job->file_p, &job->file_o, prefetch_collect,
++			     job, job->xdl_opts);
++}
++
++/* Call with mutex held. */
++static void prefetch_unpin_locked(struct prefetch_job *job)
++{
++	job->parent->prefetch_pins--;
++	job->target->prefetch_pins--;
++}
++
++/* Call with mutex held. */
++static void prefetch_dequeue_locked(struct blame_prefetch *pf, struct prefetch_job *job)
++{
++	struct prefetch_job **p = &pf->queue_head, *prev = NULL;
++	while (*p && *p != job) {
++		prev = *p;
++		p = &(*p)->next_queued;
++	}
++	if (!*p)
++		BUG("blame prefetch job not queued");
++	*p = job->next_queued;
++	if (pf->queue_tail == job)
++		pf->queue_tail = prev;
++	job->next_queued = NULL;
++}
++
++static void *prefetch_worker(void *data)
++{
++	struct blame_prefetch *pf = data;
++
++	pthread_mutex_lock(&pf->mutex);
++	for (;;) {
++		struct prefetch_job *job;
++
++		while (!pf->queue_head && !pf->shutdown)
++			pthread_cond_wait(&pf->work_cond, &pf->mutex);
++		if (!pf->queue_head)
++			break;
++		job = pf->queue_head;
++		prefetch_dequeue_locked(pf, job);
++		job->state = PREFETCH_RUNNING;
++		pthread_mutex_unlock(&pf->mutex);
++
++		prefetch_run_job(job);
++
++		pthread_mutex_lock(&pf->mutex);
++		job->state = PREFETCH_DONE;
++		prefetch_unpin_locked(job);
++		pthread_cond_broadcast(&pf->done_cond);
++	}
++	pthread_mutex_unlock(&pf->mutex);
++	return NULL;
++}
++
++/*
++ * Make sure no worker reads o->file.ptr after this returns: cancel queued
++ * jobs that use it and wait for running ones. Called before stock code frees
++ * or moves the buffer.
++ */
++static void prefetch_quiesce(struct blame_origin *o)
++{
++	struct blame_prefetch *pf = active_prefetch;
++	struct prefetch_job *job, *next;
++
++	if (!pf)
++		return;
++	pthread_mutex_lock(&pf->mutex);
++	for (job = pf->queue_head; o->prefetch_pins && job; job = next) {
++		next = job->next_queued;
++		if (job->parent == o || job->target == o) {
++			prefetch_dequeue_locked(pf, job);
++			job->state = PREFETCH_CANCELLED;
++			prefetch_unpin_locked(job);
++		}
++	}
++	while (o->prefetch_pins)
++		pthread_cond_wait(&pf->done_cond, &pf->mutex);
++	pthread_mutex_unlock(&pf->mutex);
++}
++
++static const char *prefetch_key(struct blame_prefetch *pf,
++				struct blame_origin *parent,
++				struct blame_origin *target)
++{
++	strbuf_reset(&pf->key);
++	strbuf_addf(&pf->key, "%s %s %s", oid_to_hex(&parent->blob_oid),
++		    oid_to_hex(&target->blob_oid), target->path);
++	return pf->key.buf;
++}
++
++/* Load o's file the way pass_blame_to_parent() would, without counting it yet. */
++static void prefetch_fill_blob(struct blame_scoreboard *sb, struct blame_origin *o)
++{
++	mmfile_t file;
++	int not_counted = 0;
++
++	if (o->file.ptr)
++		return;
++	fill_origin_blob(&sb->revs->diffopt, o, &file, &not_counted, 0);
++	o->prefetched = 1;
++}
++
++static void prefetch_submit(struct blame_scoreboard *sb,
++			    struct blame_origin *parent,
++			    struct blame_origin *target)
++{
++	struct blame_prefetch *pf = sb->prefetch;
++	const char *key = prefetch_key(pf, parent, target);
++	struct prefetch_job *job;
++
++	if (strmap_contains(&pf->jobs, key))
++		return;
++	prefetch_fill_blob(sb, parent);
++	prefetch_fill_blob(sb, target);
++
++	CALLOC_ARRAY(job, 1);
++	job->parent = parent;
++	job->target = target;
++	job->file_p = parent->file;
++	job->file_o = target->file;
++	job->xdl_opts = sb->xdl_opts;
++	strmap_put(&pf->jobs, key, job);
++	pf->submitted++;
++
++	pthread_mutex_lock(&pf->mutex);
++	parent->prefetch_pins++;
++	target->prefetch_pins++;
++	job->state = PREFETCH_QUEUED;
++	if (pf->queue_tail)
++		pf->queue_tail->next_queued = job;
++	else
++		pf->queue_head = job;
++	pf->queue_tail = job;
++	pthread_cond_signal(&pf->work_cond);
++	pthread_mutex_unlock(&pf->mutex);
++}
++
++/*
++ * Keep one reference to every origin the lookahead touches until
++ * prefetch_stop(), so the frontier never points at a freed origin and the
++ * main loop finds the origins lookahead created.
++ */
++static void prefetch_hold(struct blame_prefetch *pf, struct blame_origin *o)
++{
++	if (o->prefetch_held) {
++		blame_origin_decref(o); /* already holding one */
++		return;
++	}
++	ALLOC_GROW(pf->held, pf->held_nr + 1, pf->held_alloc);
++	pf->held[pf->held_nr++] = o;
++	o->prefetch_held = 1;
++}
++
++static struct commit_list *first_scapegoat(struct rev_info *revs, struct commit *commit,
++					   int reverse);
++
++static int compare_commits_by_reverse_commit_date(const void *a, const void *b,
++						  void *c);
++
++static int compare_origins_by_reverse_commit_date(const void *a, const void *b, void *c)
++{
++	const struct blame_origin *oa = a, *ob = b;
++	return compare_commits_by_reverse_commit_date(oa->commit, ob->commit, c);
++}
++
++/*
++ * Look up o's parents the way pass_blame()'s first pass does: a parent with
++ * the identical blob takes the whole blame and later parents are never
++ * examined; otherwise every parent that has the file needs a diff, which is
++ * queued for the workers when 'submit' is set. New parents join the frontier.
++ */
++static void prefetch_expand(struct blame_scoreboard *sb, struct blame_origin *o, int submit)
++{
++	struct blame_prefetch *pf = sb->prefetch;
++	struct commit_list *sg;
++
++	o->prefetch_expanded = 1;
++	if (is_null_oid(&o->commit->object.oid))
++		return; /* working tree; diffed inline */
++	for (sg = first_scapegoat(sb->revs, o->commit, 0); sg; sg = sg->next) {
++		struct blame_origin *porigin;
++		int same;
++
++		if (repo_parse_commit(the_repository, sg->item))
++			continue;
++		pf->la_steps++;
++		porigin = find_origin(sb->repo, sg->item, o, sb->bloom_data);
++		if (!porigin)
++			continue; /* absent or renamed; main loop handles it */
++		if (porigin->refcnt == 1)
++			pf->la_new_origins++;
++		prefetch_hold(pf, porigin);
++		REALLOC_ARRAY(o->prefetch_parents, o->prefetch_parents_nr + 1);
++		o->prefetch_parents[o->prefetch_parents_nr++] = porigin;
++		porigin->prefetch_pending++;
++		same = oideq(&porigin->blob_oid, &o->blob_oid);
++		if (!same && submit)
++			prefetch_submit(sb, porigin, o);
++		if (!porigin->prefetch_expanded && !porigin->prefetch_queued &&
++		    !porigin->prefetch_dead) {
++			porigin->prefetch_queued = 1;
++			prio_queue_put(&pf->frontier, porigin);
++		}
++		if (same)
++			break;
++	}
++}
++
++static void prefetch_child_resolved(struct blame_prefetch *pf, struct blame_origin *p);
++
++/*
++ * The main loop will not reach o: every child it was found through has been
++ * processed without passing it any lines. Free its lookahead slot and any
++ * blob only lookahead loaded, and propagate to its parents.
++ */
++static void prefetch_mark_dead(struct blame_prefetch *pf, struct blame_origin *o)
++{
++	struct blame_origin **parents;
++	int i, nr;
++
++	o->prefetch_dead = 1;
++	pf->dead++;
++	if (o->prefetch_ahead) {
++		o->prefetch_ahead = 0;
++		pf->ahead_nr--;
++	}
++	if (o->prefetched)
++		drop_origin_blob(o);
++	parents = o->prefetch_parents;
++	nr = o->prefetch_parents_nr;
++	o->prefetch_parents = NULL; /* resolve each edge once */
++	o->prefetch_parents_nr = 0;
++	for (i = 0; i < nr; i++)
++		prefetch_child_resolved(pf, parents[i]);
++	free(parents);
++}
++
++/* One known child of p has been processed by the main loop, or is dead. */
++static void prefetch_child_resolved(struct blame_prefetch *pf, struct blame_origin *p)
++{
++	if (--p->prefetch_pending > 0 || p->suspects || p->prefetch_done ||
++	    p->prefetch_dead)
++		return;
++	prefetch_mark_dead(pf, p);
++}
++
++/*
++ * Called as the main loop starts on 'origin'. Lookahead keeps up to
++ * pf->depth origins expanded ahead of the main loop, newest commit first
++ * (the order sb->commits pops them). The diffs of 'origin' itself are needed
++ * right now, so they stay inline unless an earlier lookahead queued them.
++ */
++static void prefetch_lookahead(struct blame_scoreboard *sb, struct blame_origin *origin)
++{
++	struct blame_prefetch *pf = sb->prefetch;
++	struct blame_origin *o;
++	uint64_t t0;
++
++	if (!pf)
++		return;
++	t0 = getnanotime();
++	if (!origin->prefetch_done) {
++		origin->prefetch_done = 1;
++		if (origin->prefetch_ahead) {
++			origin->prefetch_ahead = 0;
++			pf->ahead_nr--;
++		}
++	}
++	if (!origin->prefetch_expanded) {
++		pf->cold++;
++		prefetch_expand(sb, origin, 0);
++	}
++	while (pf->ahead_nr < pf->depth && (o = prio_queue_get(&pf->frontier))) {
++		o->prefetch_queued = 0;
++		if (o->prefetch_expanded || o->prefetch_dead)
++			continue;
++		prefetch_expand(sb, o, 1);
++		o->prefetch_ahead = 1;
++		pf->ahead_nr++;
++		pf->expanded_ahead++;
++	}
++	pf->la_ns += getnanotime() - t0;
++}
++
++/*
++ * Called when the main loop has finished passing blame from 'origin': its
++ * parents either received lines (and are queued by the main loop) or, if
++ * nothing else can reach them, are dead.
++ */
++static void prefetch_finished(struct blame_scoreboard *sb, struct blame_origin *origin)
++{
++	struct blame_prefetch *pf = sb->prefetch;
++	int i, nr;
++
++	if (!pf)
++		return;
++	nr = origin->prefetch_parents_nr;
++	origin->prefetch_parents_nr = 0; /* resolve each edge once */
++	for (i = 0; i < nr; i++)
++		prefetch_child_resolved(pf, origin->prefetch_parents[i]);
++	FREE_AND_NULL(origin->prefetch_parents);
++}
++
++/* Returns a finished job for this pair, or NULL to diff inline. */
++static struct prefetch_job *prefetch_take(struct blame_scoreboard *sb,
++					  struct blame_origin *parent,
++					  struct blame_origin *target)
++{
++	struct blame_prefetch *pf = sb->prefetch;
++	struct prefetch_job *job;
++
++	if (!pf || strcmp(parent->path, target->path))
++		return NULL;
++	job = strmap_get(&pf->jobs, prefetch_key(pf, parent, target));
++	if (!job) {
++		pf->missed++;
++		return NULL;
++	}
++	pthread_mutex_lock(&pf->mutex);
++	if (job->state == PREFETCH_QUEUED) {
++		/* No worker got to it yet: run it here rather than wait. */
++		prefetch_dequeue_locked(pf, job);
++		job->state = PREFETCH_RUNNING;
++		pthread_mutex_unlock(&pf->mutex);
++		prefetch_run_job(job);
++		pthread_mutex_lock(&pf->mutex);
++		job->state = PREFETCH_DONE;
++		prefetch_unpin_locked(job);
++		pf->stolen++;
++	} else if (job->state == PREFETCH_RUNNING) {
++		pf->waited++;
++		while (job->state == PREFETCH_RUNNING)
++			pthread_cond_wait(&pf->done_cond, &pf->mutex);
++	} else if (job->state == PREFETCH_DONE) {
++		pf->hit++;
++	}
++	pthread_mutex_unlock(&pf->mutex);
++	if (job->state != PREFETCH_DONE) {
++		pf->missed++;
++		return NULL; /* cancelled */
++	}
++	return job;
++}
++
++static void prefetch_start(struct blame_scoreboard *sb)
++{
++	struct blame_prefetch *pf;
++	const char *depth = getenv("GIT_TEST_BLAME_LOOKAHEAD");
++	int i;
++
++	CALLOC_ARRAY(pf, 1);
++	pthread_mutex_init(&pf->mutex, NULL);
++	pthread_cond_init(&pf->work_cond, NULL);
++	pthread_cond_init(&pf->done_cond, NULL);
++	strmap_init(&pf->jobs);
++	strbuf_init(&pf->key, 0);
++	pf->frontier.compare = compare_origins_by_reverse_commit_date;
++	pf->nr_threads = sb->num_threads;
++	/*
++	 * Origins expanded ahead of the main loop. Most commits do not touch
++	 * the file and pass blame through without a diff, so this has to be
++	 * much larger than the number of threads to keep them busy.
++	 */
++	/*
++	 * Without changed-path Bloom filters every lookahead step is a full
++	 * tree diff, and steps spent on branches the main loop never visits
++	 * can cost more than the diffs they save, so stay close behind it.
++	 */
++	pf->depth = depth ? atoi(depth) : sb->bloom_data ? 256 : 16;
++	if (pf->depth < 1)
++		pf->depth = 1;
++	CALLOC_ARRAY(pf->threads, pf->nr_threads);
++	for (i = 0; i < pf->nr_threads; i++)
++		if (pthread_create(&pf->threads[i], NULL, prefetch_worker, pf))
++			die(_("unable to create blame prefetch thread"));
++	sb->prefetch = pf;
++	active_prefetch = pf;
++}
++
++static void prefetch_stop(struct blame_scoreboard *sb)
++{
++	struct blame_prefetch *pf = sb->prefetch;
++	struct hashmap_iter iter;
++	struct strmap_entry *e;
++	struct prefetch_job *job;
++	int i;
++
++	if (!pf)
++		return;
++	pthread_mutex_lock(&pf->mutex);
++	while ((job = pf->queue_head)) {
++		prefetch_dequeue_locked(pf, job);
++		job->state = PREFETCH_CANCELLED;
++		prefetch_unpin_locked(job);
++	}
++	pf->shutdown = 1;
++	pthread_cond_broadcast(&pf->work_cond);
++	pthread_mutex_unlock(&pf->mutex);
++	for (i = 0; i < pf->nr_threads; i++)
++		pthread_join(pf->threads[i], NULL);
++
++	if (getenv("GIT_TRACE_BLAME_PREFETCH"))
++		fprintf(stderr, "blame prefetch: threads %d depth %d submitted %lu hit %lu "
++			"waited %lu stolen %lu missed %lu lookahead_steps %lu new_origins %lu "
++			"held %lu cold %lu expanded_ahead %lu dead %lu ahead_nr %d frontier %d lookahead_ms %.1f\n", pf->nr_threads, pf->depth,
++			pf->submitted, pf->hit, pf->waited, pf->stolen, pf->missed,
++			pf->la_steps, pf->la_new_origins, (unsigned long)pf->held_nr, pf->cold, pf->expanded_ahead, pf->dead, pf->ahead_nr, (int)pf->frontier.nr, pf->la_ns / 1e6);
++
++	active_prefetch = NULL;
++	sb->prefetch = NULL;
++	clear_prio_queue(&pf->frontier);
++	for (i = 0; i < (int)pf->held_nr; i++) {
++		struct blame_origin *held = pf->held[i];
++		held->prefetch_held = held->prefetch_queued = 0;
++		held->prefetch_expanded = held->prefetch_ahead = 0;
++		held->prefetch_done = held->prefetch_dead = 0;
++		held->prefetch_pending = 0;
++		blame_origin_decref(held);
++	}
++	free(pf->held);
++	strmap_for_each_entry(&pf->jobs, &iter, e) {
++		job = e->value;
++		free(job->hunks);
++		free(job);
++	}
++	strmap_clear(&pf->jobs, 0);
++	strbuf_release(&pf->key);
++	pthread_mutex_destroy(&pf->mutex);
++	pthread_cond_destroy(&pf->work_cond);
++	pthread_cond_destroy(&pf->done_cond);
++	free(pf->threads);
++	free(pf);
++}
++
++#else /* NO_PTHREADS */
++struct prefetch_job { int rc; long *hunks; size_t nr; };
++static void prefetch_quiesce(struct blame_origin *o UNUSED) {}
++static void prefetch_lookahead(struct blame_scoreboard *sb UNUSED,
++			       struct blame_origin *origin UNUSED) {}
++static struct prefetch_job *prefetch_take(struct blame_scoreboard *sb UNUSED,
++					  struct blame_origin *parent UNUSED,
++					  struct blame_origin *target UNUSED) { return NULL; }
++static void prefetch_start(struct blame_scoreboard *sb UNUSED) {}
++static void prefetch_stop(struct blame_scoreboard *sb UNUSED) {}
++static void prefetch_finished(struct blame_scoreboard *sb UNUSED,
++			      struct blame_origin *origin UNUSED) {}
++#endif
++
++/* diff_hunks() for pass_blame_to_parent(), using a prefetched result if any. */
++static int blame_diff_hunks(struct blame_scoreboard *sb,
++			    struct blame_origin *parent, struct blame_origin *target,
++			    mmfile_t *file_p, mmfile_t *file_o,
++			    struct blame_chunk_cb_data *d)
++{
++	struct prefetch_job *job = prefetch_take(sb, parent, target);
++	size_t i;
++
++	if (!job)
++		return diff_hunks(file_p, file_o, blame_chunk_cb, d, sb->xdl_opts);
++	if (job->rc)
++		return job->rc;
++	for (i = 0; i < job->nr; i += 4)
++		blame_chunk_cb(job->hunks[i], job->hunks[i + 1],
++			       job->hunks[i + 2], job->hunks[i + 3], d);
+ 	return 0;
+ }
+ 
+@@ -1961,7 +2522,7 @@
+ 			 &sb->num_read_blob, ignore_diffs);
+ 	sb->num_get_patch++;
+ 
+-	if (diff_hunks(&file_p, &file_o, blame_chunk_cb, &d, sb->xdl_opts))
++	if (blame_diff_hunks(sb, parent, target, &file_p, &file_o, &d))
+ 		die("unable to generate diff (%s -> %s)",
+ 		    oid_to_hex(&parent->commit->object.oid),
+ 		    oid_to_hex(&target->commit->object.oid));
+@@ -2343,8 +2904,14 @@
+ 
+ 	if (!porigin->file.ptr && origin->file.ptr) {
+ 		/* Steal its file */
++		prefetch_quiesce(origin);
+ 		porigin->file = origin->file;
++		porigin->prefetched = origin->prefetched;
+ 		origin->file.ptr = NULL;
++		origin->prefetched = 0;
++	} else if (porigin->prefetched && origin->file.ptr) {
++		/* stock git would have stolen origin's file instead of reading this one */
++		porigin->prefetched = 0;
+ 	}
+ 	suspects = origin->suspects;
+ 	origin->suspects = NULL;
+@@ -2421,6 +2988,8 @@
+ 	struct blame_entry *toosmall = NULL;
+ 	struct blame_entry *blames, **blametail = &blames;
+ 
++	prefetch_lookahead(sb, origin);
++
+ 	num_sg = num_scapegoats(revs, commit, sb->reverse);
+ 	if (!num_sg)
+ 		goto finish;
+@@ -2576,6 +3145,7 @@
+ 	drop_origin_blob(origin);
+ 	if (sg_buf != sg_origin)
+ 		free(sg_origin);
++	prefetch_finished(sb, origin);
+ }
+ 
+ /*
+@@ -2586,6 +3156,11 @@
+ {
+ 	struct rev_info *revs = sb->revs;
+ 	struct commit *commit = prio_queue_get(&sb->commits);
++
++	if (sb->num_threads > 1 && !sb->reverse &&
++	    !(opt & (PICKAXE_BLAME_MOVE | PICKAXE_BLAME_COPY)) &&
++	    !oidset_size(&sb->ignore_list))
++		prefetch_start(sb);
+ 
+ 	while (commit) {
+ 		struct blame_entry *ent;
+@@ -2644,6 +3219,7 @@
+ 		if (sb->debug) /* sanity */
+ 			sanity_check_refcnt(sb);
+ 	}
++	prefetch_stop(sb);
+ }
+ 
+ /*
+--- git-src/builtin/blame.c	2026-11-29 23:30:17
++++ git-par/builtin/blame.c	2026-11-29 23:57:57
+@@ -30,6 +30,7 @@
+ #include "odb.h"
+ #include "pager.h"
+ #include "blame.h"
++#include "thread-utils.h"
+ #include "refs.h"
+ #include "setup.h"
+ #include "tag.h"
+@@ -946,6 +947,7 @@
+ 	struct string_list ignore_rev_list = STRING_LIST_INIT_NODUP;
+ 	int output_option = 0, opt = 0;
+ 	int show_stats = 0;
++	int num_threads = -1;
+ 	const char *revs_file = NULL;
+ 	const char *contents_from = NULL;
+ 	const struct option options[] = {
+@@ -953,6 +955,7 @@
+ 		OPT_BOOL('b', NULL, &blank_boundary, N_("do not show object names of boundary commits (Default: off)")),
+ 		OPT_BOOL(0, "root", &show_root, N_("do not treat root commits as boundaries (Default: off)")),
+ 		OPT_BOOL(0, "show-stats", &show_stats, N_("show work cost statistics")),
++		OPT_INTEGER(0, "threads", &num_threads, N_("compute diffs speculatively on <n> threads (0 = all CPUs; default 1)")),
+ 		OPT_BOOL(0, "progress", &show_progress, N_("force progress reporting")),
+ 		OPT_BIT(0, "score-debug", &output_option, N_("show output score for blame entries"), OUTPUT_SHOW_SCORE),
+ 		OPT_BIT('f', "show-name", &output_option, N_("show original filename (Default: auto)"), OUTPUT_SHOW_NAME),
+@@ -1177,6 +1180,11 @@
+ 	}
+ 
+ 	init_scoreboard(&sb);
++	if (num_threads < 0) {
++		const char *env = getenv("GIT_TEST_BLAME_THREADS");
++		num_threads = env ? atoi(env) : 1;
++	}
++	sb.num_threads = num_threads ? num_threads : online_cpus();
+ 	sb.revs = &revs;
+ 	sb.contents_from = contents_from;
+ 	sb.reverse = reverse;
