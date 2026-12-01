@@ -1,5 +1,7 @@
 # Profiling observations
 
+> **Archived (standalone-engine phase).** Not the paper's subject; see [../paper-focus.md](../paper-focus.md) and [README.md](README.md).
+
 Measured on Apple M4 (10 logical cores), Git 2.54.0 (Apple Git-157).
 The repeated uninstrumented benchmark is the performance evidence. The separate
 cProfile runs are diagnostic, slower, and never substituted for benchmark times.

@@ -1,0 +1,52 @@
+[
+ {
+  "name": "linux:kernel/bpf/verifier.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "kernel/bpf/verifier.c",
+  "kind": "hot",
+  "bytes": 747808,
+  "lines": 24399,
+  "commits_touching": 2116
+ },
+ {
+  "name": "linux:sound/hda/codecs/realtek/alc269.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "sound/hda/codecs/realtek/alc269.c",
+  "kind": "hot",
+  "bytes": 372163,
+  "lines": 9860,
+  "commits_touching": 346
+ },
+ {
+  "name": "linux:kernel/sched/ext/ext.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "kernel/sched/ext/ext.c",
+  "kind": "hot",
+  "bytes": 391414,
+  "lines": 12592,
+  "commits_touching": 237
+ },
+ {
+  "name": "linux:fs/smb/server/smb2pdu.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "fs/smb/server/smb2pdu.c",
+  "kind": "hot",
+  "bytes": 369133,
+  "lines": 13290,
+  "commits_touching": 456
+ },
+ {
+  "name": "linux:include/linux/bpf_verifier.h",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "include/linux/bpf_verifier.h",
+  "kind": "hot",
+  "bytes": 68141,
+  "lines": 2056,
+  "commits_touching": 401
+ }
+]

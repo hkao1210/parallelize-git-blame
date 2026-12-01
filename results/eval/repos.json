@@ -1,0 +1,41 @@
+{
+ "sqlite": {
+  "url": "https://github.com/sqlite/sqlite.git",
+  "condition": "small tree, large core files changed very often",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
+  "commits": 33452,
+  "merges": 2437,
+  "merge_fraction": 0.07285065168001913,
+  "first_parent_commits": 24483,
+  "tree_files": 2327,
+  "pack_mib": 316.6904296875,
+  "commit_date": "2026-11-30T15:07:20Z"
+ },
+ "llvm-project": {
+  "url": "https://github.com/llvm/llvm-project.git",
+  "condition": "linear history, very large tree, very sparse changes per file",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
+  "revision": "6b87a4304ff47b0787d8d9fab10317471c7bda61",
+  "commits": 611491,
+  "merges": 5,
+  "merge_fraction": 8.176735225865957e-06,
+  "first_parent_commits": 604063,
+  "tree_files": 192793,
+  "pack_mib": 3898.3203125,
+  "commit_date": "2026-11-30T11:00:31-06:00"
+ },
+ "linux": {
+  "url": "https://github.com/torvalds/linux.git",
+  "condition": "merge-heavy history, large tree, sparse changes per file",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "commits": 1509209,
+  "merges": 113948,
+  "merge_fraction": 0.07550180259990498,
+  "first_parent_commits": 77781,
+  "tree_files": 97390,
+  "pack_mib": 3962.83203125,
+  "commit_date": "2026-11-30T13:12:04-08:00"
+ }
+}

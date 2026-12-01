@@ -1,28 +1,51 @@
-# Current limitations (2026-11-18)
+# Limitations (2026-12-01)
 
-The performance prototype has bounded independent Git diff workers and disjoint
-backward windows. Dense composition is sequential; no parallel composition tree
-or compact interval representation has been implemented. Python blob caching is
-per invocation, eager, and unbounded with history size. Speculative windows save
-diff work, not the full-history validation or initial object reads. Since
-2026-11-29 diffs run in-process and history/blob reads use one Git process each;
-the remaining cost is Python startup and GIL-bound dense summary construction
-(see optimization-results.md), which threads cannot parallelize.
+What the current evidence for the `--threads` patch does and does not show.
+Limitations of the earlier standalone engine are in
+[archive/limitations-standalone.md](archive/limitations-standalone.md).
 
-Only complete linear histories with a regular target present in every nonempty
-tree are accepted. This excludes many real files created later in a project's
-life. No merges, rename ancestry, attributes, ignored revisions, -M/-C, or binary
-NUL content. Global/system configuration is sanitized. Empirical correctness is
-not a proof for all histories or all Git builds; upstream source inspection is
-not verification of Apple's patches.
+## Evidence
 
-The benchmark uses two files from one real historical repository and two
-synthetic histories, on one machine. Warmed cache runs only; no controlled cold
-cache, affinity, or frequency isolation. Process-tree memory is sampled, and
-byte counts are logical payloads rather than measured physical disk I/O. Native
-work counters and custom stage profiling do not constitute a detailed native
-CPU hotspot profile. Broad performance generality remains unverified.
+- **One machine.** Apple M4 with 4 performance and 6 efficiency cores. Thread
+  counts above 4 land on the slower efficiency cores, so this machine cannot
+  separate "the serial main thread saturates" from "there are only four fast
+  cores". A machine with many fast cores is needed for any claim about
+  thread scaling.
+- **Warm caches only.** No cold-cache runs, no CPU pinning, no frequency
+  control.
+- **Variation between sessions.** About ±15% on this laptop. Comparisons are
+  only valid within one interleaved session.
+- **Depths tuned on git.git.** The constants 256 and 16 were chosen on
+  git.git, which is why it is not one of the evaluation repositories.
+- **Evaluation not yet run.** Results so far cover git.git, zlib and one
+  generated history. The three-repository evaluation is in progress; see
+  [evaluation.md](evaluation.md).
 
-Novelty is not established. The broad parallel-blame idea predates this project;
-see `docs/novelty-review.md`. Any conclusion about the current architecture must
-not be generalized into a proof that every parallel blame algorithm is slow.
+## Design scope
+
+- **Only the diffs run in parallel.** The commit walk, tree diffs
+  (`find_origin`), blob reads and bookkeeping stay on the main thread, which
+  bounds the speedup. Parallelizing `find_origin` would raise the ceiling but
+  needs Git's diff machinery (the global `diff_queued_diff`) made thread-safe.
+- **Fixed depth.** The depth is a constant chosen by whether Bloom filters
+  exist. It does not adapt to the history or the file. The budget counts
+  commits, not queued diffs, so files that change rarely get little
+  parallelism from a given depth.
+- **Options that take the stock path:** `-M`/`-C`, `--reverse`,
+  `--ignore-rev`, and builds without pthreads. These are not parallelized and
+  not measured.
+- **Observable difference:** trace2's Bloom-filter query counters include the
+  lookahead's queries. Blame output itself is unchanged.
+
+## Correctness
+
+The evidence is empirical: byte-for-byte sweeps, Git's own blame tests
+forced multithreaded, and sanitizer builds. It is not a proof for every
+history, option combination or platform. Only macOS/arm64 has been tested.
+
+## Novelty
+
+Threading `git blame` was proposed in 2019 (Tavares); see
+[novelty-review.md](novelty-review.md). The paper's claims rest on the
+lookahead design and the depth analysis. A full audit of Git mailing-list
+patches has not been done.

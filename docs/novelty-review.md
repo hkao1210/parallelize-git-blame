@@ -1,6 +1,30 @@
 # Prior-art review — 2026-11-18
 
-## Finding
+## Relevance to the current direction (2026-12-01)
+
+The review below was written for the standalone engine (edge summaries and
+speculative windows; see [archive/](archive/README.md)). Its sources still
+apply to the paper's subject, the `git blame --threads` patch:
+
+- **Tavares (2019)** proposed threading blame inside Git but did not
+  implement it. The paper must cite this and not claim that parallel blame
+  is new.
+- **Stolee (2022)**: changed-path Bloom filters are the serial optimization
+  the lookahead's cost depends on. With them, a lookahead step is cheap and
+  deep speculation pays. Without them, it doesn't.
+- **Git's 2014 blame rewrite** introduced the commit priority queue that the
+  lookahead follows.
+
+The claim the paper can defend is narrower: a speculative lookahead inside
+stock Git that keeps output byte-identical, plus an analysis of how the
+lookahead depth trades parallel work exposed against wasted speculation
+across repository conditions. See [paper-focus.md](paper-focus.md). Still
+needed: searches specific to this claim (speculative or prefetching
+lookahead in Git or other version-control tools, thread-level speculation
+over commit graphs) and an audit of Git mailing-list patches touching
+`blame.c`.
+
+## Finding (engine phase, 2026-11-18)
 
 The broad idea of parallel Git blame is **not novel**. A narrower contribution
 combining exact Git-compatible edge summaries with demand-driven speculative
@@ -62,7 +86,7 @@ The PMC article endpoint returned a bot challenge; the authors' PDF was used
 instead. A comprehensive Git mailing-list patch audit and citation-forward
 review of annotation algorithms have not been completed.
 
-## Defensible contribution if experiments justify it
+## Defensible contribution if experiments justify it (engine phase; superseded by the section at the top)
 
 An empirical study of when exact single-file Git provenance can profit from
 bounded speculative parallel edge processing, including negative cases, work

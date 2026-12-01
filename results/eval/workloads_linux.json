@@ -1,0 +1,172 @@
+[
+ {
+  "name": "linux:kernel/bpf/verifier.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "kernel/bpf/verifier.c",
+  "kind": "hot",
+  "bytes": 747808,
+  "lines": 24399,
+  "commits_touching": 2116
+ },
+ {
+  "name": "linux:sound/hda/codecs/realtek/alc269.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "sound/hda/codecs/realtek/alc269.c",
+  "kind": "hot",
+  "bytes": 372163,
+  "lines": 9860,
+  "commits_touching": 346
+ },
+ {
+  "name": "linux:kernel/sched/ext/ext.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "kernel/sched/ext/ext.c",
+  "kind": "hot",
+  "bytes": 391414,
+  "lines": 12592,
+  "commits_touching": 237
+ },
+ {
+  "name": "linux:fs/smb/server/smb2pdu.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "fs/smb/server/smb2pdu.c",
+  "kind": "hot",
+  "bytes": 369133,
+  "lines": 13290,
+  "commits_touching": 456
+ },
+ {
+  "name": "linux:include/linux/bpf_verifier.h",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "include/linux/bpf_verifier.h",
+  "kind": "hot",
+  "bytes": 68141,
+  "lines": 2056,
+  "commits_touching": 401
+ },
+ {
+  "name": "linux:drivers/cpuidle/dt_idle_genpd.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "drivers/cpuidle/dt_idle_genpd.c",
+  "kind": "random 1-4KiB",
+  "bytes": 4039,
+  "lines": 195,
+  "commits_touching": 7
+ },
+ {
+  "name": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+  "kind": "random 1-4KiB",
+  "bytes": 1246,
+  "lines": 37,
+  "commits_touching": 1
+ },
+ {
+  "name": "linux:arch/powerpc/include/asm/highmem.h",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "arch/powerpc/include/asm/highmem.h",
+  "kind": "random 1-4KiB",
+  "bytes": 2079,
+  "lines": 70,
+  "commits_touching": 27
+ },
+ {
+  "name": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+  "kind": "random 4-16KiB",
+  "bytes": 5884,
+  "lines": 251,
+  "commits_touching": 22
+ },
+ {
+  "name": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "drivers/clk/sophgo/clk-sg2042-pll.c",
+  "kind": "random 4-16KiB",
+  "bytes": 15142,
+  "lines": 558,
+  "commits_touching": 7
+ },
+ {
+  "name": "linux:fs/ntfs/unistr.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "fs/ntfs/unistr.c",
+  "kind": "random 4-16KiB",
+  "bytes": 14762,
+  "lines": 488,
+  "commits_touching": 13
+ },
+ {
+  "name": "linux:tools/perf/util/s390-cpumsf.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "tools/perf/util/s390-cpumsf.c",
+  "kind": "random 16-64KiB",
+  "bytes": 34776,
+  "lines": 1174,
+  "commits_touching": 31
+ },
+ {
+  "name": "linux:drivers/nvme/target/admin-cmd.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "drivers/nvme/target/admin-cmd.c",
+  "kind": "random 16-64KiB",
+  "bytes": 45866,
+  "lines": 1737,
+  "commits_touching": 183
+ },
+ {
+  "name": "linux:drivers/pinctrl/pinctrl-zynq.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "drivers/pinctrl/pinctrl-zynq.c",
+  "kind": "random 16-64KiB",
+  "bytes": 43026,
+  "lines": 1215,
+  "commits_touching": 30
+ },
+ {
+  "name": "linux:sound/isa/es18xx.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "sound/isa/es18xx.c",
+  "kind": "random 64+KiB",
+  "bytes": 67607,
+  "lines": 2337,
+  "commits_touching": 84
+ },
+ {
+  "name": "linux:drivers/net/ipa/gsi.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "drivers/net/ipa/gsi.c",
+  "kind": "random 64+KiB",
+  "bytes": 69404,
+  "lines": 2434,
+  "commits_touching": 160
+ },
+ {
+  "name": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "path": "drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+  "kind": "random 64+KiB",
+  "bytes": 91088,
+  "lines": 2848,
+  "commits_touching": 183
+ }
+]

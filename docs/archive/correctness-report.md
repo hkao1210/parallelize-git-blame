@@ -1,5 +1,7 @@
 # Correctness checkpoint
 
+> **Archived (standalone-engine phase).** Not the paper's subject; see [../paper-focus.md](../paper-focus.md) and [README.md](README.md).
+
 - Installed Git: 2.54.0 (Apple Git-157).
 - Histories: 111 (11 deterministic, 100 seeded randomized).
 - Revision comparisons: 731.

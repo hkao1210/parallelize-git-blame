@@ -1,5 +1,7 @@
 # Standalone C + In-Process `.git` Reader Results (v2 & v3, 2026-11-29)
 
+> **Archived (standalone-engine phase).** Not the paper's subject; see [../paper-focus.md](../paper-focus.md) and [README.md](README.md).
+
 Moving from the GIL-bound Python + ctypes prototype (`v1`) to a standalone portable POSIX C11 binary (`native/pb_blame`) with compact interval summaries, parallel tree/blob decompression, and in-process `.git` packfile/loose-object access (`v3`) makes parallel `git blame` **2.08–11.43× faster than native `git blame --line-porcelain`** end-to-end across all 9 workloads, and **1.48–2.45× faster** even under equal-byte `--porcelain` output.
 
 All measurements below were recorded on Apple Silicon M4 (10 logical CPUs: 4 Performance + 6 Efficiency cores, macOS 26 / Darwin 25.6.0, `git version 2.54.0 (Apple Git-157)`) using 15 interleaved repetitions per configuration with `stdout` discarded (`bench/uninstrumented.py`, `bench/fair_output.py`), after verifying 100% exact oracle attribution parity against `git blame --line-porcelain`.
@@ -19,7 +21,7 @@ Notes:
 - `v0` ratios are historical from `results/performance/summary.csv` (measured on a different machine).
 - `v1` (`results/v3/v1_same_machine.json`), `v2` (`results/v2/uninstrumented.json`), and `v3` (`results/v3/uninstrumented.json`) are all measured uninstrumented on this same M4 machine.
 
-![Progression v0 to v3](../results/v3/charts/progression.png)
+![Progression v0 to v3](../../results/v3/charts/progression.png)
 
 ---
 
@@ -44,7 +46,7 @@ Internal median stage breakdown (`results/v2/breakdown.json` vs `results/v3/brea
 | `recent_rewrite` v2 (`win-8`) | 4.88 | 2.16 | 0.71 | 0.05 | 0.28 | 8.34 |
 | `recent_rewrite` v3 (`win-4`) | **0.21** | **0.86** | **0.69** | 0.02 | 0.25 | **2.10** |
 
-![Stage breakdown](../results/v3/charts/stage_breakdown.png)
+![Stage breakdown](../../results/v3/charts/stage_breakdown.png)
 
 ---
 
@@ -69,7 +71,7 @@ Key observations:
 2. **Strong scaling grows with work per query:** On `deep_persistent` (256 commits × 16,000 lines = ~81 MB diff input), end-to-end scaling reaches **3.12×** (`93.1 ms → 29.8 ms`), and internal compute scales **3.56×** (`88.5 ms → 24.8 ms`) across the 4P+6E cores.
 3. **Speculative windowing (`deep_rewrite`):** On `deep_rewrite` (full rewrite at commit 250), `full-8` takes `29.5 ms` while `windowed-4` stops after the first 8-commit window and finishes in **`5.4 ms` (`11.43×` faster than native)**, loading only ~2.5% of the blob payload.
 
-![Strong scaling and 9-workload summary](../results/v3/charts/strong_scaling.png)
+![Strong scaling and 9-workload summary](../../results/v3/charts/strong_scaling.png)
 
 ---
 
@@ -93,7 +95,7 @@ Two takeaways stand out:
 1. A substantial fraction of native Git's `47–48 ms` on `persistent` / `recent_rewrite` (`--line-porcelain`) really was output serialization (`git --porcelain` drops to `12.5–15.2 ms`).
 2. Even with identical output bytes (`--format porcelain` vs `git --porcelain`, and `--format line-porcelain` vs `git --line-porcelain`), **`pb_blame` beats native Git on all 9 workloads by 1.50–2.39× (`--porcelain`) and 1.79–9.85× (`--line-porcelain`)**.
 
-![Fair output comparison](../results/v3/charts/fair_output.png)
+![Fair output comparison](../../results/v3/charts/fair_output.png)
 
 ---
 

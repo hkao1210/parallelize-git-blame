@@ -1,0 +1,72 @@
+\section{Introduction}
+\label{sec:intro}
+
+Git~\cite{git} is the dominant version control system for software
+development \todo{cite a usage survey}. One of its most common
+history queries is \texttt{git blame}, which reports, for every line of a
+file, the commit that last changed it. Developers use blame to find who
+introduced a bug and why a line exists, and code review and repository
+mining tools call it at scale~\cite{gote2019git2net}. On long-lived files in
+large repositories, a single blame takes hundreds of milliseconds to many
+seconds, and it runs on one core.
+
+Blame is hard to parallelize because its order defines its result. Stock Git
+walks the file's history newest commit first. At each commit it finds the
+file in each parent, diffs the two versions, and passes every unchanged line
+on to the parent. Lines that changed stay with the commit. Which commits the
+walk visits, and which diffs it needs, depend on what earlier steps passed
+along. Even so, the walk spends much of its time in work that does not depend
+on that order: computing diffs with xdiff, Git's implementation of the Myers
+algorithm~\cite{myers1986ond}. On git.git's \texttt{diff.c}, xdiff takes 39\%
+of the run time without a commit-graph and 67\% with one
+(\S\ref{sec:background}). Each diff is a pure function of two file versions.
+
+This paper presents \sys, which parallelizes blame inside stock Git by
+\emph{speculative lookahead}. A lookahead on the main thread runs ahead of
+blame's own commit walk, in the same order. It predicts which diffs the walk
+will need and queues them for worker threads. When the walk reaches a diff,
+it replays the precomputed result in order, exactly as the inline diff would
+have produced it. Output is therefore byte-identical to stock Git, and every
+option, the commit walk and the bookkeeping remain stock code.
+
+The central design question is \emph{how far ahead to speculate}. A deeper
+lookahead exposes more diffs to the workers, but each lookahead step costs
+time on the main thread, the same thread that bounds the speedup. Whether a
+step is cheap depends on the repository. With changed-path Bloom
+filters~\cite{bloom1970space,stolee2022history}, a step usually costs a
+filter lookup. Without them, it costs a tree diff. The lookahead budget is
+also counted in commits, while only the commits that change the file produce
+work: on git.git, about 7\% of the commits blame visits. A budget that looks
+generous can therefore produce few diffs. On git.git with Bloom filters,
+raising the depth from 8 to 256 raises the speedup from $1.29\times$ to
+$2.10\times$. Without a commit-graph, the same change makes blame slower than
+stock Git. On our three evaluation repositories, by contrast, depth 256 beats
+depth 16 even without a commit-graph, except on single files with many dead
+branches. The right depth is a property of the history and the file, not only
+of the commit-graph.
+
+This paper makes the following contributions:
+\begin{itemize}
+  \item \textbf{Speculative lookahead for blame inside stock Git}
+    (\S\ref{sec:design}). The lookahead follows the main walk's order and
+    parent handling, tracks which branches the walk will never visit, and
+    replays precomputed diffs in order. The patch is about 600 lines in
+    Git's \texttt{blame.c} and is off by default.
+  \item \textbf{An analysis of lookahead depth} (\S\ref{sec:eval}). It shows
+    how depth trades parallel work exposed against wasted speculation, and how
+    the best depth depends on the cost of one lookahead step and on how often
+    the file changes.
+  \item \textbf{An evaluation on three large repositories} chosen for
+    different history shapes: Linux (merge-heavy), llvm-project (linear, very
+    large tree) and SQLite (small tree, files that change often), each in
+    three commit-graph states (\S\ref{sec:eval}). With Bloom filters and 4
+    threads, \sys{} blames the most frequently changed files
+    $1.32$--$1.78\times$ faster than stock Git (up to $2.43\times$ on one
+    file); depth moves the speedup by up to 0.44, while threads beyond four
+    add at most 0.03. On rarely changed files, \sys{} is within $-3\%$ and
+    $+5\%$ of stock Git.
+  \item \textbf{Evidence of exact output}: byte-for-byte comparison with stock
+    Git across files and option sets and in all 1,477 benchmark
+    configurations, Git's own blame test suite forced
+    multithreaded, and sanitizer builds.
+\end{itemize}

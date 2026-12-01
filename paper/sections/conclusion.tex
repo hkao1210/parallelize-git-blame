@@ -1,0 +1,26 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented \sys, a speculative lookahead that parallelizes
+\texttt{git blame} inside stock Git with byte-identical output. On Linux,
+llvm-project and SQLite, \sys{} blames frequently changed files
+$1.32$--$1.78\times$ faster than stock Git with Bloom filters and 4 threads,
+and up to $2.43\times$ on a single file, while files that rarely change run
+within a few percent of stock Git.
+
+The parameter that decides these results is the lookahead depth, not the
+thread count. Because the budget is counted in commits while the work comes
+in diffs, a lookahead must run tens to hundreds of commits ahead to keep even
+a few diffs in flight; and because faster walks reach queued diffs sooner,
+Bloom filters call for a deeper lookahead, not a shallower one. Beyond two to
+four threads, extra workers add almost nothing at any depth.
+
+The evaluation points to three directions. First, an adaptive depth: a budget
+counted in queued diffs rather than commits, or one that backs off on
+branches that keep dying, would capture the gains a fixed depth leaves
+without Bloom filters while protecting merge-heavy files. Second, the
+per-commit cost of the lookahead's bookkeeping, which is what \sys{} pays on
+files that rarely change. Third, parallelizing the commit walk itself, which
+would raise the serial bound but requires making Git's tree-diff machinery
+thread-safe. Move and copy detection, which needs many independent extra
+diffs, is a natural further target.

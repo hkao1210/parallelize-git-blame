@@ -1,0 +1,42 @@
+% 摘要：100--400 字。說明問題、方法、主要成果（請附具體數字）。
+% Numbers from results/eval/figures (run of 2026-12-01).
+%
+% Earlier draft, kept for reference:
+% The vast majority of programmers worldwide rely on Git to act as version
+% control when developing software [TODO: Cite some source stating how popular
+% git is.]. This paper presents Pblame, a parallelized implementation of the
+% popular "git blame" command, which utilises multithreading to speed up the
+% runtime. We evaluate Pblame on 3 real-world repositories representing 3 types
+% of projects and show that Pblame achieves up to 2.1x speedup over the native
+% single-threaded implementation on 32 threads.
+
+\texttt{git blame}, which reports the commit that last changed each line of a
+file, is one of Git's most common history queries, and on long-lived files in
+large repositories it takes seconds on a single core. Its result depends on
+the order of its commit walk, which makes it hard to parallelize. Yet much
+of its time goes to diffing pairs of file versions, work that is independent
+once the walk knows which pairs it needs.
+
+This paper presents \sys, which parallelizes blame inside stock Git by
+speculative lookahead. A lookahead on the main thread runs ahead of blame's
+own walk in the same order, predicts which diffs the walk will need, and
+queues them for worker threads. The walk replays the precomputed diffs in
+order, so output is byte-identical to stock Git, and every option, the walk
+and the bookkeeping remain stock code.
+
+We show that the decisive design parameter is not the thread count but how far
+ahead to speculate. A deeper lookahead exposes more diffs, but each
+lookahead step costs serial time, and only the commits that change the file
+produce work. The best depth therefore depends on whether the repository has
+changed-path Bloom filters and on its history shape. We evaluate \sys{} on
+Linux, llvm-project and SQLite, each in three commit-graph states. With 4
+threads and Bloom filters, \sys{} blames the most frequently changed files
+$1.32$--$1.78\times$ faster than stock Git on average, and up to
+$2.43\times$ on a single file. Depth matters more than thread count: on
+SQLite with Bloom filters, raising the depth from 8 to 1024 raises the
+speedup from $1.25\times$ to $1.68\times$, while going from 4 to 8 threads
+adds at most 0.02. Without Bloom filters, a deeper lookahead than \sys's
+conservative default would gain up to a further 0.19. On files that rarely
+change, \sys{} runs within $-3\%$ and $+5\%$ of stock Git. Output matched
+stock Git byte-for-byte in all 1,477 benchmark configurations, and Git's own
+blame tests pass with \sys{} forced on.

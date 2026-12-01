@@ -1,0 +1,328 @@
+\section{Evaluation}
+\label{sec:eval}
+
+We answer four questions:
+\begin{description}
+  \item[RQ1] Is \sys's output identical to stock Git?
+  \item[RQ2] How does lookahead depth affect the speedup, and why?
+  \item[RQ3] How does the best depth change with history shape and
+    commit-graph state?
+  \item[RQ4] How far does thread count matter, and what bounds the speedup?
+\end{description}
+
+\subsection{Experimental Setup}
+\label{sec:eval-setup}
+
+\begin{table}[t]
+  \caption{Experimental platform.}
+  \label{tab:setup}
+  \begin{tabular}{ll}
+    \toprule
+    Component & Specification \\
+    \midrule
+    CPU       & Apple M4 \\
+    Cores     & 4 performance, 6 efficiency \\
+    Memory    & 16\,GB \\
+    OS        & macOS 26.6 \\
+    Compiler  & Apple clang 21.0, \texttt{-O2} \\
+    Baseline  & Git v2.54.0, same flags \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Platform.} Table~\ref{tab:setup}. Stock Git and \sys{} are built
+from the same Git v2.54.0 source with the same flags; the only difference is
+the patch. All runs ignore system and global Git configuration.
+
+\paragraph{Repositories.}
+We tuned \sys{} on git.git, so we evaluate it on three other repositories,
+chosen to stress different parts of the lookahead
+(Table~\ref{tab:repos}). Linux has a merge-heavy history and a large tree, so
+it is the hardest case for dead-branch speculation and for lookahead steps
+without Bloom filters. llvm-project has a linear history and a very large
+tree, in which most files change in a tiny fraction of commits, so the
+lookahead walks many commits for few diffs. SQLite has a small tree and large
+core files that change very often, which is the best case for parallel
+diffs. Each repository is a full-history clone pinned at one revision.
+
+\begin{table}[t]
+  \caption{Evaluation repositories at the pinned revisions.}
+  \label{tab:repos}
+  \begin{tabular}{lrrr}
+    \toprule
+    Repository & Commits & Merges & Files \\
+    \midrule
+    Linux        & 1,509,209 & 113,948 (7.6\%) & 97,390 \\
+    llvm-project & 611,491 & 5 ($<$0.01\%) & 192,793 \\
+    SQLite       & 33,452 & 2,437 (7.3\%) & 2,327 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Commit-graph states.}
+Each repository is measured in three states, all common in practice: no
+commit-graph (a fresh clone), a commit-graph without Bloom filters (what
+\texttt{git gc} writes), and a commit-graph with changed-path Bloom
+filters. This gives nine conditions.
+
+\paragraph{Workloads.}
+From each repository we take the five most-changed files of at least 16\,KiB
+among the last 20,000 commits, the best case for \sys, and twelve files
+sampled at random, three from each of four size ranges (1--4, 4--16, 16--64
+and at least 64\,KiB), so that typical files are represented. Workloads were
+selected before any measurement, and none were removed afterwards.
+
+\paragraph{Method.}
+Each blame runs with warm caches and writes porcelain output to \texttt{/dev/null}.
+Before timing, every configuration's output is compared byte-for-byte with
+stock Git's. Stock Git and every \sys{} configuration then run interleaved,
+in a shuffled order in each round, seven rounds per workload (at least three for the slowest files, which ran within a 30\,s budget per configuration), and we
+report medians. Unless stated otherwise, \sys{} uses 4 threads, matching the
+platform's four performance cores, and its default depth.
+
+\subsection{RQ1: Exact Output}
+\label{sec:eval-correctness}
+
+We checked \sys{} against stock Git in four ways.
+
+\paragraph{Byte-for-byte sweep.} 161 blames across 23 git.git files,
+including files with renames and merges, under seven option sets: default
+output, line porcelain, ignoring whitespace (\texttt{-w}), the histogram
+diff algorithm, line ranges (\texttt{-L}), first parents only, and
+\texttt{--root} with a revision range. With 8
+threads, no output differed, both with a commit-graph (depth 256) and
+without one (depth 16).
+
+\paragraph{Every benchmark configuration.} Every configuration in
+\S\ref{sec:eval-depth}--\S\ref{sec:eval-threads} was compared byte-for-byte
+before timing: 1,477 distinct configurations (workload, commit-graph state, thread count and depth) across the three repositories. No output differed.
+
+\paragraph{Git's test suite.} Git's 15 blame test scripts pass both as built
+and with 8 threads forced through the test environment variable and a
+lookahead depth of 4. That run covers 282 blame invocations through \sys, 178 of which used prefetched
+diffs.
+
+\paragraph{Sanitizers.} AddressSanitizer and ThreadSanitizer builds ran 24
+blames (four files, including a renamed file and a line range; depths 1, 3
+and 256; 8 threads) with no reports and identical output.
+
+\subsection{RQ2: Lookahead Depth}
+\label{sec:eval-depth}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{eval_depth}
+  \caption{Speedup over stock Git against lookahead depth, 4 threads,
+    geometric mean over the five hot files (top) and the twelve random files
+    (bottom). One line per commit-graph state; the ring marks \sys's default
+    depth for that state (16 without Bloom filters, 256 with). The dashed line
+    is stock Git.}
+  \label{fig:depth}
+\end{figure*}
+
+Figure~\ref{fig:depth} shows the main result. On hot files, the speedup rises
+with depth from 8 to 256 in all nine conditions. With Bloom filters, going from depth 8 to the best depth raises it from
+$1.39\times$ to $1.83\times$ on Linux, from $1.25\times$ to $1.69\times$ on
+SQLite, and from $1.02\times$ to $1.33\times$ on llvm-project. Beyond 256 the curves flatten: depth 1024
+changes the speedup by $-0.04$ to $+0.06$, and it is slightly worse than 256
+in four conditions, most clearly on Linux without a commit-graph
+($1.49\times$ to $1.45\times$). On random files, depth barely matters; we
+return to them in \S\ref{sec:eval-conditions}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{eval_mechanism}
+  \caption{Why depth matters, 4 threads, counters summed over all 17 files
+    per repository. Top: share of needed diffs whose result was already
+    computed when the walk reached them. Bottom: share of queued diffs the
+    walk never used. This is a lower bound, because one queued job can serve
+    several steps that need the same pair of file versions.}
+  \label{fig:mechanism}
+\end{figure*}
+
+\paragraph{Depth determines how many diffs are ready.}
+Figure~\ref{fig:mechanism} explains the curves with \sys's counters. The share
+of needed diffs that a worker had already finished when the walk reached them
+rises with depth in every condition. With Bloom filters, it rises from depth
+8 to 1024 from 17\% to 100\% on llvm-project, from 49\% to 86\% on Linux, and
+from 34\% to 84\% on SQLite. The rest the main thread waited for, took over
+from the queue, or computed inline because no job existed.
+\todo{SQLite still computes 11\% of its needed diffs inline at depth 1024,
+against 3\% on Linux and none on llvm-project; confirm the cause.}
+
+\paragraph{The budget is counted in commits.}
+The reason a deep lookahead is needed is the gap between commits and diffs
+(\S\ref{sec:design-budget}). On the hot files at depth 256, the lookahead
+expanded 12 commits per needed diff on SQLite, 22 on Linux and 97 on
+llvm-project; on random files, 62 to 3,928. A depth of 16 therefore keeps
+about one diff ahead of the walk on SQLite and less than one on llvm-project,
+too few to occupy even two workers.
+
+\paragraph{Bloom filters need a deeper lookahead, not a shallower one.}
+At depth 8, fewer diffs are ready with Bloom filters than without them: 17\%
+against 47\% on llvm-project, 34\% against 52\% on SQLite. With Bloom
+filters, each step of the walk is cheaper, so the walk reaches a queued diff
+sooner and a worker has less time to finish it. What the lookahead must cover
+is a span of \emph{time}, not of commits; the faster the walk, the more
+commits that span contains. This is why the Bloom filter curves in
+Figure~\ref{fig:depth} rise the most with depth: by 0.31 to 0.44 from depth 8
+to the best depth, against 0.12 to 0.30 without Bloom filters.
+
+\paragraph{Where depth costs.}
+Speculation is wasted only where the walk does not go. On llvm-project, whose
+history is linear, no queued diff went unused. On SQLite, at least 6--8\%
+did, and on Linux, the most merge-heavy, at least 17--20\%. Dead origins,
+which the lookahead expanded on branches the walk never visited, grew on
+Linux from 9,297 at depth 8 to 150,887 at depth 1024 (summed over the 17
+files). The cost is concentrated in individual files.
+Linux's \texttt{bpf\_verifier.h} changes in only one of every 70
+commits the lookahead expands, and at depth 256 it produced 15,615 dead
+origins for 406 needed diffs; without a commit-graph, \sys{} ran it at
+$0.89\times$ stock Git at depth 256 and $0.86\times$ at 1024. A deeper
+lookahead also holds more file versions: peak memory on hot files grows from
+1.03--1.11$\times$ stock Git at depth 8 to 1.15--1.29$\times$ at depth 1024.
+
+\subsection{RQ3: Repository Conditions}
+\label{sec:eval-conditions}
+
+\begin{table}[t]
+  \caption{Speedup over stock Git at 4 threads, geometric mean. Graph:
+    commit-graph state. Default:
+    \sys's default depth ($D$). Best: the best of depths 8--1024 for the hot
+    files, chosen after the fact, so it is an upper bound for any fixed
+    depth.}
+  \label{tab:conditions}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrrr}
+    \toprule
+    & & & \multicolumn{2}{c}{Hot files} & Random \\
+    \cmidrule(lr){4-5}
+    Repository & Graph & $D$ & Default & Best (depth) & Default \\
+    \midrule
+    Linux        & none  & 16  & 1.40 & 1.49 (256)  & 1.00 \\
+                 & plain & 16  & 1.48 & 1.67 (256)  & 0.99 \\
+                 & Bloom & 256 & 1.78 & 1.83 (1024) & 0.99 \\
+    \midrule
+    llvm-project & none  & 16  & 1.06 & 1.17 (256)  & 0.99 \\
+                 & plain & 16  & 1.07 & 1.21 (256)  & 0.99 \\
+                 & Bloom & 256 & 1.32 & 1.33 (1024) & 0.97 \\
+    \midrule
+    SQLite       & none  & 16  & 1.33 & 1.38 (1024) & 1.03 \\
+                 & plain & 16  & 1.36 & 1.49 (1024) & 1.02 \\
+                 & Bloom & 256 & 1.63 & 1.69 (1024) & 1.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:conditions} compares \sys's default depth with the best
+depth in each condition.
+
+\paragraph{With Bloom filters, the default is close to the best.} Depth 256
+comes within 1--4\% of the best depth in all three repositories, and it gives
+\sys's highest speedups: $1.78\times$ on Linux, $1.63\times$ on SQLite and
+$1.32\times$ on llvm-project. On individual hot files it reaches
+$2.0$--$2.3\times$: on Linux, \texttt{verifier.c} ($1.99\times$),
+\texttt{smb2pdu.c} ($2.07\times$) and the scheduler's \texttt{ext.c}
+($2.29\times$; $2.43\times$ at depth 1024), and on llvm-project,
+\texttt{X86ISelLowering.cpp}, whose blame drops from 39.6\,s to 19.4\,s
+($2.04\times$).
+
+\paragraph{Without Bloom filters, the default is too shallow.} We chose
+$D=16$ for repositories without Bloom filters because, on git.git without a
+commit-graph, depth 256 made one file 8\% slower than stock Git
+(\S\ref{sec:design-budget}). None of the three evaluation repositories
+behaves that way as a whole: in all six conditions without Bloom filters,
+depth 256 beats depth 16 on hot files, by 0.02 to 0.19. On llvm-project
+without a commit-graph, \texttt{X86ISelLowering.cpp} takes 56.0\,s in stock
+Git, 44.7\,s at depth 16 and 32.5\,s at depth 256. The slowdown that
+motivated $D=16$ appears only in single files, such as
+\texttt{bpf\_verifier.h} above. A fixed depth cannot serve both kinds of file;
+\todo{Decide: raise the default without Bloom filters, or adopt an adaptive
+policy, and describe it in \S\ref{sec:design-budget}.}
+
+\paragraph{History shape sets the ceiling.} llvm-project gains least, although
+its linear history wastes no speculation. Three of its five hot files,
+\texttt{clang/docs/ReleaseNotes.md} and two \texttt{entrypoints.txt} files,
+are small files whose diffs are cheap, so their blame time goes to the walk
+itself; with Bloom filters at depth 256 they run at $0.98$--$1.18\times$. Linux gains most even though it
+wastes the most speculation: with Bloom filters at depth 256, four of its
+five hot files run at $1.99$--$2.29\times$.
+
+\paragraph{Files that rarely change.} On the random files, \sys{} runs within
+$-3\%$ and $+5\%$ of stock Git on average (Table~\ref{tab:conditions}); the
+worst single file runs at $0.85\times$. These files offer little to
+parallelize, and \sys{} pays for the lookahead's bookkeeping on every commit
+the walk visits. The cost is clearest on llvm-project with Bloom filters,
+where the walk is cheapest per commit. For lldb's
+\texttt{BreakpointLocation.cpp}, the lookahead
+expanded 519,207 commits for 135 diffs, and \sys{} took 1,403\,ms against
+1,318\,ms: about 0.2\,$\mu$s per commit of added bookkeeping, against about
+2.5\,$\mu$s per commit for stock Git's whole walk. The overhead is the same
+at every depth, so it is a per-step cost of speculation rather than a cost of
+looking far ahead.
+
+\subsection{RQ4: Threads and the Serial Bound}
+\label{sec:eval-threads}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{eval_threads}
+  \caption{Speedup over stock Git against thread count at \sys's default
+    depth, geometric mean over the hot files (top) and random files
+    (bottom).}
+  \label{fig:threads}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{eval_heatmap}
+  \caption{Depth $\times$ threads on the hot files: speedup over stock Git,
+    geometric mean, for the condition with the most merge cost (Linux, no
+    commit-graph) and the one with the cheapest lookahead (SQLite, Bloom
+    filters). With one thread \sys{} runs stock Git's code path, so depth
+    does not apply.}
+  \label{fig:heatmap}
+\end{figure*}
+
+\paragraph{Thread count matters little beyond two.}
+At the default depth (Figure~\ref{fig:threads}), most of the speedup comes
+from the first worker. Going from 2 to 4 threads changes the hot-file speedup
+by $-0.02$ to $+0.21$, and going from 4 to 8 by at most 0.03; on llvm-project
+with Bloom filters, the speedup falls slightly, from $1.37\times$ at 2 threads
+to $1.32\times$ at 8. With one thread, \sys{} runs stock Git's code path and
+measures $0.99$--$1.02\times$.
+
+\paragraph{Depth matters more than threads.}
+Figure~\ref{fig:heatmap} varies both. On SQLite with Bloom filters at 4
+threads, going from depth 8 to 1024 raises the speedup from $1.25\times$ to
+$1.68\times$; at depth 1024, going from 4 to 8 threads raises it by 0.02. On
+Linux without a commit-graph, depth 8 to 256 adds 0.16 at 4 threads, while 4
+to 8 threads adds at most 0.01 at any depth. Here the best depth is 64--256,
+and 1024 is worse at every thread count, as dead branches cost more than the
+extra diffs gain.
+
+\paragraph{What bounds the speedup.}
+Two limits explain the plateau. First, the lookahead keeps only a few diffs
+ahead of the walk (\S\ref{sec:eval-depth}), so extra workers find nothing to
+do. Second, the main thread runs the walk, the lookahead and the replay, and
+the speedup cannot exceed what parallelizing the diffs alone allows. On
+git.git that bound is $1.43$--$2.43\times$ at 8 threads
+(\S\ref{sec:bg-profile}); \sys's best single-file results, $2.0$--$2.4\times$,
+fall in that range. We did not profile the evaluation repositories' files, so
+we do not claim their individual bounds. Our platform also has only four
+performance cores; beyond 4 threads, workers run on efficiency cores.
+
+\paragraph{Memory.} At 4 threads and the default depth, \sys's peak resident
+memory is 1.04--1.16$\times$ stock Git's on hot files and 1.01--1.10$\times$
+on random files. It grows with depth (\S\ref{sec:eval-depth}).
+
+\subsection{Threats to Validity}
+\label{sec:eval-threats}
+
+The best depths in Table~\ref{tab:conditions} were chosen after measuring
+and are upper bounds. The hot files are \sys's best case by construction; the
+random files show the typical case. All measurements come from one machine
+with warm caches; cold-cache runs, where object reads dominate, may behave
+differently. Speedups of a few percent on random files are within the
+run-to-run variation of short blames.

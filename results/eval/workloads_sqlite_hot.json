@@ -1,0 +1,52 @@
+[
+ {
+  "name": "sqlite:src/sqliteInt.h",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
+  "path": "src/sqliteInt.h",
+  "kind": "hot",
+  "bytes": 264455,
+  "lines": 6084,
+  "commits_touching": 2807
+ },
+ {
+  "name": "sqlite:src/select.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
+  "path": "src/select.c",
+  "kind": "hot",
+  "bytes": 352046,
+  "lines": 9440,
+  "commits_touching": 1772
+ },
+ {
+  "name": "sqlite:src/expr.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
+  "path": "src/expr.c",
+  "kind": "hot",
+  "bytes": 282927,
+  "lines": 8068,
+  "commits_touching": 1571
+ },
+ {
+  "name": "sqlite:src/where.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
+  "path": "src/where.c",
+  "kind": "hot",
+  "bytes": 309077,
+  "lines": 8172,
+  "commits_touching": 1901
+ },
+ {
+  "name": "sqlite:src/vdbe.c",
+  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
+  "path": "src/vdbe.c",
+  "kind": "hot",
+  "bytes": 330533,
+  "lines": 9708,
+  "commits_touching": 2252
+ }
+]

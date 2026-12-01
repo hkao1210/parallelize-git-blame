@@ -1,5 +1,7 @@
 # Performance verification method
 
+> **Archived (standalone-engine phase).** Not the paper's subject; see [../paper-focus.md](../paper-focus.md) and [README.md](README.md).
+
 ## Inputs and scope
 
 Four preselected workloads: actual zlib `deflate.c` and `inflate.c` at the 128th

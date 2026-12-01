@@ -1,5 +1,7 @@
 # Sequential semantics checkpoint
 
+> **Archived (standalone-engine phase).** Not the paper's subject; see [../paper-focus.md](../paper-focus.md) and [README.md](README.md).
+
 ## Pinned implementation and evidence
 
 Execution uses Git 2.54.0 (Apple Git-157). Source inspection used upstream
@@ -77,7 +79,7 @@ entries are terminal. Full mode intentionally processes every edge; windowed
 mode checks only at disjoint geometric window boundaries. All modes still
 validate the full history and eagerly cache unique blobs. Unchanged blob IDs
 produce identity summaries without spawning diff. At most the requested number
-of diff tasks run at once. See `docs/benchmark-method.md` for details.
+of diff tasks run at once. See `docs/archive/benchmark-method.md` for details.
 The early report describes the original forward eager implementation; its
 checkpoint is preserved at commit eb8ff39.
 

@@ -1,20 +1,48 @@
 """Stock `git blame` vs. the --threads patch (results/git-threads/), interleaved.
 
 Before timing, every configuration's output is compared byte-for-byte with
-stock git; any difference aborts. Reports medians and the patched build's
-prefetch counters (GIT_TRACE_BLAME_PREFETCH).
+stock git; any difference aborts. Reports median wall time, peak resident
+memory (ru_maxrss of the git process) and the patched build's prefetch
+counters (GIT_TRACE_BLAME_PREFETCH).
 
     python3 -m bench.git_blame_threads WORKLOADS.json STOCK_GIT PATCHED_GIT OUT.json \
-        [--threads 1,2,4,8] [--repeats 7] [--format --porcelain]
+        [--threads 1,2,4,8] [--depths default] [--repeats 7] [--budget SECONDS]
+        [--label STATE] [--format --porcelain]
+
+--depths sweeps the lookahead depth (GIT_TEST_BLAME_LOOKAHEAD): a comma list of
+integers and "default" (the patch's own choice: 256 with changed-path Bloom
+filters, 16 without). Every thread count above 1 is run at every depth, so
+--threads 2,4,8 --depths 8,16,64,256 is a depth x threads grid. --threads=1 is
+the stock code path with no lookahead, so it is run once, without a depth.
+Rows record the requested depth (null for default) and, in the counters, the
+depth the patch actually used.
+
+With --budget, a workload whose stock blame is slow gets fewer repeats (at
+least --min-repeats) so that each configuration takes about that many seconds.
 """
 import argparse
 import json
+import os
 import random
 import re
 import statistics
 import subprocess
+import sys
 import time
 from src.history import git_environment
+
+RSS_UNIT = 1 if sys.platform == 'darwin' else 1024  # ru_maxrss: bytes on macOS, KiB on Linux
+
+def run_measured(cmd, env):
+    """Run cmd with stdout discarded; return (wall seconds, peak RSS bytes)."""
+    start = time.perf_counter()
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, env=env)
+    _, status, usage = os.wait4(proc.pid, 0)
+    wall = time.perf_counter() - start
+    proc.returncode = os.waitstatus_to_exitcode(status)
+    if proc.returncode:
+        raise subprocess.CalledProcessError(proc.returncode, cmd)
+    return wall, usage.ru_maxrss * RSS_UNIT
 
 def main():
     parser = argparse.ArgumentParser()
@@ -23,46 +51,79 @@ def main():
     parser.add_argument('patched_git')
     parser.add_argument('output')
     parser.add_argument('--threads', default='1,2,4,8')
+    parser.add_argument('--depths', default='default')
     parser.add_argument('--repeats', type=int, default=7)
+    parser.add_argument('--budget', type=float, default=None)
+    parser.add_argument('--min-repeats', type=int, default=3)
+    parser.add_argument('--label', default=None, help='recorded as "state", e.g. the commit-graph state')
     parser.add_argument('--format', default='--porcelain')
     parser.add_argument('--extra', default='', help='extra blame options, space separated')
     args = parser.parse_args()
     env = git_environment()
-    configs = [('stock', None)] + [('patched', int(t)) for t in args.threads.split(',')]
+    depths = [None if d == 'default' else int(d) for d in args.depths.split(',')]
+    if any(d is not None and d < 1 for d in depths):
+        raise SystemExit('--depths: depths must be at least 1')
+    # A config is (build, threads, depth); depth None means the patch's default.
+    configs = [('stock', None, None)]
+    for t in map(int, args.threads.split(',')):
+        configs += [('patched', t, None)] if t == 1 else [('patched', t, d) for d in depths]
+
+    def config_env(depth, **extra):
+        return dict(env, **extra, **({} if depth is None else {'GIT_TEST_BLAME_LOOKAHEAD': str(depth)}))
+
+    def config_label(threads, depth):
+        if threads is None:
+            return 'stock'
+        return f'threads={threads}' + ('' if depth is None or threads == 1 else f' depth={depth}')
     results = []
     for w in json.load(open(args.workloads)):
-        def cmd(kind, threads):
+        def cmd(kind, threads, depth=None):
             binary = args.stock_git if kind == 'stock' else args.patched_git
             extra = args.extra.split() + ([f'--threads={threads}'] if threads is not None else [])
             return [binary, '-c', 'core.attributesFile=/dev/null', '-C', w['repo'], 'blame',
                     args.format, *extra, w['revision'], '--', w['path']]
+        start = time.perf_counter()
         expected = subprocess.run(cmd('stock', None), capture_output=True, env=env, check=True).stdout
+        stock_estimate = time.perf_counter() - start
+        repeats = args.repeats
+        if args.budget:
+            repeats = max(args.min_repeats, min(args.repeats, int(args.budget / max(stock_estimate, 1e-3))))
         counters = {}
-        for kind, threads in configs[1:]:
-            proc = subprocess.run(cmd(kind, threads), capture_output=True, check=True,
-                                  env=dict(env, GIT_TRACE_BLAME_PREFETCH='1'))
+        for c in configs[1:]:
+            proc = subprocess.run(cmd(*c), capture_output=True, check=True,
+                                  env=config_env(c[2], GIT_TRACE_BLAME_PREFETCH='1'))
             if proc.stdout != expected:
-                raise SystemExit(f"OUTPUT MISMATCH: {w['name']} threads={threads}")
+                raise SystemExit(f"OUTPUT MISMATCH: {w['name']} {config_label(c[1], c[2])}")
             m = re.search(rb'submitted (\d+) hit (\d+) waited (\d+) stolen (\d+) missed (\d+)', proc.stderr)
-            counters[threads] = dict(zip(('submitted', 'hit', 'waited', 'stolen', 'missed'),
-                                         map(int, m.groups()))) if m else None
+            d = re.search(rb'depth (\d+).*lookahead_steps (\d+) new_origins (\d+).*dead (\d+)', proc.stderr)
+            counters[c] = None if not m else dict(
+                zip(('submitted', 'hit', 'waited', 'stolen', 'missed'), map(int, m.groups())),
+                **({} if not d else dict(zip(('depth', 'lookahead_steps', 'new_origins', 'dead'),
+                                             map(int, d.groups())))))
         walls = {c: [] for c in configs}
-        for i in range(args.repeats):
+        rss = {c: [] for c in configs}
+        for i in range(repeats):
             for c in random.Random(i).sample(configs, len(configs)):
-                start = time.perf_counter()
-                subprocess.run(cmd(*c), stdout=subprocess.DEVNULL, env=env, check=True)
-                walls[c].append(time.perf_counter() - start)
-        stock = statistics.median(walls[('stock', None)])
-        for (kind, threads), values in walls.items():
+                wall, peak = run_measured(cmd(*c), config_env(c[2]))
+                walls[c].append(wall)
+                rss[c].append(peak)
+        stock = statistics.median(walls[configs[0]])
+        stock_rss = statistics.median(rss[configs[0]])
+        for (kind, threads, depth), values in walls.items():
             median = statistics.median(values)
-            row = dict(workload=w['name'], build=kind, threads=threads, runs=len(values),
-                       median_ms=median * 1e3, min_ms=min(values) * 1e3,
-                       speedup_vs_stock=stock / median, counters=counters.get(threads))
+            peak = statistics.median(rss[(kind, threads, depth)])
+            row = dict(workload=w['name'], state=args.label, build=kind, threads=threads, depth=depth,
+                       runs=len(values), median_ms=median * 1e3, min_ms=min(values) * 1e3,
+                       speedup_vs_stock=stock / median, rss_mb=peak / 2**20,
+                       rss_vs_stock=peak / stock_rss, counters=counters.get((kind, threads, depth)),
+                       **{k: w[k] for k in ('kind', 'bytes', 'lines', 'commits_touching') if k in w})
             results.append(row)
-            label = 'stock' if threads is None else f'threads={threads}'
-            extra = '' if not row['counters'] else ' ' + ' '.join(f'{k} {v}' for k, v in row['counters'].items())
-            print(f"{w['name']:22} {label:10} median {median*1e3:8.1f} ms  min {min(values)*1e3:8.1f} ms  "
-                  f"{stock/median:5.2f}x{extra}", flush=True)
+            label = config_label(threads, depth)
+            extra = '' if not row['counters'] else ' ' + ' '.join(
+                f'{k} {row["counters"][k]}' for k in ('depth', 'hit', 'waited', 'missed', 'dead')
+                if k in row['counters'])
+            print(f"{w['name'][:40]:40} {label:20} median {median*1e3:9.1f} ms  {stock/median:5.2f}x  "
+                  f"rss {peak/2**20:7.1f} MB ({peak/stock_rss:4.2f}x){extra}", flush=True)
     json.dump(results, open(args.output, 'w'), indent=2)
 
 if __name__ == '__main__':

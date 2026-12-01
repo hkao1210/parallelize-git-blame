@@ -1,5 +1,7 @@
 # First-actions experiment log
 
+> **Archived (standalone-engine phase).** Not the paper's subject; see [../paper-focus.md](../paper-focus.md) and [README.md](README.md).
+
 Date: 2026-11-17. Repository initially contained only a README and icon; Git was
 already initialized. No existing implementation or AGENTS.md was found.
 
@@ -62,7 +64,7 @@ Results are warmed-cache measurements, not controlled cold-cache measurements.
 
 The experiment failed the end-to-end speedup hypothesis on every selected case,
 despite reproducible edge-stage scaling. Profiling was run after measurements,
-not alongside them. See `docs/day3_decision.md` and `docs/profiling-observations.md`.
+not alongside them. See `docs/archive/day3_decision.md` and `docs/archive/profiling-observations.md`.
 The broad parallel-blame idea has explicit 2019 prior art; novelty of a narrow
 summary/window contribution remains unestablished. See `docs/novelty-review.md`.
 

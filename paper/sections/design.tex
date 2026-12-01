@@ -1,0 +1,171 @@
+\section{Design of \sys}
+\label{sec:design}
+
+\sys{} adds one option to \texttt{git blame}: \texttt{--threads=<n>}. With
+$n=1$, the default, the stock code path runs unchanged. With $n>1$, three
+pieces are added to blame's main loop and nothing else changes:
+
+\begin{itemize}
+  \item A \textbf{lookahead} on the main thread, which runs ahead of the
+    main loop in the same order and queues the diffs the loop will need
+    (\S\ref{sec:design-lookahead}).
+  \item \textbf{Worker threads}, which run only xdiff on queued pairs of file
+    versions (\S\ref{sec:design-workers}).
+  \item An \textbf{in-order replay} in the main loop, which consumes a
+    precomputed diff exactly where the inline diff would have run
+    (\S\ref{sec:design-replay}).
+\end{itemize}
+
+The commit walk, the blame bookkeeping, the output code and every option are
+stock Git code. \todo{Overview figure: main loop, lookahead frontier ahead of
+it with budget $D$, job queue, workers, replay.}
+
+\subsection{Lookahead}
+\label{sec:design-lookahead}
+
+\paragraph{Same order as the main loop.}
+Blame's main loop takes origins newest commit first from a priority queue.
+The lookahead keeps its own priority queue, the \emph{frontier}, with the
+same ordering. At the start of each step of the main loop, the lookahead
+\emph{expands} origins from the frontier until $D$ origins are expanded ahead
+of the main loop, where $D$ is the lookahead depth. Expanding an origin does
+what the main loop's step~2 would do later (\S\ref{sec:bg-blame}): it finds
+the file in each parent with the same \texttt{find\_origin} function, loads
+both file versions where they differ, queues their diff, and adds the
+parents to the frontier.
+
+\paragraph{Same parent handling.}
+The lookahead mirrors the main loop's parent loop exactly, including its
+shortcut: when a parent holds the identical blob, the main loop passes it all
+lines and skips the remaining parents, so the lookahead does too. Because the
+lookahead calls the same \texttt{find\_origin}, it creates the same origin
+objects the main loop would create, only earlier, and the main loop reuses
+them. An early version followed only first parents and missed 516 of the
+diffs blame needed on git.git \texttt{diff.c}; mirroring all parents reduced
+that to 180 (Table~\ref{tab:evolution}).
+
+\paragraph{The diffs of the current step stay inline.}
+When the main loop reaches an origin the lookahead has not expanded, its
+diffs are needed immediately. Queuing them would make the main thread wait
+for a worker that has just started, which is slower than diffing inline, so
+such diffs are never queued.
+
+\subsection{Liveness and the Lookahead Budget}
+\label{sec:design-budget}
+
+\paragraph{Dead branches.}
+The lookahead cannot know which parents will receive lines. On merge-heavy
+histories, many branches receive none: most merges in git.git pass every line
+to one side. Without care, the frontier fills with origins on branches the
+main loop will never visit, and the budget is spent on them. \sys{} tracks, for
+each origin the lookahead found, how many of the children it was found
+through are still unresolved. When the main loop finishes an origin, each of
+its parents loses one pending child. An origin whose children have all been
+processed without passing it any lines is \emph{dead}: the main loop cannot
+reach it. A dead origin gives back its budget slot, drops any file version
+only the lookahead loaded, and resolves its own parents in turn. An earlier
+version that tried to detect dead branches from commit dates clogged its
+budget and prefetched only 355 of about 1,700 diffs; child-count liveness
+fixed this (Table~\ref{tab:evolution}).
+
+\paragraph{The budget is counted in commits; the work comes in diffs.}
+The depth $D$ limits origins expanded ahead, which are roughly commits. Only
+commits that change the file produce a diff for a worker; for the others, the
+parent's blob is identical and the step is pure bookkeeping. On git.git, only
+about 7\% of the commits blame visits change the file. A depth of 256
+therefore yields only about 18 queued diffs, barely enough for eight workers,
+and a depth of 16 yields about one. This is why depth, more than thread
+count, determines how much parallelism exists, and why the right depth differs
+between files and repositories (\S\ref{sec:eval}).
+
+\paragraph{Choosing the depth.}
+Each lookahead step costs main-thread time, and the main thread bounds the
+speedup. With changed-path Bloom filters, most steps cost a filter lookup, so
+a deep lookahead is cheap. Without them, each step costs a tree diff. Without
+a commit-graph at all, a lookahead step on a branch the main loop never
+visits is pure loss: at depth 256, one git.git file ran 22\% more tree diffs
+than stock Git and became 8\% slower. \sys{} therefore uses $D=256$ when the
+repository has changed-path Bloom filters and $D=16$ otherwise. Both
+constants were tuned on git.git, which is not one of our evaluation
+repositories. The evaluation shows that 16 is too conservative for whole
+repositories but protects individual merge-heavy files
+(\S\ref{sec:eval-conditions}). \todo{If an adaptive policy is implemented,
+describe it here instead.}
+
+\subsection{Workers}
+\label{sec:design-workers}
+
+A queued job holds pointers to the two file versions and xdiff's options.
+Workers run only \texttt{diff\_hunks}, Git's wrapper around xdiff, and
+collect the resulting hunks into a list. xdiff touches no shared state, so
+workers need no locks beyond the job queue itself. Jobs are keyed by the
+parent blob, the target blob and the path, the inputs that determine the
+diff.
+
+\subsection{In-Order Replay}
+\label{sec:design-replay}
+
+When the main loop needs a diff, in \texttt{pass\_blame\_to\_parent}, it looks
+up the job for that key:
+
+\begin{itemize}
+  \item \textbf{Done:} the precomputed hunks are replayed through Git's
+    unchanged callback \texttt{blame\_chunk\_cb}, in the order xdiff would
+    have emitted them.
+  \item \textbf{Still queued:} the main thread removes the job and runs it
+    itself rather than waiting for a worker.
+  \item \textbf{Running:} the main thread waits for it.
+  \item \textbf{Missing or cancelled:} the stock inline diff runs.
+\end{itemize}
+
+Because the callback receives exactly the hunks it would have received
+inline, in the same order, the blame bookkeeping is unchanged, and so is the
+output. The lookahead never changes \emph{what} blame computes, only
+\emph{when} each diff is computed.
+
+\subsection{Memory Safety}
+\label{sec:design-safety}
+
+Workers read file buffers owned by origins that the main loop may free or
+move. Origins whose buffers a queued or running job reads are \emph{pinned}.
+Every place stock Git frees or moves a buffer (dropping a blob, the last
+release of an origin, and the shortcut that hands a whole origin to its
+parent) first cancels queued jobs that use it and waits for running ones.
+The lookahead keeps one reference to each origin it touches until blame
+finishes, so no queue ever holds a freed origin. File versions loaded by the
+lookahead are counted in \texttt{--show-stats} at the point stock Git would
+have read them, so statistics output is also unchanged.
+
+\subsection{Scope and Implementation}
+\label{sec:design-impl}
+
+\sys{} falls back to the stock path for move and copy detection
+(\texttt{-M}/\texttt{-C}), \texttt{--reverse}, ignored revisions, and builds
+without pthreads. The uncommitted working-tree version of a file is always
+diffed inline. The only observable difference from stock Git is that trace2's
+Bloom filter query counters include the lookahead's queries.
+
+The patch adds about 600 lines to Git v2.54.0. Almost all of them are in
+\texttt{blame.c}; two other files change by a few lines each.
+\texttt{--threads=0} uses all CPUs. Two environment variables support
+testing: one sets the default thread count, so Git's own test suite can be
+run multithreaded, and one overrides the lookahead depth.
+
+\begin{table}[t]
+  \caption{How \sys{} reached its design: git.git \texttt{diff.c} with a
+    commit-graph, best speedup over stock Git. Each row adds to the previous
+    one.}
+  \label{tab:evolution}
+  \begin{tabular}{p{0.66\columnwidth}r}
+    \toprule
+    Version & Speedup \\
+    \midrule
+    First parents only, diffs queued from the start & 1.03$\times$ \\
+    \quad + current step's diffs kept inline & 1.05$\times$ \\
+    \quad + constant-time pinning (was quadratic) & 1.31$\times$ \\
+    \quad + all parents, mirroring the main loop & 1.44$\times$ \\
+    \quad + date-ordered walk, restarted per step & 1.50$\times$ \\
+    \quad + persistent frontier, liveness from child counts, $D=256$ & \textbf{1.78$\times$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,110 @@
+% PPoPP 規定：參考文獻必須
+%   (1) 列出所有作者（不可用 "and others" / et al.）
+%   (2) 寫明出版年份與會議/期刊名稱（不能只給 DOI 連結）
+% 建議從 ACM DL / DBLP 匯出 BibTeX 後再檢查作者是否完整。
+
+@inproceedings{blumofe1995cilk,
+  author    = {Robert D. Blumofe and Christopher F. Joerg and Bradley C. Kuszmaul
+               and Charles E. Leiserson and Keith H. Randall and Yuli Zhou},
+  title     = {Cilk: An Efficient Multithreaded Runtime System},
+  booktitle = {Proceedings of the Fifth ACM SIGPLAN Symposium on Principles and
+               Practice of Parallel Programming (PPoPP '95)},
+  year      = {1995},
+  pages     = {207--216},
+  publisher = {ACM},
+  address   = {Santa Barbara, CA, USA},
+  doi       = {10.1145/209936.209958},
+}
+
+@article{dagum1998openmp,
+  author    = {Leonardo Dagum and Ramesh Menon},
+  title     = {{OpenMP}: An Industry Standard {API} for Shared-Memory Programming},
+  journal   = {IEEE Computational Science and Engineering},
+  volume    = {5},
+  number    = {1},
+  pages     = {46--55},
+  year      = {1998},
+  doi       = {10.1109/99.660313},
+}
+
+@book{herlihy2020art,
+  author    = {Maurice Herlihy and Nir Shavit and Victor Luchangco and Michael Spear},
+  title     = {The Art of Multiprocessor Programming},
+  edition   = {2nd},
+  publisher = {Morgan Kaufmann},
+  address   = {Cambridge, MA, USA},
+  year      = {2020},
+}
+
+% ---- Pblame references. Verify each against DBLP / the original source before submission. ----
+
+@misc{git,
+  author       = {{The Git Project}},
+  title        = {Git: A Free and Open Source Distributed Version Control System},
+  howpublished = {\url{https://git-scm.com}},
+  year         = {2026},
+  note         = {Version 2.54.0},
+}
+
+@article{myers1986ond,
+  author    = {Eugene W. Myers},
+  title     = {An {O(ND)} Difference Algorithm and Its Variations},
+  journal   = {Algorithmica},
+  volume    = {1},
+  number    = {1--4},
+  pages     = {251--266},
+  year      = {1986},
+}
+
+@inproceedings{amdahl1967validity,
+  author    = {Gene M. Amdahl},
+  title     = {Validity of the Single Processor Approach to Achieving Large Scale
+               Computing Capabilities},
+  booktitle = {Proceedings of the AFIPS Spring Joint Computer Conference},
+  pages     = {483--485},
+  year      = {1967},
+}
+
+@article{bloom1970space,
+  author    = {Burton H. Bloom},
+  title     = {Space/Time Trade-offs in Hash Coding with Allowable Errors},
+  journal   = {Communications of the ACM},
+  volume    = {13},
+  number    = {7},
+  pages     = {422--426},
+  year      = {1970},
+}
+
+@inproceedings{steffan1998potential,
+  author    = {J. Gregory Steffan and Todd C. Mowry},
+  title     = {The Potential for Using Thread-Level Data Speculation to Facilitate
+               Automatic Parallelization},
+  booktitle = {Proceedings of the Fourth International Symposium on
+               High-Performance Computer Architecture (HPCA)},
+  year      = {1998},
+}
+
+@inproceedings{gote2019git2net,
+  author    = {Christoph Gote and Ingo Scholtes and Frank Schweitzer},
+  title     = {git2net: Mining Time-Stamped Co-Editing Networks from Large git
+               Repositories},
+  booktitle = {Proceedings of the 16th International Conference on Mining Software
+               Repositories (MSR)},
+  year      = {2019},
+}
+
+@misc{tavares2019proposal,
+  author       = {Matheus Tavares Bernardino},
+  title        = {Improving Parallelism on {Git}},
+  howpublished = {Capstone project proposal, University of S\~{a}o Paulo},
+  year         = {2019},
+  note         = {\url{https://matheustavares.dev/assets/tavares-capstone-project-proposal.pdf}},
+}
+
+@misc{stolee2022history,
+  author       = {Derrick Stolee},
+  title        = {Git's Database Internals {III}: File History Queries},
+  howpublished = {The GitHub Blog},
+  year         = {2022},
+  note         = {\url{https://github.blog/open-source/git/gits-database-internals-iii-file-history-queries/}},
+}

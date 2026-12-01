@@ -1,0 +1,4 @@
+repo,revision,commit_date,commits,merges,merge_fraction,first_parent_commits,tree_files,pack_mib,url,condition
+sqlite,7177fbb7561f2181af0dd41475da7144fd3b66ba,2026-11-30T15:07:20Z,33452,2437,0.0729,24483,2327,316.6904,https://github.com/sqlite/sqlite.git,"small tree, large core files changed very often"
+llvm-project,6b87a4304ff47b0787d8d9fab10317471c7bda61,2026-11-30T11:00:31-06:00,611491,5,0.0,604063,192793,3898.3203,https://github.com/llvm/llvm-project.git,"linear history, very large tree, very sparse changes per file"
+linux,19cc08c1a6a650f8e54c0461ff198be6448f425d,2026-11-30T13:12:04-08:00,1509209,113948,0.0755,77781,97390,3962.832,https://github.com/torvalds/linux.git,"merge-heavy history, large tree, sparse changes per file"

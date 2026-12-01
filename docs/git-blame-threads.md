@@ -8,6 +8,11 @@ code. With `--threads=1` (the default) the stock code path runs unchanged.
 This answers "should `git blame` be multithreaded?" without the confound of a
 different engine: the baseline is the same binary.
 
+This is the system the paper is about. The lookahead-depth table below is
+its central result; see [paper-focus.md](paper-focus.md). All numbers here
+are from git.git, where the depths were tuned. The evaluation on other
+repositories is described in [evaluation.md](evaluation.md).
+
 ## Answer
 
 **Yes, but only for long histories in repositories with a commit-graph, and
@@ -156,8 +161,10 @@ files.
 - **Not covered:** `-M`/`-C` (many independent extra diffs; likely
   parallelizes well) and `--ignore-rev`.
 - **Coverage:** one machine (4 performance + 6 efficiency cores), warm caches,
-  two real repositories. Thread count beyond 2 shows no gain here; a machine
-  with more fast cores may differ.
+  two real repositories (git.git for tuning, zlib). Thread count beyond 2–4
+  shows no gain here; a machine with more fast cores may differ. The
+  three-repository evaluation (Linux, llvm-project, SQLite) is in
+  [evaluation.md](evaluation.md).
 
 ## Reproduce
 

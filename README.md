@@ -1,140 +1,103 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Speculative Parallel Git Blame
+# Pblame: speculative lookahead for `git blame`
 
-Correctness-first parallel `git blame` engine for linear histories, progressing from a Python reference (`v0`) and ctypes xdiff hybrid (`v1`) to a standalone portable POSIX C11 + `pthreads` binary (`v2`/`v3`) that beats native `git blame` end-to-end while maintaining **0 attribution mismatches** against `git blame --line-porcelain`.
+A patch to Git v2.54.0 that adds `git blame --threads=<n>`. A lookahead on the
+main thread runs ahead of blame's own commit walk, queues the diffs blame will
+need, and worker threads compute them. The main loop then replays the results
+in order, so **output is byte-identical to stock Git**. The commit walk, the
+bookkeeping, the output code and every option are stock Git code. With
+`--threads=1` (the default), the stock code path runs unchanged.
 
-See [v2/v3 results](docs/v2-v3-results.md), [semantics](docs/semantics.md), [benchmark method](docs/benchmark-method.md), and [prior-art review](docs/novelty-review.md).
+**What the paper is about:** how far ahead to speculate. Lookahead depth, not
+thread count, decides whether the patch helps. The right depth depends on how
+cheap one speculative step is (commit-graph and Bloom filter state, tree size)
+and on how often the file changes. See **[docs/paper-focus.md](docs/paper-focus.md)**.
 
----
+## Results so far
 
-## Measured Results (`v0 → v1 → v2 → v3`)
+Apple M4 (4 performance + 6 efficiency cores), warm caches, medians of
+interleaved runs, every output checked byte-for-byte against stock Git.
+Details: [docs/git-blame-threads.md](docs/git-blame-threads.md).
 
-Measured on Apple Silicon M4 (10 CPUs: 4 Performance + 6 Efficiency cores, macOS 26, `git 2.54.0`) across **15 interleaved uninstrumented runs** with `stdout` discarded (`bench/uninstrumented.py`, `bench/fair_output.py`), with 100% oracle parity verified against `git blame --line-porcelain`:
+**Lookahead depth decides the speedup** (git.git, 8 threads, ms):
 
-| Workload | Native `git` (`--line-porcelain`) | `v0` Python + `git diff` (hist.) | `v1` Python + ctypes xdiff | `v2` C11 + `subproc` I/O | `v3` C11 + in-process `.git` | `v3` Equal `--porcelain` vs `git --porcelain` |
-|---|---:|---:|---:|---:|---:|---:|
-| `zlib_deflate` (128 rev) | 16.6 ms | 0.013× | 0.24× (71.3 ms) | 1.11× (15.4 ms) | **3.02× (5.5 ms, `full-8`)** | **1.87×** (5.8 vs 10.8 ms) |
-| `zlib_inflate` (128 rev) | 13.6 ms | 0.011× | 0.22× (62.6 ms) | 1.01× (14.4 ms) | **3.00× (4.5 ms, `full-4`)** | **1.86×** (4.9 vs 9.2 ms) |
-| `zlib_deflate_512` (512 rev) | 23.9 ms | — | — | — | **2.62× (9.1 ms, `full-4`)** | **1.73×** (9.9 vs 17.1 ms) |
-| `zlib_deflate_1244` (1,244 rev) | 30.9 ms | — | — | — | **2.23× (13.9 ms, `full-4`)** | **1.54×** (15.6 vs 24.1 ms) |
-| `zlib_inflate_1244` (1,244 rev) | 24.0 ms | — | — | — | **2.08× (11.5 ms, `full-4`)** | **1.50×** (13.3 vs 20.0 ms) |
-| `persistent` (48 rev, 12k lines) | 46.8 ms | 0.059× | 0.49× (96.4 ms) | 2.83× (17.0 ms) | **7.42× (6.3 ms, `full-8`)** | **2.22×** (6.9 vs 15.2 ms) |
-| `recent_rewrite` (48 rev, 12k lines) | 48.1 ms | 0.065× | 0.73× (66.6 ms) | 4.48× (10.8 ms) | **10.74× (4.5 ms, `win-4`)** | **2.39×** (5.2 vs 12.5 ms) |
-| `deep_persistent` (256 rev, 16k lines) | 116.1 ms | — | — | — | **3.89× (29.8 ms, `full-8`)** | **2.33×** (30.9 vs 72.0 ms) |
-| `deep_rewrite` (256 rev, 16k lines) | 61.7 ms | — | — | — | **11.43× (5.4 ms, `win-4`)** | **2.38×** (6.1 vs 14.6 ms) |
+| Depth | `diff.c` with Bloom filters | `read-cache.c` without commit-graph |
+|---|---:|---:|
+| stock Git | 660 | 1,144 |
+| 8 | 513 (1.29×) | 1,102 (1.04×) |
+| 16 | 481 (1.37×) | **1,100 (1.04×)** |
+| 64 | 401 (1.65×) | 1,151 (0.99×) |
+| 256 | **314 (2.10×)** | 1,212 (0.94×) |
 
-Charts in `results/v3/charts/`: [`progression.png`](results/v3/charts/progression.png), [`stage_breakdown.png`](results/v3/charts/stage_breakdown.png), [`strong_scaling.png`](results/v3/charts/strong_scaling.png), and [`fair_output.png`](results/v3/charts/fair_output.png).
+With Bloom filters, a lookahead step is cheap, so deeper speculation keeps
+paying off up to about 256. Without them, each step costs a full tree diff,
+and a deep lookahead makes blame *slower* than stock. The patch therefore
+uses depth 256 with Bloom filters and 16 without.
 
----
+**Thread count saturates early.** At the best depth, 2–4 workers get nearly
+all of the gain (1.75–1.78× on git.git with a commit-graph, 73–88% of the
+xdiff-only Amdahl ceiling). The serial main thread becomes the bottleneck.
 
-## Build & Run (`native/pb_blame`)
+**Correctness:** 0 mismatches in 161 byte-for-byte blames across 23 git.git
+files and 7 option sets. Git's own blame tests (`t8001`–`t8015`) pass forced
+to 8 threads. ASan and TSan builds report nothing.
 
-### Prerequisites
-- **macOS:** Xcode Command Line Tools (`cc`, `make`, `git`, `zlib`) + Python 3.10+.
-- **Ubuntu / Debian / WSL:** `sudo apt-get install build-essential zlib1g-dev git python3` (note: `native/pb_blame` is pure POSIX C11 + `-lpthread -lz`, ready to run on multi-socket or high-core-count Linux/WSL hosts).
+These depths were tuned on git.git. The paper's evaluation runs on three
+other repositories (Linux, llvm-project, SQLite); see
+[docs/evaluation.md](docs/evaluation.md). Those runs are in progress.
 
-### Compile & Run All Correctness Tests
-```sh
-make -C native all test
-python3 -m unittest tests.test_correctness tests.test_native_blame -v
-```
+## Documentation
 
-### CLI Usage
-```sh
-./native/pb_blame <repo> <revision> <path> \
-  --mode <sequential|full|windowed> \
-  [--workers N] \
-  [--window W] \
-  [--backend native|subproc] \
-  [--format json|porcelain|line-porcelain]
-```
-- `--mode`: `sequential` (1 worker, stops early when all lines resolve), `full` (processes every differing edge in parallel), or `windowed` (disjoint geometrically doubling backward windows starting at `--window W`, default `8`).
-- `--workers N`: `1..32` (`sequential` requires `1`).
-- `--backend`: `native` (default, in-process `.git` packfile v2 + loose-object reader with parallel tree validation and parallel `zlib` blob decompression; automatically falls back to `subproc` for complex rev-specs like `HEAD~1`, worktree `.git` files, alternates, or non-v2 packs) or `subproc` (`git rev-parse`/`log`/`cat-file --batch`).
-- `--format`: `json` (default compact `[origin_commit, original_line, final_line]` triples + stage `stats`), `porcelain`, or `line-porcelain`.
-- **Exit codes:** `0` = success, `1` = runtime/usage error, `2` = conservative scope rejection (`Unsupported: ...`).
+| Document | What it covers |
+|---|---|
+| [docs/paper-focus.md](docs/paper-focus.md) | Thesis, contributions, non-claims, research questions, the figures the paper needs |
+| [docs/git-blame-threads.md](docs/git-blame-threads.md) | The patch: design, how it evolved, depth tuning, correctness evidence |
+| [docs/evaluation.md](docs/evaluation.md) | Evaluation repositories, conditions, workloads, how to run, status |
+| [docs/git-blame-parallelism.md](docs/git-blame-parallelism.md) | Motivation: profile of stock `git blame`, which steps can be parallelized, Amdahl ceilings |
+| [docs/limitations.md](docs/limitations.md) | What the current evidence does and does not show |
+| [docs/novelty-review.md](docs/novelty-review.md) | Prior art (including the 2019 proposal to thread blame) |
+| [docs/archive/](docs/archive/README.md) | Earlier phase: a standalone parallel blame engine (Python reference, C11 engine v2/v3). Background only. |
 
----
+The paper draft is in `paper/` (PPoPP '27 template).
 
-## Architecture & Repository Map
+## Repository map
 
-- **`native/` (Standalone C11 engine + vendored Git v2.54.0 `xdiff`):**
-  - `pb_blame.c`: CLI driver, window scheduler, parallel xdiff + parallel binary-tree interval reduction, JSON & porcelain serializers.
-  - `pb_intervals.h` / `pb_intervals.c`: compact `O(#hunks)` run-length interval summaries (`pb_summary_t`) and associative composition (`pb_compose`).
-  - `pb_pool.h`: portable persistent `pthread` worker pool (no `pthread_barrier_t`, compatible with macOS & Linux).
-  - `pb_git.h` / `pb_git_native.c`: zero-subprocess `.git` reader (`mmap` packfile v2 + loose objects, shared thread-safe delta cache for `OFS_DELTA`/`REF_DELTA`, parallel tree `.gitattributes`/existence validation, parallel `zlib` blob decompression).
-  - `pb_git_subproc.c`: persistent `cat-file --batch` + overlapped Git subprocess backend and automatic fallback dispatcher.
-  - `pb_xdiff.c` / `pb_xdiff.h` + `vendor/xdiff/`: Git v2.54.0 Myers diff with `XDF_INDENT_HEURISTIC`, `-U0`, and `trim_common_tail`.
-  - `test_intervals.c` & `Makefile`: C unit tests for interval algebra (1,000 random triples) and build rules.
-- **`src/` (Original Python reference & `v1` ctypes hybrid, kept intact):**
-  - `history.py`, `diff_map.py`, `provenance.py`, `schedulers.py`, `xdiff.py`, `oracle.py`, `__main__.py`.
-- **`tests/`:**
-  - `test_correctness.py`: 111 histories / 731 revision comparisons + xdiff parity + scope rejections for the Python reference.
-  - `test_native_blame.py`: equivalent full correctness suite + packed `OFS_DELTA`, annotated tags, `HEAD~1` fallback, and `--format porcelain`/`line-porcelain` verification for `native/pb_blame`.
-- **`bench/`:**
-  - `uninstrumented.py`: clean 15-repeat interleaved wall-clock runner (stdout discarded, optional `--breakdown-output`).
-  - `prepare.py` / `prepare_extended.py`: deterministic workload generators (4 original + 5 deeper real/generated workloads).
-  - `fair_output.py`: equal-output-byte comparison (`--line-porcelain`, `--porcelain`, `json`) with pre-timing oracle verification.
-  - `plot_progression.py`: regenerates the `results/v3/charts/` figures.
-  - `run.py`, `analyze.py`, `profile.py`, `plot.py`, `presentation.py`: original instrumented `v0`/`v1` harness.
-- **`docs/` & `results/`:**
-  - `docs/v2-v3-results.md`: full `v2`/`v3` analysis, stage breakdowns, scaling, and fair-output findings.
-  - `docs/optimization-results.md`, `docs/day3_decision.md`, `docs/profiling-observations.md`: earlier `v0`/`v1` pivot reports.
-  - `results/performance/` (`v0`), `results/optimized/` (`v1`), `results/v2/` (`v2`), `results/v3/` (`v3` + extended 9-workload + fair-output JSONs + charts).
+- **`results/git-threads/git-blame-threads.patch`**: the patch (against Git v2.54.0). Raw benchmark data and equivalence sweeps sit next to it.
+- **`results/git-profile/`**: phase-timer patch and profiles of stock blame, behind `docs/git-blame-parallelism.md`.
+- **`results/eval/`**: pinned evaluation repositories (`repos.json`), selected workloads and the matrix file.
+- **`bench/`**, current direction:
+  - `setup_eval_repos.py`: clone, pin and describe the evaluation repositories; select workloads; write the matrix.
+  - `run_eval.py`: the paper's evaluation (depth sweep, thread scaling, depth × threads grid) in every condition; resumable.
+  - `eval_figures.py`: CSV tables and paper figures from `run_eval.py`'s results.
+  - `select_workloads.py`: hot files plus a size-stratified random sample from one repository.
+  - `run_matrix.py`: run `git_blame_threads.py` over every repository in each commit-graph state (none / plain / Bloom).
+  - `git_blame_threads.py`: stock vs. patched, interleaved, over thread counts and lookahead depths (`--depths`); byte-for-byte check; wall time, peak RSS and prefetch counters.
+  - `git_blame_lookahead_depth.py`: the older depth sweep behind the git.git depth table (no output check or counters).
+  - `git_blame_equivalence.sh`: byte-for-byte sweep across files and option sets.
+  - `git_blame_profile.py`, `git_blame_amdahl.py`: phase profile of stock blame and Amdahl ceilings.
+- **`native/`, `src/`, `tests/`** and the remaining `bench/` scripts belong to the standalone engine; see [docs/archive/](docs/archive/README.md).
 
----
-
-## Scope & Caveats
-
-Attribution triples are `[origin_commit, original_line, final_line]`, one-based. All runs ignore global/system Git config and global attributes (`GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL=/dev/null`, `core.attributesFile=/dev/null`).
-
-- **Supported scope:** complete single-parent linear history without merges, ignored revisions, rename ancestry (target regular file must exist in every nonempty tree; empty commits before creation are allowed), binary NUL content, `.gitattributes` (working-tree, repo, or historical), shallow clones, grafts, replace refs, or custom `diff.*`/`blame.*`/`include.*` local config. Unsupported inputs fail explicitly (exit code `2`). See [semantics](docs/semantics.md).
-- **Benchmark caveats:** warmed OS-cache runs on one machine (`zlib` + generated controls); `v3` still validates all historical trees up front to uphold the strict scope guarantee, which bounds speedup on very deep sparse histories (e.g., 1,244 commits).
-
----
-
-## Reproduce `v2` / `v3` Benchmarks on a Fresh Machine
+## Build and run
 
 ```sh
-make -C native all test
-python3 -m venv .venv
-.venv/bin/pip install -r bench/requirements.txt
+git clone --depth 1 --branch v2.54.0 https://github.com/git/git.git git-src
+cp -R git-src git-par && patch -d git-par -p1 < results/git-threads/git-blame-threads.patch
+for d in git-src git-par; do
+  make -C $d -j10 NO_GETTEXT=1 NO_OPENSSL=1 NO_CURL=1 NO_EXPAT=1 NO_TCLTK=1 \
+    NO_PERL=1 NO_PYTHON=1 CFLAGS="-O2 -g" git
+done
 
-# Generate original 4 workloads (clones zlib into .bench-workloads/zlib)
-git clone https://github.com/madler/zlib.git .bench-workloads/zlib
-python3 -m bench.prepare --zlib .bench-workloads/zlib
-
-# Generate extended 9-workload manifest (adds zlib 512/1244 + 256-rev 16k-line repos)
-python3 -m bench.prepare_extended --zlib .bench-workloads/zlib
-
-# Run uninstrumented 15-repeat benchmarks & fair output-cost comparison
-python3 -m bench.uninstrumented \
-  --workloads results/v3/workloads_extended.json \
-  --binary native/pb_blame --backend native --all-workers --repeats 15 \
-  --output results/v3/uninstrumented_extended.json \
-  --breakdown-output results/v3/breakdown_extended.json
-
-python3 -m bench.fair_output \
-  --workloads results/v3/workloads_extended.json \
-  --binary native/pb_blame --repeats 15 \
-  --output results/v3/fair_output.json
-
-.venv/bin/python -m bench.plot_progression
+git-par/git -C some-repo blame --threads=4 -- some/file.c
 ```
 
-<details>
-<summary>Historical v0 / v1 Python benchmark commands (preserved)</summary>
+Tuning knobs for experiments: `GIT_TEST_BLAME_LOOKAHEAD` (depth),
+`GIT_TEST_BLAME_THREADS` (default thread count, used to run Git's test suite
+multithreaded) and `GIT_TRACE_BLAME_PREFETCH=1` (prints hit/wait/miss/dead
+counters to stderr).
 
-```sh
-python3 -m unittest tests.test_correctness -v
-python3 -m tests.report
-python3 -m src /path/to/repo HEAD file.txt
-python3 -m bench.worker /path/to/repo HEAD file.txt --mode windowed --workers 8
-.venv/bin/python -m bench.run --repeats 10
-.venv/bin/python -m bench.analyze
-.venv/bin/python -m bench.profile
-.venv/bin/python -m bench.plot
-```
-
-</details>
+Benchmarks: see [docs/evaluation.md](docs/evaluation.md) for the evaluation
+and [docs/git-blame-threads.md](docs/git-blame-threads.md#reproduce) for the
+git.git runs. All runs ignore global and system Git config
+(`GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL=/dev/null`,
+`core.attributesFile=/dev/null`).

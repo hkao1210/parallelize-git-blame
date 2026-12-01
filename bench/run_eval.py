@@ -1,0 +1,88 @@
+"""Run the paper's evaluation: depth sweep, thread scaling and depth x threads grid.
+
+    caffeinate -i python3 -m bench.run_eval [--repos sqlite,llvm-project,linux]
+        [--phases depth,threads,grid] [--stock GIT] [--patched GIT] [--out results/eval]
+
+Reads OUT/matrix.json and OUT/workloads_<repo>.json (bench.setup_eval_repos).
+For each repository and commit-graph state (none, plain, bloom), the state is
+set once and then every phase runs in it, each phase as one
+bench.git_blame_threads invocation:
+
+  depth    --threads 4 --depths 8,16,64,256,1024,default   -> OUT/depth/<repo>_<state>.json
+  threads  --threads 1,2,4,8 (default depth)                -> OUT/threads/<repo>_<state>.json
+  grid     --threads 1,2,4,8 --depths 8,16,64,256,1024, hot files only, only in
+           GRID_CONDITIONS                                  -> OUT/grid/<repo>_<state>.json
+
+Finished files are skipped, so an interrupted run resumes where it stopped.
+Run nothing else on the machine meanwhile: timings are wall-clock. caffeinate -i
+keeps a Mac from idle-sleeping during the run.
+"""
+import argparse
+import datetime
+import json
+import os
+import subprocess
+import sys
+import time
+from bench.run_matrix import set_state
+
+STATES = ('none', 'plain', 'bloom')
+DEPTHS = '8,16,64,256,1024'
+# Best case and worst case (docs/evaluation.md).
+GRID_CONDITIONS = {('sqlite', 'bloom'), ('linux', 'none')}
+COMMON = ['--repeats', '7', '--min-repeats', '3', '--budget', '30']
+PHASES = {
+    'depth': ['--threads', '4', '--depths', DEPTHS + ',default'],
+    'threads': ['--threads', '1,2,4,8'],
+    'grid': ['--threads', '1,2,4,8', '--depths', DEPTHS],
+}
+
+def log(message, path):
+    line = f'{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {message}'
+    print(line, flush=True)
+    with open(path, 'a') as f:
+        f.write(line + '\n')
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--repos', default='sqlite,llvm-project,linux')
+    parser.add_argument('--phases', default='depth,threads,grid')
+    parser.add_argument('--states', default=','.join(STATES))
+    parser.add_argument('--stock', default='.bench-workloads-eval/bin/stock/git')
+    parser.add_argument('--patched', default='.bench-workloads-eval/bin/pblame/git')
+    parser.add_argument('--out', default='results/eval')
+    args = parser.parse_args()
+    manifest = json.load(open(os.path.join(args.out, 'repos.json')))
+    logfile = os.path.join(args.out, 'run.log')
+    stock, patched = os.path.abspath(args.stock), os.path.abspath(args.patched)
+    for phase in args.phases.split(','):
+        os.makedirs(os.path.join(args.out, phase), exist_ok=True)
+
+    for repo in args.repos.split(','):
+        if repo not in manifest:
+            log(f'{repo}: not in repos.json, skipped (run bench.setup_eval_repos)', logfile)
+            continue
+        workloads = os.path.join(args.out, f'workloads_{repo}.json')
+        hot = os.path.join(args.out, f'workloads_{repo}_hot.json')
+        json.dump([w for w in json.load(open(workloads)) if w.get('kind') == 'hot'], open(hot, 'w'), indent=1)
+        for state in args.states.split(','):
+            todo = [p for p in args.phases.split(',')
+                    if (p != 'grid' or (repo, state) in GRID_CONDITIONS)
+                    and not os.path.exists(os.path.join(args.out, p, f'{repo}_{state}.json'))]
+            if not todo:
+                continue
+            start = time.time()
+            set_state(stock, manifest[repo]['repo'], state)
+            log(f'{repo} {state}: commit-graph state set in {time.time() - start:.0f} s', logfile)
+            for phase in todo:
+                out = os.path.join(args.out, phase, f'{repo}_{state}.json')
+                start = time.time()
+                log(f'{repo} {state} {phase}: start', logfile)
+                subprocess.run([sys.executable, '-m', 'bench.git_blame_threads',
+                                hot if phase == 'grid' else workloads, stock, patched, out + '.tmp',
+                                '--label', state, *COMMON, *PHASES[phase]], check=True)
+                os.replace(out + '.tmp', out)
+                log(f'{repo} {state} {phase}: done in {(time.time() - start) / 60:.1f} min', logfile)
+
+if __name__ == '__main__':
+    main()

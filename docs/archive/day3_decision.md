@@ -1,5 +1,7 @@
 # Performance verification and architecture decision
 
+> **Archived (standalone-engine phase).** Not the paper's subject; see [../paper-focus.md](../paper-focus.md) and [README.md](README.md).
+
 **PIVOT for the current implementation.**
 
 All 400 measured runs matched the native oracle. Ten measurements per configuration/workload; warmed caches only.
@@ -33,8 +35,8 @@ The prototype validates the scheduling experiment, not a production speedup. Eag
 
 Pivot away from claiming that a Python subprocess scan is a faster blame replacement. A further bounded experiment should first batch object access/history validation and use a native in-process diff interface, then rerun the same benchmarks. This is a proposed follow-up, not an implemented or measured speedup. Do not add merges or complex attribution options before obtaining a real end-to-end signal.
 
-The broad parallel-blame idea has documented prior art (2019). Novelty of the narrow speculative-summary combination remains unestablished; see novelty-review.md. A negative-results systems study is currently more defensible than a new-algorithm claim.
+The broad parallel-blame idea has documented prior art (2019). Novelty of the narrow speculative-summary combination remains unestablished; see ../novelty-review.md. A negative-results systems study is currently more defensible than a new-algorithm claim.
 
 Coverage is two files from one historical real repository plus two generated controls, one machine, no controlled cold cache. This is not the requested eventual 3–5-large-repository study, and cannot rule out wins on other workloads. Bootstrap intervals are descriptive and uncorrected for multiple comparisons.
 
-Raw data and reproducibility metadata: results/performance/raw.jsonl, summary.csv, metadata.json, workloads.json. Charts: performance.png and wall-times.png. Method: docs/benchmark-method.md.
+Raw data and reproducibility metadata: results/performance/raw.jsonl, summary.csv, metadata.json, workloads.json. Charts: performance.png and wall-times.png. Method: docs/archive/benchmark-method.md.

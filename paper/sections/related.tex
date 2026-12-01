@@ -1,0 +1,36 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Parallelism in Git.}
+Tavares Bernardino~\cite{tavares2019proposal} proposed threading
+\texttt{git blame} and making Git's object store safe for concurrent reads.
+The project went on to parallelize \texttt{git grep}, and left blame as
+future work. \sys{} is, to our knowledge, the first implementation of
+multithreaded blame inside Git, and it avoids the object store question by
+keeping all object reads on the main thread. \todo{Audit the Git mailing
+list for later blame patches before claiming "first".}
+
+\paragraph{Faster history queries.}
+Git's commit-graph file and changed-path Bloom
+filters~\cite{bloom1970space,stolee2022history} are serial optimizations
+that make each step of a history walk cheaper. \sys{} is complementary: the
+filters make the lookahead's steps cheap, which is what makes deep
+speculation pay off. \todo{Git's 2014 rewrite of blame's work lists and
+priority queue; cite the commit.} \todo{Mercurial's fastannotate: cached
+annotations, which trade precomputation for query time; cite.}
+\todo{gitoxide's blame implementation; cite.}
+
+\paragraph{Mining at scale.}
+Repository mining tools such as git2net~\cite{gote2019git2net} run blame on
+many commits and parallelize across independent queries. \sys{} parallelizes
+within one query, and the two compose.
+
+\paragraph{Speculative parallelization.}
+Thread-level speculation~\cite{steffan1998potential} runs code ahead of
+time in parallel and discards the results that turn out to conflict. \sys{}
+applies a narrow, software-only form of this idea: the speculative work
+(diffs) is pure, so it never conflicts and never needs rolling back, and the
+only cost of a wrong prediction is wasted work. The question we study is how
+much to speculate when each prediction itself costs serial time.
+\todo{Related: prefetching and runahead execution; software pipelining of
+irregular loops.}

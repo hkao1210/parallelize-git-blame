@@ -1,0 +1,113 @@
+\section{Background and Motivation}
+\label{sec:background}
+
+\subsection{How \texttt{git blame} Works}
+\label{sec:bg-blame}
+
+Blame answers, for every line of a file at a given revision, which commit
+last changed that line. Git computes it backwards from the starting commit.
+An \emph{origin} is a (commit, path) pair, and each origin holds
+\emph{suspects}: ranges of final lines that might have come from it. Blame
+starts with one origin that holds every line, and repeats:
+
+\begin{enumerate}
+  \item Take the newest commit that still has suspects from a priority queue
+    ordered by commit date.
+  \item For each parent, \texttt{find\_origin} finds the file in that
+    parent. If the parent has the identical blob, the whole
+    suspect set passes to it and the remaining parents are skipped.
+    Otherwise this takes a tree diff limited to the file's path.
+  \item For each parent whose version differs, load both versions, diff them
+    with xdiff (Myers' algorithm~\cite{myers1986ond} with Git's indent
+    heuristic, no context lines), and pass the suspects that fall in
+    unchanged regions to the parent.
+  \item Lines no parent takes are blamed on the commit.
+\end{enumerate}
+
+The order matters: which commits are visited, and with which lines, depends
+on what earlier steps passed along. A merge whose first parent has the
+identical blob sends every line that way, and the other branch is never
+visited. Blame stops when no suspects remain, often long before the root
+commit.
+
+\paragraph{Commit-graphs and Bloom filters.}
+Git can store a \emph{commit-graph} file that holds commit metadata in a
+compact, directly addressable form, so parsing a commit becomes cheap. The
+file can also hold a changed-path Bloom filter~\cite{bloom1970space} per
+commit, recording which paths the commit changed relative to its first
+parent~\cite{stolee2022history}. Blame checks the filter before the tree
+diff in step~2. When the filter says the path did not change, the tree diff is
+skipped. A fresh clone has no commit-graph, \texttt{git gc} writes one
+without Bloom filters, and \texttt{git commit-graph write --changed-paths}
+adds them. All three states are common in practice.
+
+\subsection{Where the Time Goes}
+\label{sec:bg-profile}
+
+We profiled stock Git v2.54.0 with timers around each phase of blame. The
+profiled build's output is byte-identical to stock, and its run time matches
+an uninstrumented build within noise.
+Table~\ref{tab:profile} shows the three cases that matter.
+
+\begin{table}[t]
+  \caption{Share of \texttt{git blame} wall time per phase. git.git
+    \texttt{diff.c} (1,713 commits touch it) without a commit-graph and
+    with one including Bloom filters.}
+  \label{tab:profile}
+  \begin{tabular}{lrrr}
+    \toprule
+    Phase & zlib & \multicolumn{2}{c}{git.git \texttt{diff.c}} \\
+    \cmidrule(lr){3-4}
+          & 128 commits & no graph & Bloom \\
+    \midrule
+    Wall time            & 20\,ms & 1,222\,ms & 646\,ms \\
+    Start and setup      & 48\%   & 3\%      & 2\% \\
+    Parse commits        & 4\%    & 16\%     & 2\% \\
+    Find file in parents & 7\%    & 33\%     & 14\% \\
+    Read file versions   & 5\%    & 4\%      & 6\% \\
+    \textbf{Diff (xdiff)} & 26\%  & 39\%     & \textbf{67\%} \\
+    Bookkeeping          & $\sim$0\% & 5\%   & 6\% \\
+    Output               & 12\%   & 1\%      & 2\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three observations follow.
+
+\paragraph{Short blames are dominated by fixed costs.} Under about 60\,ms,
+process start and output dominate, and parallelizing diffs can gain little.
+
+\paragraph{A commit-graph is a serial optimization worth more than threads.}
+Without one, parsing commits and finding the file in each parent take about
+half the time of a long blame. A commit-graph with Bloom filters made the
+git.git blames 1.9--3.2$\times$ faster on its own.
+
+\paragraph{With a commit-graph, diffs dominate.} With a commit-graph and
+Bloom filters, xdiff alone takes 67\% of the \texttt{diff.c} blame. Each diff
+is a pure function of two buffers, with no shared state. By Amdahl's
+law~\cite{amdahl1967validity}, parallelizing a share $p$ of the work across
+$n$ threads bounds the speedup at $1/((1-p)+p/n)$. For xdiff alone at 8
+threads, this bound is $2.43\times$ for \texttt{diff.c}, $2.11\times$ for
+\texttt{sequencer.c} and $1.43\times$ for \texttt{read-cache.c}, all with a
+commit-graph. Parallelizing the blob reads as well raises it to
+$1.57$--$2.78\times$, and parallelizing the commit walk too raises it to
+$4.4$--$4.6\times$. The walk, however, uses Git's tree-diff machinery, which
+relies on global state and would have to be made thread-safe first.
+
+\subsection{Why Speculation}
+\label{sec:bg-why}
+
+The diffs blame will need are not known in advance: they depend on which
+commits the walk visits, which depends on earlier results. Computing the diff
+for every commit that touches the file would do work blame never needs,
+because blame often stops long before the root and never visits branches that
+received no lines. Computing a diff only when the walk reaches it leaves no
+parallelism. \sys{} sits between the two. It predicts the walk's next steps
+by running the same walk ahead, and treats every prediction as speculative:
+work the walk ends up not needing is discarded, and work it needs but was not
+predicted is computed inline as before.
+
+\todo{Optional, if space allows: one paragraph on the alternative of a
+standalone reimplementation (much faster on linear histories but loses
+Git's semantics: merges, renames, attributes), as motivation for working
+inside Git.}
