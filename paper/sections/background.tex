@@ -4,19 +4,36 @@
 \subsection{How \texttt{git blame} Works}
 \label{sec:bg-blame}
 
-Blame answers, for every line of a file at a given revision, which commit
-last changed that line. Git computes it backwards from the starting commit.
-An \emph{origin} is a (commit, path) pair, and each origin holds
+Git stores history as a graph of commits. Each
+commit records its \emph{parents}, the commits it was made on top of (one,
+or two or more for a merge), and a \emph{tree}: a snapshot of the
+repository's directories, in which each file's contents are stored as a
+\emph{blob}. Every directory and blob is named by the hash of its contents,
+and a directory lists the names and hashes of its entries. Two versions of a
+file are therefore identical exactly when their hashes are equal, and a
+directory's hash changes whenever anything below it changes.
+Blame computes its answer backwards from the starting commit.
+An \emph{origin} is the file as it exists in one commit: a (commit, path)
+pair, where the path is the file's name in that commit, such as
+\texttt{src/select.c}. The path can differ between commits because blame
+follows renames. Each origin holds
 \emph{suspects}: ranges of final lines that might have come from it. Blame
 starts with one origin that holds every line, and repeats:
 
 \begin{enumerate}
-  \item Take the newest commit that still has suspects from a priority queue
+  \item Take the newest commit that still has suspects, from a priority queue
     ordered by commit date.
   \item For each parent, \texttt{find\_origin} finds the file in that
-    parent. If the parent has the identical blob, the whole
-    suspect set passes to it and the remaining parents are skipped.
-    Otherwise this takes a tree diff limited to the file's path.
+    parent with a \emph{tree diff} limited to the file's path. It walks the
+    path from the root one directory at a time and compares the next
+    entry's hash in the two commits. For \texttt{src/select.c} it first
+    compares the hashes of \texttt{src}: if they are equal, nothing below
+    changed and the walk stops; otherwise it reads both versions of
+    \texttt{src} and compares the hashes of \texttt{select.c}. Each level
+    reads two directory listings, and blame does this at almost every commit
+    it visits, though most did not touch the file. If
+    the parent has the identical blob, all suspects pass to it and the
+    remaining parents are skipped.
   \item For each parent whose version differs, load both versions, diff them
     with xdiff (Myers' algorithm~\cite{myers1986ond} with Git's indent
     heuristic, no context lines), and pass the suspects that fall in
@@ -25,89 +42,101 @@ starts with one origin that holds every line, and repeats:
 \end{enumerate}
 
 The order matters: which commits are visited, and with which lines, depends
-on what earlier steps passed along. A merge whose first parent has the
-identical blob sends every line that way, and the other branch is never
-visited. Blame stops when no suspects remain, often long before the root
-commit.
+on what earlier steps passed along, and blame stops when no suspects remain,
+often long before the root commit.
 
 \paragraph{Commit-graphs and Bloom filters.}
 Git can store a \emph{commit-graph} file that holds commit metadata in a
 compact, directly addressable form, so parsing a commit becomes cheap. The
-file can also hold a changed-path Bloom filter~\cite{bloom1970space} per
-commit, recording which paths the commit changed relative to its first
-parent~\cite{stolee2022history}. Blame checks the filter before the tree
-diff in step~2. When the filter says the path did not change, the tree diff is
-skipped. A fresh clone has no commit-graph, \texttt{git gc} writes one
-without Bloom filters, and \texttt{git commit-graph write --changed-paths}
-adds them. All three states are common in practice.
+file can also hold, for each commit, a \emph{changed-path Bloom
+filter}~\cite{bloom1970space,stolee2022history}: a small bit array that
+summarizes the set of paths the commit changed compared with its first
+parent. Asked whether a given path changed, the filter answers either
+``no'', which is always correct, or ``maybe''. Blame asks it before the tree
+diff in step~2 and skips the tree diff on a ``no''. Most commits did not
+touch the file, so most tree diffs are skipped; a merge's other parents still
+need one. In Git~2.54.0, a fresh clone has no commit-graph, and \texttt{git gc} and
+\texttt{git maintenance} write one without Bloom filters. The filters are
+added by \texttt{git commit-graph write --changed-paths}, or by maintenance
+when the setting \texttt{commitGraph.changedPaths} is on, as Scalar sets it
+for the repositories it manages; once a graph has the filters, later writes
+keep them. Since
+each of these three states, which we call \emph{none}, \emph{plain}, and \emph{Bloom}, arises from ordinary use, we evaluate all three.
 
 \subsection{Where the Time Goes}
 \label{sec:bg-profile}
 
 We profiled stock Git v2.54.0 with timers around each phase of blame. The
-profiled build's output is byte-identical to stock, and its run time matches
-an uninstrumented build within noise.
-Table~\ref{tab:profile} shows the three cases that matter.
+profiled build's output is byte-identical to stock Git's, and its median run
+time is within 2.4\% of an uninstrumented build's on the git.git files we
+profiled. Table~\ref{tab:profile} shows the result for one long blame,
+git.git's \texttt{diff.c}, in the three commit-graph states.
 
 \begin{table}[t]
-  \caption{Share of \texttt{git blame} wall time per phase. git.git
-    \texttt{diff.c} (1,713 commits touch it) without a commit-graph and
-    with one including Bloom filters.}
+  \caption{Share of stock \texttt{git blame} wall time per phase, git.git
+    \texttt{diff.c} (1,713 commits touch it), median of 15 runs, in the
+    three commit-graph states: none, no commit-graph (a fresh clone); plain,
+    a commit-graph without Bloom filters (as \texttt{git gc} writes it);
+    Bloom, a commit-graph with changed-path Bloom filters.}
   \label{tab:profile}
+  \small
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{lrrr}
     \toprule
-    Phase & zlib & \multicolumn{2}{c}{git.git \texttt{diff.c}} \\
-    \cmidrule(lr){3-4}
-          & 128 commits & no graph & Bloom \\
+    Phase & none & plain & Bloom \\
     \midrule
-    Wall time            & 20\,ms & 1,222\,ms & 646\,ms \\
-    Start and setup      & 48\%   & 3\%      & 2\% \\
-    Parse commits        & 4\%    & 16\%     & 2\% \\
-    Find file in parents & 7\%    & 33\%     & 14\% \\
-    Read file versions   & 5\%    & 4\%      & 6\% \\
-    \textbf{Diff (xdiff)} & 26\%  & 39\%     & \textbf{67\%} \\
-    Bookkeeping          & $\sim$0\% & 5\%   & 6\% \\
-    Output               & 12\%   & 1\%      & 2\% \\
+    Wall time            & 571\,ms & 506\,ms & 325\,ms \\
+    Start and setup      & 1\%     & 2\% & $<$1\% \\
+    Parse commits        & 17\%    & 2\% & 2\% \\
+    Find file in parents & 34\%    & 40\% & 14\% \\
+    Read file versions   & 4\%     & 4\% & 6\% \\
+    \textbf{Diff (xdiff)} & 39\%   & 45\% & \textbf{68\%} \\
+    Bookkeeping          & 4\%     & 5\% & 7\% \\
+    Output               & 1\%     & 2\% & 3\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Three observations follow.
+\paragraph{Bloom filters and \sys{} are complementary.}
+Without a commit-graph, parsing commits and finding the file in each parent
+take about half the time. Bloom filters remove most of that: they made three
+long git.git blames 1.8--2.8$\times$ faster with no change to Git's code, and
+for a slow blame they are the first thing to enable. They leave the diffs
+untouched, however, so with them the diffs dominate, and the diffs are what
+\sys{} parallelizes; the two gains combine (\S\ref{sec:eval-conditions}).
 
-\paragraph{Short blames are dominated by fixed costs.} Under about 60\,ms,
-process start and output dominate, and parallelizing diffs can gain little.
-
-\paragraph{A commit-graph is a serial optimization worth more than threads.}
-Without one, parsing commits and finding the file in each parent take about
-half the time of a long blame. A commit-graph with Bloom filters made the
-git.git blames 1.9--3.2$\times$ faster on its own.
-
-\paragraph{With a commit-graph, diffs dominate.} With a commit-graph and
-Bloom filters, xdiff alone takes 67\% of the \texttt{diff.c} blame. Each diff
-is a pure function of two buffers, with no shared state. By Amdahl's
-law~\cite{amdahl1967validity}, parallelizing a share $p$ of the work across
-$n$ threads bounds the speedup at $1/((1-p)+p/n)$. For xdiff alone at 8
-threads, this bound is $2.43\times$ for \texttt{diff.c}, $2.11\times$ for
-\texttt{sequencer.c} and $1.43\times$ for \texttt{read-cache.c}, all with a
-commit-graph. Parallelizing the blob reads as well raises it to
-$1.57$--$2.78\times$, and parallelizing the commit walk too raises it to
-$4.4$--$4.6\times$. The walk, however, uses Git's tree-diff machinery, which
-relies on global state and would have to be made thread-safe first.
+\paragraph{The ceiling for moving diffs off the main thread.} Each diff is a
+pure function of two file versions, so it can run on another core
+\emph{while} the main thread does everything else. If a share $p$ of the
+work leaves the main thread, the remaining $1-p$ is a critical path that no
+schedule shortens, so the speedup cannot exceed $1/(1-p)$, the limit
+Amdahl's law~\cite{amdahl1967validity} gives for unlimited processors; nor
+can it exceed $n$ with $n$ threads, since the total work is unchanged. This
+work--span bound~\cite{blumofe1995cilk}, $\min(1/(1-p), n)$, is reached
+only if the diffs fully overlap the main thread's work; making them overlap
+is the lookahead's job. For \texttt{diff.c} with
+Bloom filters, $p=0.68$ gives $3.1\times$. Moving file reads off the main
+thread as well would give $3.8\times$, and moving commit parsing and
+\texttt{find\_origin} too would leave a tenth of the time, making the thread
+count the limit; but those phases use Git's object store and tree-diff code,
+which are not thread-safe. \sys{} therefore moves only xdiff.
 
 \subsection{Why Speculation}
 \label{sec:bg-why}
 
-The diffs blame will need are not known in advance: they depend on which
-commits the walk visits, which depends on earlier results. Computing the diff
-for every commit that touches the file would do work blame never needs,
-because blame often stops long before the root and never visits branches that
-received no lines. Computing a diff only when the walk reaches it leaves no
-parallelism. \sys{} sits between the two. It predicts the walk's next steps
-by running the same walk ahead, and treats every prediction as speculative:
-work the walk ends up not needing is discarded, and work it needs but was not
-predicted is computed inline as before.
-
-\todo{Optional, if space allows: one paragraph on the alternative of a
-standalone reimplementation (much faster on linear histories but loses
-Git's semantics: merges, renames, attributes), as motivation for working
-inside Git.}
+The diffs blame needs depend on which commits the walk visits, which depends
+on earlier results. One alternative is to eagerly diff every commit that touches the file, as a
+path-limited \texttt{git log} lists them. Eager diffing would do work blame
+never needs, because blame often stops before the oldest commit and skips
+branches that receive no lines. It would also have to load every version of
+the file first, on the main thread, since Git's object store is not
+thread-safe. We did not measure such an eager baseline. The deepest
+lookahead we evaluate, 1,024 commits, comes closest to it: that depth loses on Linux, especially without a commit-graph ($1.04\times$
+against $1.38\times$ at depth 16), but is within 3\% of the best tested
+depth on llvm-project and SQLite in every state, where eager diffing might do
+as well (\S\ref{sec:eval-depth}).
+Diffing only when the walk arrives leaves only the parallelism inside one
+step. \sys{} sits between the two: it predicts the walk's next steps by
+running the same walk ahead. It speculates only about \emph{which} work will
+be needed, never about values, so nothing is rolled back; unneeded work is
+discarded, and needed work that was not predicted is computed inline.

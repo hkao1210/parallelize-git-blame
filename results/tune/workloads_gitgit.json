@@ -1,0 +1,186 @@
+[
+ {
+  "name": "gitgit:object-file.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "object-file.c",
+  "kind": "hot",
+  "bytes": 42378,
+  "lines": 1592,
+  "commits_touching": 396
+ },
+ {
+  "name": "gitgit:refs.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "refs.c",
+  "kind": "hot",
+  "bytes": 96734,
+  "lines": 3629,
+  "commits_touching": 1373
+ },
+ {
+  "name": "gitgit:sequencer.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "sequencer.c",
+  "kind": "hot",
+  "bytes": 200787,
+  "lines": 7094,
+  "commits_touching": 1110
+ },
+ {
+  "name": "gitgit:builtin/submodule--helper.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "builtin/submodule--helper.c",
+  "kind": "hot",
+  "bytes": 112385,
+  "lines": 3885,
+  "commits_touching": 595
+ },
+ {
+  "name": "gitgit:builtin/pack-objects.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "builtin/pack-objects.c",
+  "kind": "hot",
+  "bytes": 155161,
+  "lines": 5584,
+  "commits_touching": 775
+ },
+ {
+  "name": "gitgit:Documentation/howto/rebuild-from-update-hook.adoc",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "Documentation/howto/rebuild-from-update-hook.adoc",
+  "kind": "random 1-4KiB",
+  "bytes": 3137,
+  "lines": 90,
+  "commits_touching": 1
+ },
+ {
+  "name": "gitgit:Documentation/RelNotes/2.3.4.adoc",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "Documentation/RelNotes/2.3.4.adoc",
+  "kind": "random 1-4KiB",
+  "bytes": 1150,
+  "lines": 32,
+  "commits_touching": 1
+ },
+ {
+  "name": "gitgit:replace-object.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "replace-object.c",
+  "kind": "random 1-4KiB",
+  "bytes": 2774,
+  "lines": 109,
+  "commits_touching": 27
+ },
+ {
+  "name": "gitgit:Documentation/git-fetch-pack.adoc",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "Documentation/git-fetch-pack.adoc",
+  "kind": "random 4-16KiB",
+  "bytes": 4243,
+  "lines": 136,
+  "commits_touching": 1
+ },
+ {
+  "name": "gitgit:t/t0014-alias.sh",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "t/t0014-alias.sh",
+  "kind": "random 4-16KiB",
+  "bytes": 6900,
+  "lines": 220,
+  "commits_touching": 13
+ },
+ {
+  "name": "gitgit:t/t6434-merge-recursive-rename-options.sh",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "t/t6434-merge-recursive-rename-options.sh",
+  "kind": "random 4-16KiB",
+  "bytes": 9397,
+  "lines": 347,
+  "commits_touching": 8
+ },
+ {
+  "name": "gitgit:pretty.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "pretty.c",
+  "kind": "random 16-64KiB",
+  "bytes": 59835,
+  "lines": 2386,
+  "commits_touching": 415
+ },
+ {
+  "name": "gitgit:reftable/table.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "reftable/table.c",
+  "kind": "random 16-64KiB",
+  "bytes": 18431,
+  "lines": 790,
+  "commits_touching": 15
+ },
+ {
+  "name": "gitgit:t/t5702-protocol-v2.sh",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "t/t5702-protocol-v2.sh",
+  "kind": "random 16-64KiB",
+  "bytes": 54289,
+  "lines": 1641,
+  "commits_touching": 118
+ },
+ {
+  "name": "gitgit:pack-bitmap.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "pack-bitmap.c",
+  "kind": "random 64+KiB",
+  "bytes": 90337,
+  "lines": 3431,
+  "commits_touching": 297
+ },
+ {
+  "name": "gitgit:compat/regex/regcomp.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "compat/regex/regcomp.c",
+  "kind": "random 64+KiB",
+  "bytes": 112234,
+  "lines": 3893,
+  "commits_touching": 14
+ },
+ {
+  "name": "gitgit:builtin/fetch.c",
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "path": "builtin/fetch.c",
+  "kind": "random 64+KiB",
+  "bytes": 89404,
+  "lines": 3015,
+  "commits_touching": 716
+ },
+ {
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "name": "gitgit:diff.c",
+  "path": "diff.c",
+  "kind": "hot"
+ },
+ {
+  "repo": ".bench-workloads-eval/tune/git.git",
+  "revision": "acba8bf9753134d9bde89f94369f775838a8c5fe",
+  "name": "gitgit:read-cache.c",
+  "path": "read-cache.c",
+  "kind": "hot"
+ }
+]

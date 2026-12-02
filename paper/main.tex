@@ -59,6 +59,8 @@
 \usepackage{subcaption}   % 子圖
 \usepackage{listings}     % 程式碼
 \usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
 %% Let lines with long unbreakable \texttt{...} tokens stretch instead of
 %% overflowing the margin. Changes inter-word spacing only, not the layout.
 \emergencystretch=1.5em
@@ -84,7 +86,7 @@
 
 \begin{document}
 
-\title{Pblame: Speeding up Git Blame With Speculative Lookahead}
+\title{Pblame: Speeding Up Git Blame with Speculative Lookahead}
 
 %% ---------------- 作者資訊 ----------------
 %% 投稿版中 anonymous 選項會自動隱藏作者，但仍請填寫正確資訊，
@@ -140,7 +142,12 @@
 %% 致謝：投稿版會自動隱藏（anonymous）。
 %% PPoPP 規定：若使用生成式 AI 協助撰寫文字、程式、圖表，須在此揭露。
 \begin{acks}
-This work was supported by ... (funding agency, grant number).
+%% Funding, if any: agency and grant number go here (camera-ready only).
+%% Generative-AI disclosure (PPoPP policy). Confirm the wording before submitting.
+Generative AI (Anthropic's Claude) assisted with writing the benchmark
+scripts, running and analyzing the experiments, and drafting and editing the
+text. The authors reviewed the code, results, and text and take
+responsibility for them.
 \end{acks}
 
 \bibliography{references}

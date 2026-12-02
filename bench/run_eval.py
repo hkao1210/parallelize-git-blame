@@ -12,6 +12,16 @@ bench.git_blame_threads invocation:
   threads  --threads 1,2,4,8 (default depth)                -> OUT/threads/<repo>_<state>.json
   grid     --threads 1,2,4,8 --depths 8,16,64,256,1024, hot files only, only in
            GRID_CONDITIONS                                  -> OUT/grid/<repo>_<state>.json
+  adaptive --threads 4 --depths 16,256,default (default = adaptive depth)
+                                                            -> OUT/adaptive/<repo>_<state>.json
+  threads_adaptive  --threads 1,2,4,8 (adaptive)            -> OUT/threads_adaptive/<repo>_<state>.json
+  workers  --threads 1,2:1,2,4,8 (default depth; 2:1 = one worker), with CPU
+           time                                             -> OUT/workers/<repo>_<state>.json
+
+The depth, threads and grid phases ran with the fixed-depth patch
+(.bench-workloads-eval/bin/pblame/git); the adaptive phases run with
+  --phases adaptive,threads_adaptive --stock .bench-workloads-eval/bin/stock2/git
+  --patched .bench-workloads-eval/bin/adaptive/git
 
 Finished files are skipped, so an interrupted run resumes where it stopped.
 Run nothing else on the machine meanwhile: timings are wall-clock. caffeinate -i
@@ -28,13 +38,21 @@ from bench.run_matrix import set_state
 
 STATES = ('none', 'plain', 'bloom')
 DEPTHS = '8,16,64,256,1024'
-# Best case and worst case (docs/evaluation.md).
-GRID_CONDITIONS = {('sqlite', 'bloom'), ('linux', 'none')}
+# Extremes of lookahead cost, one per history shape (docs/evaluation.md): merge-heavy
+# with the costliest steps, small tree with the cheapest, linear with the most commits per diff.
+GRID_CONDITIONS = {('sqlite', 'bloom'), ('linux', 'none'), ('llvm-project', 'bloom'), ('linux', 'bloom')}
 COMMON = ['--repeats', '7', '--min-repeats', '3', '--budget', '30']
 PHASES = {
     'depth': ['--threads', '4', '--depths', DEPTHS + ',default'],
     'threads': ['--threads', '1,2,4,8'],
     'grid': ['--threads', '1,2,4,8', '--depths', DEPTHS],
+    # Adaptive depth (the default since the adaptive patch) against the old
+    # fixed rule, same binary and session: run with --patched pointing at it.
+    'adaptive': ['--threads', '4', '--depths', '16,256,default'],
+    'threads_adaptive': ['--threads', '1,2,4,8'],
+    # Stock code path, then 1, 2, 4 and 8 workers at the default depth, with
+    # CPU time: 2:1 is --threads=2 with GIT_TEST_BLAME_WORKERS=1 (one worker).
+    'workers': ['--threads', '1,2:1,2,4,8'],
 }
 
 def log(message, path):

@@ -1,0 +1,635 @@
+2026-12-01 18:04:53 on AC: starting .bench-workloads-eval/rerun_chain2.sh
+2026-12-01 18:04:53 llvm-project none: commit-graph state set in 0 s
+2026-12-01 18:04:53 llvm-project none depth: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median    2532.9 ms   1.00x  rss   836.4 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=8    median    2466.1 ms   1.03x  rss   892.4 MB (1.07x) depth 8 hit 3940 waited 54 missed 0 dead 9
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=16   median    2478.7 ms   1.02x  rss   892.6 MB (1.07x) depth 16 hit 3993 waited 1 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=64   median    2474.7 ms   1.02x  rss   894.2 MB (1.07x) depth 64 hit 3993 waited 1 missed 0 dead 65
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=256  median    2475.2 ms   1.02x  rss   897.7 MB (1.07x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1024 median    2482.3 ms   1.02x  rss   905.8 MB (1.08x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median    2462.7 ms   1.03x  rss   892.6 MB (1.07x) depth 16 hit 3992 waited 2 missed 0 dead 17
+llvm-project:llvm/lib/Transforms/Vectori stock                median    8997.4 ms   1.00x  rss  1181.4 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=8    median    8589.3 ms   1.05x  rss  1304.0 MB (1.10x) depth 8 hit 555 waited 2495 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=16   median    8237.3 ms   1.09x  rss  1305.5 MB (1.11x) depth 16 hit 1086 waited 1964 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=64   median    7495.8 ms   1.20x  rss  1328.3 MB (1.12x) depth 64 hit 2864 waited 186 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=256  median    7396.7 ms   1.22x  rss  1359.9 MB (1.15x) depth 256 hit 3050 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1024 median    7417.1 ms   1.21x  rss  1416.7 MB (1.20x) depth 1024 hit 3050 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    8235.8 ms   1.09x  rss  1304.7 MB (1.10x) depth 16 hit 1092 waited 1958 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en stock                median    2332.6 ms   1.00x  rss   738.9 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=8    median    2322.1 ms   1.00x  rss   796.0 MB (1.08x) depth 8 hit 904 waited 9 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=16   median    2323.8 ms   1.00x  rss   796.6 MB (1.08x) depth 16 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=64   median    2331.7 ms   1.00x  rss   796.7 MB (1.08x) depth 64 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=256  median    2322.4 ms   1.00x  rss   799.2 MB (1.08x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1024 median    2324.1 ms   1.00x  rss   801.5 MB (1.08x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4            median    2326.4 ms   1.00x  rss   796.6 MB (1.08x) depth 16 hit 913 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   26396.1 ms   1.00x  rss  1383.0 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=8    median   23695.9 ms   1.11x  rss  1517.2 MB (1.10x) depth 8 hit 2336 waited 7775 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=16   median   21898.9 ms   1.21x  rss  1526.6 MB (1.10x) depth 16 hit 3575 waited 6536 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=64   median   17596.7 ms   1.50x  rss  1550.8 MB (1.12x) depth 64 hit 8530 waited 1581 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=256  median   16406.4 ms   1.61x  rss  1605.5 MB (1.16x) depth 256 hit 10102 waited 9 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1024 median   16356.9 ms   1.61x  rss  1810.6 MB (1.31x) depth 1024 hit 10111 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   21935.2 ms   1.20x  rss  1525.8 MB (1.10x) depth 16 hit 3636 waited 6474 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e stock                median    2285.3 ms   1.00x  rss   737.5 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=8    median    2281.4 ms   1.00x  rss   797.0 MB (1.08x) depth 8 hit 683 waited 4 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=16   median    2277.5 ms   1.00x  rss   797.5 MB (1.08x) depth 16 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=64   median    2278.9 ms   1.00x  rss   799.1 MB (1.08x) depth 64 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=256  median    2285.1 ms   1.00x  rss   799.7 MB (1.08x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1024 median    2283.0 ms   1.00x  rss   800.7 MB (1.09x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4            median    2282.5 ms   1.00x  rss   797.4 MB (1.08x) depth 16 hit 687 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr stock                median    1026.6 ms   1.00x  rss   554.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=8    median    1032.6 ms   0.99x  rss   572.4 MB (1.03x) depth 8 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=16   median    1037.0 ms   0.99x  rss   572.4 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=64   median    1033.9 ms   0.99x  rss   572.4 MB (1.03x) depth 64 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=256  median    1033.8 ms   0.99x  rss   572.4 MB (1.03x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1024 median    1033.3 ms   0.99x  rss   572.4 MB (1.03x) depth 1024 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median    1033.1 ms   0.99x  rss   572.4 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang stock                median     362.4 ms   1.00x  rss   324.0 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=8    median     363.8 ms   1.00x  rss   333.0 MB (1.03x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=16   median     362.1 ms   1.00x  rss   332.9 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=64   median     363.2 ms   1.00x  rss   332.9 MB (1.03x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=256  median     362.7 ms   1.00x  rss   332.9 MB (1.03x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1024 median     363.5 ms   1.00x  rss   332.9 MB (1.03x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4            median     363.2 ms   1.00x  rss   332.9 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      55.6 ms   1.00x  rss   206.2 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=8    median      55.3 ms   1.00x  rss   207.1 MB (1.00x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=16   median      55.3 ms   1.00x  rss   207.1 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=64   median      55.4 ms   1.00x  rss   207.1 MB (1.00x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=256  median      55.7 ms   1.00x  rss   207.1 MB (1.00x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1024 median      55.6 ms   1.00x  rss   207.1 MB (1.00x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      55.6 ms   1.00x  rss   207.1 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi stock                median    2052.9 ms   1.00x  rss   766.0 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=8    median    2070.4 ms   0.99x  rss   815.2 MB (1.06x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=16   median    2070.9 ms   0.99x  rss   815.3 MB (1.06x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=64   median    2070.8 ms   0.99x  rss   815.2 MB (1.06x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=256  median    2070.6 ms   0.99x  rss   815.2 MB (1.06x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1024 median    2065.2 ms   0.99x  rss   815.2 MB (1.06x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4            median    2075.0 ms   0.99x  rss   815.2 MB (1.06x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco stock                median     667.6 ms   1.00x  rss   414.4 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=4 depth=8    median     672.1 ms   0.99x  rss   427.3 MB (1.03x) depth 8 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=16   median     670.8 ms   1.00x  rss   427.3 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=64   median     672.9 ms   0.99x  rss   427.4 MB (1.03x) depth 64 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=256  median     671.2 ms   0.99x  rss   427.3 MB (1.03x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1024 median     670.2 ms   1.00x  rss   427.4 MB (1.03x) depth 1024 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4            median     670.6 ms   1.00x  rss   427.3 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median    1254.5 ms   1.00x  rss   603.4 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=8    median    1265.4 ms   0.99x  rss   632.6 MB (1.05x) depth 8 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=16   median    1264.0 ms   0.99x  rss   632.6 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=64   median    1268.4 ms   0.99x  rss   632.6 MB (1.05x) depth 64 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=256  median    1268.0 ms   0.99x  rss   632.6 MB (1.05x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median    1269.9 ms   0.99x  rss   632.6 MB (1.05x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median    1263.9 ms   0.99x  rss   632.6 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea stock                median    4298.6 ms   1.00x  rss  1111.9 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=8    median    4329.2 ms   0.99x  rss  1231.8 MB (1.11x) depth 8 hit 133 waited 2 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=16   median    4334.2 ms   0.99x  rss  1231.8 MB (1.11x) depth 16 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=64   median    4347.0 ms   0.99x  rss  1231.8 MB (1.11x) depth 64 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=256  median    4319.4 ms   1.00x  rss  1232.0 MB (1.11x) depth 256 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1024 median    4332.1 ms   0.99x  rss  1232.2 MB (1.11x) depth 1024 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median    4336.5 ms   0.99x  rss  1231.8 MB (1.11x) depth 16 hit 135 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution stock                median    2475.8 ms   1.00x  rss   826.0 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=4 depth=8    median    2495.7 ms   0.99x  rss   884.9 MB (1.07x) depth 8 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=16   median    2497.1 ms   0.99x  rss   884.9 MB (1.07x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=64   median    2498.0 ms   0.99x  rss   885.0 MB (1.07x) depth 64 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=256  median    2496.2 ms   0.99x  rss   885.1 MB (1.07x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1024 median    2490.9 ms   0.99x  rss   885.2 MB (1.07x) depth 1024 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4            median    2499.7 ms   0.99x  rss   884.9 MB (1.07x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod stock                median    1321.7 ms   1.00x  rss   589.3 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=8    median    1332.9 ms   0.99x  rss   620.1 MB (1.05x) depth 8 hit 18 waited 1 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=16   median    1331.9 ms   0.99x  rss   620.3 MB (1.05x) depth 16 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=64   median    1334.6 ms   0.99x  rss   620.1 MB (1.05x) depth 64 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=256  median    1331.6 ms   0.99x  rss   620.2 MB (1.05x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1024 median    1329.3 ms   0.99x  rss   620.3 MB (1.05x) depth 1024 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median    1326.1 ms   1.00x  rss   620.1 MB (1.05x) depth 16 hit 19 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A stock                median    2564.7 ms   1.00x  rss   699.9 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=8    median    2513.7 ms   1.02x  rss   739.7 MB (1.06x) depth 8 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=16   median    2526.0 ms   1.02x  rss   739.7 MB (1.06x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=64   median    2513.4 ms   1.02x  rss   739.7 MB (1.06x) depth 64 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=256  median    2518.2 ms   1.02x  rss   739.7 MB (1.06x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1024 median    2518.6 ms   1.02x  rss   739.9 MB (1.06x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median    2529.0 ms   1.01x  rss   739.8 MB (1.06x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median    5180.2 ms   1.00x  rss  1235.3 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=8    median    5207.7 ms   0.99x  rss  1333.5 MB (1.08x) depth 8 hit 359 waited 3 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=16   median    5204.1 ms   1.00x  rss  1333.5 MB (1.08x) depth 16 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=64   median    5199.8 ms   1.00x  rss  1333.7 MB (1.08x) depth 64 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=256  median    5193.4 ms   1.00x  rss  1334.1 MB (1.08x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1024 median    5200.0 ms   1.00x  rss  1334.4 MB (1.08x) depth 1024 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median    5199.4 ms   1.00x  rss  1333.6 MB (1.08x) depth 16 hit 362 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median    1742.9 ms   1.00x  rss   710.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=8    median    1758.3 ms   0.99x  rss   751.3 MB (1.06x) depth 8 hit 0 waited 3 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=16   median    1755.9 ms   0.99x  rss   751.4 MB (1.06x) depth 16 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=64   median    1756.0 ms   0.99x  rss   751.5 MB (1.06x) depth 64 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=256  median    1753.3 ms   0.99x  rss   751.4 MB (1.06x) depth 256 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median    1759.4 ms   0.99x  rss   751.3 MB (1.06x) depth 1024 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median    1757.3 ms   0.99x  rss   751.4 MB (1.06x) depth 16 hit 3 waited 0 missed 0 dead 0
+2026-12-01 18:44:45 llvm-project none depth: done in 39.9 min
+2026-12-01 18:44:45 llvm-project none threads: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median    2490.3 ms   1.00x  rss   836.3 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=1            median    2490.6 ms   1.00x  rss   836.3 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=2            median    2443.6 ms   1.02x  rss   892.6 MB (1.07x) depth 16 hit 3992 waited 2 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median    2448.2 ms   1.02x  rss   892.6 MB (1.07x) depth 16 hit 3993 waited 1 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=8            median    2449.3 ms   1.02x  rss   892.8 MB (1.07x) depth 16 hit 3992 waited 2 missed 0 dead 17
+llvm-project:llvm/lib/Transforms/Vectori stock                median    8941.2 ms   1.00x  rss  1181.0 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=1            median    8867.8 ms   1.01x  rss  1180.5 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=2            median    8212.3 ms   1.09x  rss  1302.4 MB (1.10x) depth 16 hit 1057 waited 1993 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    8227.6 ms   1.09x  rss  1305.9 MB (1.11x) depth 16 hit 1077 waited 1973 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8            median    8202.0 ms   1.09x  rss  1304.5 MB (1.10x) depth 16 hit 1076 waited 1974 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en stock                median    2316.7 ms   1.00x  rss   738.9 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=1            median    2291.2 ms   1.01x  rss   738.8 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=2            median    2305.2 ms   1.00x  rss   796.5 MB (1.08x) depth 16 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4            median    2307.5 ms   1.00x  rss   796.6 MB (1.08x) depth 16 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8            median    2301.5 ms   1.01x  rss   796.7 MB (1.08x) depth 16 hit 913 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   26299.2 ms   1.00x  rss  1383.3 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=1            median   26216.2 ms   1.00x  rss  1382.5 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2            median   22205.3 ms   1.18x  rss  1508.5 MB (1.09x) depth 16 hit 3210 waited 6901 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   21919.6 ms   1.20x  rss  1524.4 MB (1.10x) depth 16 hit 3551 waited 6560 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8            median   21835.8 ms   1.20x  rss  1533.8 MB (1.11x) depth 16 hit 3537 waited 6574 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e stock                median    2286.4 ms   1.00x  rss   737.5 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=1            median    2268.6 ms   1.01x  rss   737.3 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=2            median    2284.1 ms   1.00x  rss   797.4 MB (1.08x) depth 16 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4            median    2284.4 ms   1.00x  rss   798.3 MB (1.08x) depth 16 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8            median    2283.7 ms   1.00x  rss   797.2 MB (1.08x) depth 16 hit 687 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr stock                median    1026.9 ms   1.00x  rss   554.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=1            median    1021.9 ms   1.00x  rss   554.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=2            median    1035.8 ms   0.99x  rss   572.3 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median    1034.7 ms   0.99x  rss   572.3 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=8            median    1033.7 ms   0.99x  rss   572.4 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang stock                median     361.2 ms   1.00x  rss   324.0 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=1            median     362.9 ms   1.00x  rss   324.0 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=2            median     362.8 ms   1.00x  rss   332.9 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4            median     364.7 ms   0.99x  rss   332.9 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=8            median     365.0 ms   0.99x  rss   333.0 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      55.5 ms   1.00x  rss   206.2 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=1            median      55.4 ms   1.00x  rss   206.2 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=2            median      56.1 ms   0.99x  rss   207.1 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      55.9 ms   0.99x  rss   207.1 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=8            median      56.0 ms   0.99x  rss   207.2 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi stock                median    2053.6 ms   1.00x  rss   766.0 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=1            median    2047.7 ms   1.00x  rss   765.9 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=2            median    2076.6 ms   0.99x  rss   815.2 MB (1.06x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4            median    2071.6 ms   0.99x  rss   815.2 MB (1.06x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=8            median    2068.1 ms   0.99x  rss   815.3 MB (1.06x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco stock                median     669.2 ms   1.00x  rss   414.4 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=1            median     666.4 ms   1.00x  rss   414.3 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=2            median     672.2 ms   1.00x  rss   427.3 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4            median     674.7 ms   0.99x  rss   427.4 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=8            median     674.3 ms   0.99x  rss   427.4 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median    1256.2 ms   1.00x  rss   603.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=1            median    1251.4 ms   1.00x  rss   603.2 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=2            median    1267.3 ms   0.99x  rss   632.5 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median    1266.4 ms   0.99x  rss   632.6 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=8            median    1265.1 ms   0.99x  rss   632.6 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea stock                median    4300.7 ms   1.00x  rss  1111.8 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=1            median    4271.3 ms   1.01x  rss  1111.8 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=2            median    4349.0 ms   0.99x  rss  1231.8 MB (1.11x) depth 16 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median    4347.6 ms   0.99x  rss  1231.8 MB (1.11x) depth 16 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=8            median    4351.8 ms   0.99x  rss  1231.8 MB (1.11x) depth 16 hit 135 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution stock                median    2479.7 ms   1.00x  rss   826.0 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=1            median    2465.8 ms   1.01x  rss   825.9 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=2            median    2490.5 ms   1.00x  rss   884.9 MB (1.07x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4            median    2496.5 ms   0.99x  rss   884.9 MB (1.07x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=8            median    2492.2 ms   1.00x  rss   885.0 MB (1.07x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod stock                median    1318.7 ms   1.00x  rss   589.3 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=1            median    1317.7 ms   1.00x  rss   589.2 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=2            median    1331.8 ms   0.99x  rss   620.1 MB (1.05x) depth 16 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median    1335.8 ms   0.99x  rss   620.1 MB (1.05x) depth 16 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=8            median    1331.2 ms   0.99x  rss   620.2 MB (1.05x) depth 16 hit 19 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A stock                median    2558.1 ms   1.00x  rss   699.9 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=1            median    2485.2 ms   1.03x  rss   699.7 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=2            median    2539.7 ms   1.01x  rss   739.6 MB (1.06x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median    2507.3 ms   1.02x  rss   739.6 MB (1.06x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=8            median    2532.8 ms   1.01x  rss   739.8 MB (1.06x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median    5181.8 ms   1.00x  rss  1235.4 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=1            median    5172.5 ms   1.00x  rss  1235.1 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=2            median    5194.7 ms   1.00x  rss  1333.5 MB (1.08x) depth 16 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median    5211.3 ms   0.99x  rss  1333.5 MB (1.08x) depth 16 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=8            median    5207.2 ms   1.00x  rss  1333.6 MB (1.08x) depth 16 hit 362 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median    1742.7 ms   1.00x  rss   710.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=1            median    1739.5 ms   1.00x  rss   710.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=2            median    1756.9 ms   0.99x  rss   751.3 MB (1.06x) depth 16 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median    1758.9 ms   0.99x  rss   751.4 MB (1.06x) depth 16 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=8            median    1754.2 ms   0.99x  rss   751.4 MB (1.06x) depth 16 hit 3 waited 0 missed 0 dead 0
+2026-12-01 19:14:20 llvm-project none threads: done in 29.6 min
+2026-12-01 19:14:24 llvm-project plain: commit-graph state set in 4 s
+2026-12-01 19:14:24 llvm-project plain depth: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median    1217.0 ms   1.00x  rss   715.7 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=8    median    1178.8 ms   1.03x  rss   765.0 MB (1.07x) depth 8 hit 2786 waited 1207 missed 0 dead 9
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=16   median    1168.3 ms   1.04x  rss   764.8 MB (1.07x) depth 16 hit 3849 waited 145 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=64   median    1166.8 ms   1.04x  rss   765.4 MB (1.07x) depth 64 hit 3993 waited 1 missed 0 dead 65
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=256  median    1168.1 ms   1.04x  rss   768.8 MB (1.07x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1024 median    1171.5 ms   1.04x  rss   776.0 MB (1.08x) depth 1024 hit 3993 waited 1 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median    1166.7 ms   1.04x  rss   763.9 MB (1.07x) depth 16 hit 3852 waited 142 missed 0 dead 17
+llvm-project:llvm/lib/Transforms/Vectori stock                median    6766.6 ms   1.00x  rss  1017.9 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=8    median    6459.6 ms   1.05x  rss  1135.3 MB (1.12x) depth 8 hit 457 waited 2593 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=16   median    6164.4 ms   1.10x  rss  1139.7 MB (1.12x) depth 16 hit 794 waited 2256 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=64   median    5385.3 ms   1.26x  rss  1160.5 MB (1.14x) depth 64 hit 2662 waited 388 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=256  median    5199.7 ms   1.30x  rss  1196.9 MB (1.18x) depth 256 hit 3050 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1024 median    5199.8 ms   1.30x  rss  1252.3 MB (1.23x) depth 1024 hit 3050 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    6146.8 ms   1.10x  rss  1138.9 MB (1.12x) depth 16 hit 779 waited 2271 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en stock                median    1077.7 ms   1.00x  rss   625.2 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=8    median    1060.9 ms   1.02x  rss   682.2 MB (1.09x) depth 8 hit 693 waited 220 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=16   median    1059.4 ms   1.02x  rss   682.3 MB (1.09x) depth 16 hit 889 waited 24 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=64   median    1058.4 ms   1.02x  rss   683.0 MB (1.09x) depth 64 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=256  median    1058.3 ms   1.02x  rss   683.5 MB (1.09x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1024 median    1061.0 ms   1.02x  rss   685.8 MB (1.10x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4            median    1063.9 ms   1.01x  rss   682.4 MB (1.09x) depth 16 hit 891 waited 22 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   23471.5 ms   1.00x  rss  1235.0 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=8    median   21022.4 ms   1.12x  rss  1338.8 MB (1.08x) depth 8 hit 2096 waited 8015 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=16   median   19428.5 ms   1.21x  rss  1353.0 MB (1.10x) depth 16 hit 3260 waited 6851 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=64   median   15277.6 ms   1.54x  rss  1367.5 MB (1.11x) depth 64 hit 7661 waited 2450 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=256  median   13716.7 ms   1.71x  rss  1427.2 MB (1.16x) depth 256 hit 10011 waited 100 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1024 median   13636.9 ms   1.72x  rss  1626.0 MB (1.32x) depth 1024 hit 10111 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   19397.0 ms   1.21x  rss  1349.7 MB (1.09x) depth 16 hit 3263 waited 6848 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e stock                median    1059.1 ms   1.00x  rss   619.9 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=8    median    1057.4 ms   1.00x  rss   679.8 MB (1.10x) depth 8 hit 504 waited 183 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=16   median    1049.5 ms   1.01x  rss   681.1 MB (1.10x) depth 16 hit 673 waited 14 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=64   median    1054.4 ms   1.00x  rss   681.5 MB (1.10x) depth 64 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=256  median    1052.3 ms   1.01x  rss   681.3 MB (1.10x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1024 median    1051.0 ms   1.01x  rss   683.5 MB (1.10x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4            median    1050.7 ms   1.01x  rss   681.1 MB (1.10x) depth 16 hit 669 waited 18 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr stock                median     506.0 ms   1.00x  rss   503.2 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=8    median     514.2 ms   0.98x  rss   521.1 MB (1.04x) depth 8 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=16   median     512.8 ms   0.99x  rss   521.0 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=64   median     515.4 ms   0.98x  rss   521.1 MB (1.04x) depth 64 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=256  median     514.6 ms   0.98x  rss   521.1 MB (1.04x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1024 median     515.5 ms   0.98x  rss   521.0 MB (1.04x) depth 1024 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median     513.2 ms   0.99x  rss   521.1 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang stock                median     162.7 ms   1.00x  rss   324.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=8    median     164.5 ms   0.99x  rss   333.0 MB (1.03x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=16   median     164.8 ms   0.99x  rss   333.0 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=64   median     165.5 ms   0.98x  rss   333.0 MB (1.03x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=256  median     165.7 ms   0.98x  rss   333.0 MB (1.03x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1024 median     165.5 ms   0.98x  rss   333.0 MB (1.03x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4            median     164.1 ms   0.99x  rss   333.0 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      35.1 ms   1.00x  rss   210.5 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=8    median      35.4 ms   0.99x  rss   211.3 MB (1.00x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=16   median      35.2 ms   1.00x  rss   211.3 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=64   median      35.4 ms   0.99x  rss   211.3 MB (1.00x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=256  median      35.0 ms   1.00x  rss   211.3 MB (1.00x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1024 median      35.1 ms   1.00x  rss   211.3 MB (1.00x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      35.0 ms   1.00x  rss   211.3 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi stock                median     967.5 ms   1.00x  rss   655.0 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=8    median     981.3 ms   0.99x  rss   704.0 MB (1.07x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=16   median     980.1 ms   0.99x  rss   704.0 MB (1.07x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=64   median     984.5 ms   0.98x  rss   704.0 MB (1.07x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=256  median     986.0 ms   0.98x  rss   704.0 MB (1.07x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1024 median     979.3 ms   0.99x  rss   704.0 MB (1.07x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4            median     980.6 ms   0.99x  rss   704.0 MB (1.07x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco stock                median     295.2 ms   1.00x  rss   386.0 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=4 depth=8    median     298.5 ms   0.99x  rss   398.9 MB (1.03x) depth 8 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=16   median     298.6 ms   0.99x  rss   398.9 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=64   median     300.3 ms   0.98x  rss   398.9 MB (1.03x) depth 64 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=256  median     301.0 ms   0.98x  rss   398.9 MB (1.03x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1024 median     298.9 ms   0.99x  rss   398.9 MB (1.03x) depth 1024 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4            median     297.4 ms   0.99x  rss   398.9 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     622.4 ms   1.00x  rss   535.0 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=8    median     626.3 ms   0.99x  rss   564.1 MB (1.05x) depth 8 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=16   median     633.0 ms   0.98x  rss   564.2 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=64   median     630.5 ms   0.99x  rss   564.1 MB (1.05x) depth 64 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=256  median     632.8 ms   0.98x  rss   564.1 MB (1.05x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     630.7 ms   0.99x  rss   564.1 MB (1.05x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     631.3 ms   0.99x  rss   564.2 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea stock                median    2053.5 ms   1.00x  rss   914.9 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=8    median    2081.0 ms   0.99x  rss  1034.8 MB (1.13x) depth 8 hit 78 waited 57 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=16   median    2083.9 ms   0.99x  rss  1034.8 MB (1.13x) depth 16 hit 132 waited 3 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=64   median    2081.6 ms   0.99x  rss  1034.8 MB (1.13x) depth 64 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=256  median    2080.9 ms   0.99x  rss  1035.1 MB (1.13x) depth 256 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1024 median    2084.3 ms   0.99x  rss  1035.2 MB (1.13x) depth 1024 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median    2084.4 ms   0.99x  rss  1034.8 MB (1.13x) depth 16 hit 132 waited 3 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution stock                median    1204.5 ms   1.00x  rss   699.5 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=4 depth=8    median    1220.2 ms   0.99x  rss   758.0 MB (1.08x) depth 8 hit 42 waited 5 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=16   median    1224.2 ms   0.98x  rss   758.0 MB (1.08x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=64   median    1219.3 ms   0.99x  rss   758.1 MB (1.08x) depth 64 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=256  median    1220.1 ms   0.99x  rss   758.2 MB (1.08x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1024 median    1220.3 ms   0.99x  rss   758.2 MB (1.08x) depth 1024 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4            median    1222.8 ms   0.99x  rss   758.0 MB (1.08x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod stock                median     575.0 ms   1.00x  rss   507.3 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=8    median     583.0 ms   0.99x  rss   537.8 MB (1.06x) depth 8 hit 16 waited 3 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=16   median     585.7 ms   0.98x  rss   537.9 MB (1.06x) depth 16 hit 18 waited 1 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=64   median     587.4 ms   0.98x  rss   537.8 MB (1.06x) depth 64 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=256  median     584.9 ms   0.98x  rss   537.8 MB (1.06x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1024 median     582.8 ms   0.99x  rss   537.8 MB (1.06x) depth 1024 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median     585.6 ms   0.98x  rss   537.8 MB (1.06x) depth 16 hit 18 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A stock                median    1639.1 ms   1.00x  rss   603.2 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=8    median    1580.8 ms   1.04x  rss   643.0 MB (1.07x) depth 8 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=16   median    1584.3 ms   1.03x  rss   643.2 MB (1.07x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=64   median    1575.9 ms   1.04x  rss   643.0 MB (1.07x) depth 64 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=256  median    1585.5 ms   1.03x  rss   643.3 MB (1.07x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1024 median    1584.1 ms   1.03x  rss   643.2 MB (1.07x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median    1572.5 ms   1.04x  rss   643.0 MB (1.07x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median    2960.0 ms   1.00x  rss  1043.6 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=8    median    2976.2 ms   0.99x  rss  1141.7 MB (1.09x) depth 8 hit 299 waited 63 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=16   median    2982.6 ms   0.99x  rss  1141.6 MB (1.09x) depth 16 hit 359 waited 3 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=64   median    2986.2 ms   0.99x  rss  1141.9 MB (1.09x) depth 64 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=256  median    2990.0 ms   0.99x  rss  1142.4 MB (1.09x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1024 median    2972.2 ms   1.00x  rss  1142.5 MB (1.09x) depth 1024 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median    2974.6 ms   1.00x  rss  1141.6 MB (1.09x) depth 16 hit 358 waited 4 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     886.8 ms   1.00x  rss   618.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=8    median     898.5 ms   0.99x  rss   659.2 MB (1.07x) depth 8 hit 0 waited 3 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=16   median     898.4 ms   0.99x  rss   659.2 MB (1.07x) depth 16 hit 1 waited 2 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=64   median     894.9 ms   0.99x  rss   659.2 MB (1.07x) depth 64 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=256  median     896.8 ms   0.99x  rss   659.2 MB (1.07x) depth 256 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     897.2 ms   0.99x  rss   659.2 MB (1.07x) depth 1024 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     898.4 ms   0.99x  rss   659.2 MB (1.07x) depth 16 hit 1 waited 2 missed 0 dead 0
+2026-12-01 19:40:29 llvm-project plain depth: done in 26.1 min
+2026-12-01 19:40:29 llvm-project plain threads: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median    1212.6 ms   1.00x  rss   715.6 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=1            median    1214.3 ms   1.00x  rss   715.4 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=2            median    1166.9 ms   1.04x  rss   764.0 MB (1.07x) depth 16 hit 3860 waited 134 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median    1168.0 ms   1.04x  rss   764.1 MB (1.07x) depth 16 hit 3851 waited 143 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=8            median    1165.8 ms   1.04x  rss   763.9 MB (1.07x) depth 16 hit 3876 waited 118 missed 0 dead 17
+llvm-project:llvm/lib/Transforms/Vectori stock                median    6786.9 ms   1.00x  rss  1017.7 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=1            median    6732.0 ms   1.01x  rss  1017.2 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=2            median    6214.9 ms   1.09x  rss  1137.1 MB (1.12x) depth 16 hit 745 waited 2305 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    6174.5 ms   1.10x  rss  1139.5 MB (1.12x) depth 16 hit 781 waited 2269 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8            median    6200.9 ms   1.09x  rss  1138.6 MB (1.12x) depth 16 hit 775 waited 2275 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en stock                median    1082.6 ms   1.00x  rss   625.2 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=1            median    1051.9 ms   1.03x  rss   625.0 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=2            median    1069.0 ms   1.01x  rss   682.4 MB (1.09x) depth 16 hit 887 waited 26 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4            median    1063.1 ms   1.02x  rss   682.4 MB (1.09x) depth 16 hit 895 waited 18 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8            median    1062.4 ms   1.02x  rss   682.4 MB (1.09x) depth 16 hit 887 waited 26 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   23588.1 ms   1.00x  rss  1235.0 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=1            median   23371.8 ms   1.01x  rss  1234.5 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2            median   19873.5 ms   1.19x  rss  1334.5 MB (1.08x) depth 16 hit 2927 waited 7184 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   19483.5 ms   1.21x  rss  1351.5 MB (1.09x) depth 16 hit 3293 waited 6818 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8            median   19462.2 ms   1.21x  rss  1351.3 MB (1.09x) depth 16 hit 3269 waited 6842 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e stock                median    1062.3 ms   1.00x  rss   620.0 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=1            median    1038.9 ms   1.02x  rss   619.9 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=2            median    1047.5 ms   1.01x  rss   681.4 MB (1.10x) depth 16 hit 674 waited 13 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4            median    1053.7 ms   1.01x  rss   681.4 MB (1.10x) depth 16 hit 670 waited 17 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8            median    1050.8 ms   1.01x  rss   681.0 MB (1.10x) depth 16 hit 676 waited 11 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr stock                median     507.1 ms   1.00x  rss   503.2 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=1            median     505.8 ms   1.00x  rss   503.2 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=2            median     512.5 ms   0.99x  rss   521.1 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median     514.8 ms   0.99x  rss   521.1 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=8            median     517.9 ms   0.98x  rss   521.1 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang stock                median     162.4 ms   1.00x  rss   324.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=1            median     162.6 ms   1.00x  rss   324.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=2            median     165.3 ms   0.98x  rss   333.0 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4            median     165.2 ms   0.98x  rss   333.0 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=8            median     165.5 ms   0.98x  rss   333.1 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      35.0 ms   1.00x  rss   210.5 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=1            median      34.8 ms   1.01x  rss   210.4 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=2            median      35.2 ms   1.00x  rss   211.2 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      35.2 ms   1.00x  rss   211.3 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=8            median      35.2 ms   1.00x  rss   211.4 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi stock                median     964.6 ms   1.00x  rss   655.0 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=1            median     966.4 ms   1.00x  rss   655.0 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=2            median     983.5 ms   0.98x  rss   704.0 MB (1.07x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4            median     986.7 ms   0.98x  rss   704.0 MB (1.07x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=8            median     982.1 ms   0.98x  rss   704.2 MB (1.07x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco stock                median     296.1 ms   1.00x  rss   386.0 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=1            median     293.5 ms   1.01x  rss   385.9 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=2            median     298.2 ms   0.99x  rss   398.9 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4            median     298.0 ms   0.99x  rss   398.9 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=8            median     300.2 ms   0.99x  rss   398.9 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     624.8 ms   1.00x  rss   535.1 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=1            median     617.0 ms   1.01x  rss   535.0 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=2            median     633.9 ms   0.99x  rss   564.2 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     630.2 ms   0.99x  rss   564.1 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=8            median     632.5 ms   0.99x  rss   564.2 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea stock                median    2058.3 ms   1.00x  rss   914.8 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=1            median    2026.9 ms   1.02x  rss   914.7 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=2            median    2073.9 ms   0.99x  rss  1034.8 MB (1.13x) depth 16 hit 131 waited 4 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median    2079.4 ms   0.99x  rss  1034.8 MB (1.13x) depth 16 hit 131 waited 4 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=8            median    2076.2 ms   0.99x  rss  1034.8 MB (1.13x) depth 16 hit 131 waited 4 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution stock                median    1200.2 ms   1.00x  rss   699.5 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=1            median    1192.9 ms   1.01x  rss   699.4 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=2            median    1219.9 ms   0.98x  rss   758.0 MB (1.08x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4            median    1222.1 ms   0.98x  rss   758.0 MB (1.08x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=8            median    1218.4 ms   0.99x  rss   758.1 MB (1.08x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod stock                median     576.3 ms   1.00x  rss   507.3 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=1            median     573.1 ms   1.01x  rss   507.2 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=2            median     584.4 ms   0.99x  rss   537.8 MB (1.06x) depth 16 hit 18 waited 1 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median     585.8 ms   0.98x  rss   537.8 MB (1.06x) depth 16 hit 18 waited 1 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=8            median     585.2 ms   0.98x  rss   537.9 MB (1.06x) depth 16 hit 18 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A stock                median    1633.6 ms   1.00x  rss   603.2 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=1            median    1548.8 ms   1.05x  rss   603.0 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=2            median    1573.5 ms   1.04x  rss   643.0 MB (1.07x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median    1582.4 ms   1.03x  rss   643.0 MB (1.07x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=8            median    1576.0 ms   1.04x  rss   643.1 MB (1.07x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median    2968.1 ms   1.00x  rss  1043.6 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=1            median    2964.3 ms   1.00x  rss  1043.5 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=2            median    2991.3 ms   0.99x  rss  1141.6 MB (1.09x) depth 16 hit 358 waited 4 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median    2981.5 ms   1.00x  rss  1141.6 MB (1.09x) depth 16 hit 358 waited 4 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=8            median    2989.9 ms   0.99x  rss  1141.6 MB (1.09x) depth 16 hit 356 waited 6 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     894.4 ms   1.00x  rss   618.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=1            median     883.7 ms   1.01x  rss   618.2 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=2            median     902.1 ms   0.99x  rss   659.2 MB (1.07x) depth 16 hit 1 waited 2 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     900.6 ms   0.99x  rss   659.2 MB (1.07x) depth 16 hit 1 waited 2 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=8            median     892.3 ms   1.00x  rss   659.2 MB (1.07x) depth 16 hit 1 waited 2 missed 0 dead 0
+2026-12-01 20:00:23 llvm-project plain threads: done in 19.9 min
+2026-12-01 20:01:04 llvm-project bloom: commit-graph state set in 41 s
+2026-12-01 20:01:04 llvm-project bloom depth: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median     475.0 ms   1.00x  rss   602.0 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=8    median     511.8 ms   0.93x  rss   653.1 MB (1.08x) depth 8 hit 676 waited 3272 missed 0 dead 9
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=16   median     480.1 ms   0.99x  rss   653.3 MB (1.09x) depth 16 hit 1592 waited 2402 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=64   median     429.1 ms   1.11x  rss   653.9 MB (1.09x) depth 64 hit 3927 waited 67 missed 0 dead 65
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=256  median     427.6 ms   1.11x  rss   657.1 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1024 median     432.3 ms   1.10x  rss   663.4 MB (1.10x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median     429.7 ms   1.11x  rss   657.1 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:llvm/lib/Transforms/Vectori stock                median    4090.7 ms   1.00x  rss   888.0 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=8    median    3873.4 ms   1.06x  rss   996.4 MB (1.12x) depth 8 hit 286 waited 2764 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=16   median    3661.5 ms   1.12x  rss  1001.4 MB (1.13x) depth 16 hit 456 waited 2594 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=64   median    2975.3 ms   1.37x  rss  1025.3 MB (1.15x) depth 64 hit 1518 waited 1532 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=256  median    2518.1 ms   1.62x  rss  1057.6 MB (1.19x) depth 256 hit 3011 waited 39 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1024 median    2507.0 ms   1.63x  rss  1124.7 MB (1.27x) depth 1024 hit 3049 waited 1 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    2523.2 ms   1.62x  rss  1056.4 MB (1.19x) depth 256 hit 3008 waited 42 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en stock                median     363.3 ms   1.00x  rss   467.7 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=8    median     373.6 ms   0.97x  rss   521.3 MB (1.11x) depth 8 hit 166 waited 746 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=16   median     363.9 ms   1.00x  rss   521.5 MB (1.11x) depth 16 hit 422 waited 491 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=64   median     353.8 ms   1.03x  rss   522.1 MB (1.12x) depth 64 hit 894 waited 19 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=256  median     353.3 ms   1.03x  rss   522.8 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1024 median     356.8 ms   1.02x  rss   525.6 MB (1.12x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4            median     352.1 ms   1.03x  rss   523.0 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   19497.5 ms   1.00x  rss  1121.4 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=8    median   17393.2 ms   1.12x  rss  1236.8 MB (1.10x) depth 8 hit 1687 waited 8424 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=16   median   16061.8 ms   1.21x  rss  1249.0 MB (1.11x) depth 16 hit 2661 waited 7450 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=64   median   12380.2 ms   1.57x  rss  1275.8 MB (1.14x) depth 64 hit 5766 waited 4345 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=256  median   10070.6 ms   1.94x  rss  1341.5 MB (1.20x) depth 256 hit 9704 waited 407 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1024 median    9657.1 ms   2.02x  rss  1508.5 MB (1.35x) depth 1024 hit 10089 waited 22 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   10023.4 ms   1.95x  rss  1350.4 MB (1.20x) depth 256 hit 9719 waited 392 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e stock                median     330.7 ms   1.00x  rss   443.5 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=8    median     343.2 ms   0.96x  rss   502.4 MB (1.13x) depth 8 hit 107 waited 577 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=16   median     335.4 ms   0.99x  rss   502.3 MB (1.13x) depth 16 hit 273 waited 414 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=64   median     324.1 ms   1.02x  rss   502.2 MB (1.13x) depth 64 hit 676 waited 11 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=256  median     324.7 ms   1.02x  rss   503.1 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1024 median     328.7 ms   1.01x  rss   505.3 MB (1.14x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4            median     327.8 ms   1.01x  rss   502.9 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr stock                median     101.4 ms   1.00x  rss   263.9 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=8    median     109.2 ms   0.93x  rss   282.0 MB (1.07x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=16   median     109.3 ms   0.93x  rss   282.0 MB (1.07x) depth 16 hit 0 waited 1 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=64   median     108.4 ms   0.94x  rss   282.0 MB (1.07x) depth 64 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=256  median     109.2 ms   0.93x  rss   282.0 MB (1.07x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1024 median     109.1 ms   0.93x  rss   282.0 MB (1.07x) depth 1024 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median     108.2 ms   0.94x  rss   282.0 MB (1.07x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang stock                median      47.8 ms   1.00x  rss   121.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=8    median      50.2 ms   0.95x  rss   130.0 MB (1.07x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=16   median      50.3 ms   0.95x  rss   130.0 MB (1.07x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=64   median      50.3 ms   0.95x  rss   130.1 MB (1.07x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=256  median      50.2 ms   0.95x  rss   130.0 MB (1.07x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1024 median      50.5 ms   0.95x  rss   130.1 MB (1.07x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4            median      50.0 ms   0.95x  rss   130.1 MB (1.07x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      20.3 ms   1.00x  rss    68.0 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=8    median      20.6 ms   0.99x  rss    68.8 MB (1.01x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=16   median      20.7 ms   0.98x  rss    68.9 MB (1.01x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=64   median      20.7 ms   0.98x  rss    68.9 MB (1.01x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=256  median      20.6 ms   0.98x  rss    68.8 MB (1.01x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1024 median      20.6 ms   0.98x  rss    68.9 MB (1.01x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      20.7 ms   0.98x  rss    68.8 MB (1.01x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi stock                median     306.1 ms   1.00x  rss   527.8 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=8    median     322.4 ms   0.95x  rss   576.8 MB (1.09x) depth 8 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=16   median     322.5 ms   0.95x  rss   576.9 MB (1.09x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=64   median     322.3 ms   0.95x  rss   576.9 MB (1.09x) depth 64 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=256  median     324.3 ms   0.94x  rss   576.9 MB (1.09x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1024 median     324.1 ms   0.94x  rss   576.9 MB (1.09x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4            median     321.3 ms   0.95x  rss   576.9 MB (1.09x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco stock                median      73.2 ms   1.00x  rss   193.2 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=4 depth=8    median      78.1 ms   0.94x  rss   206.0 MB (1.07x) depth 8 hit 7 waited 2 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=16   median      78.4 ms   0.93x  rss   206.0 MB (1.07x) depth 16 hit 8 waited 3 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=64   median      78.1 ms   0.94x  rss   206.0 MB (1.07x) depth 64 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=256  median      78.0 ms   0.94x  rss   206.0 MB (1.07x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1024 median      77.9 ms   0.94x  rss   206.0 MB (1.07x) depth 1024 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4            median      78.4 ms   0.93x  rss   206.0 MB (1.07x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     144.7 ms   1.00x  rss   347.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=8    median     154.1 ms   0.94x  rss   376.5 MB (1.08x) depth 8 hit 0 waited 3 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=16   median     156.0 ms   0.93x  rss   376.5 MB (1.08x) depth 16 hit 0 waited 4 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=64   median     158.4 ms   0.91x  rss   376.5 MB (1.08x) depth 64 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=256  median     156.0 ms   0.93x  rss   376.5 MB (1.08x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     155.7 ms   0.93x  rss   376.5 MB (1.08x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     154.5 ms   0.94x  rss   376.5 MB (1.08x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea stock                median     541.6 ms   1.00x  rss   608.1 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=8    median     572.8 ms   0.95x  rss   723.2 MB (1.19x) depth 8 hit 7 waited 122 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=16   median     577.5 ms   0.94x  rss   723.3 MB (1.19x) depth 16 hit 29 waited 106 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=64   median     575.9 ms   0.94x  rss   723.3 MB (1.19x) depth 64 hit 128 waited 7 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=256  median     573.5 ms   0.94x  rss   723.5 MB (1.19x) depth 256 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1024 median     570.6 ms   0.95x  rss   723.5 MB (1.19x) depth 1024 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median     573.4 ms   0.94x  rss   723.4 MB (1.19x) depth 256 hit 135 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution stock                median     243.0 ms   1.00x  rss   400.2 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=4 depth=8    median     262.2 ms   0.93x  rss   458.5 MB (1.15x) depth 8 hit 6 waited 39 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=16   median     262.7 ms   0.92x  rss   458.5 MB (1.15x) depth 16 hit 18 waited 29 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=64   median     264.3 ms   0.92x  rss   458.6 MB (1.15x) depth 64 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=256  median     262.2 ms   0.93x  rss   458.7 MB (1.15x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1024 median     266.0 ms   0.91x  rss   458.8 MB (1.15x) depth 1024 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4            median     262.9 ms   0.92x  rss   458.7 MB (1.15x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod stock                median     155.9 ms   1.00x  rss   354.7 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=8    median     167.3 ms   0.93x  rss   385.5 MB (1.09x) depth 8 hit 1 waited 15 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=16   median     167.3 ms   0.93x  rss   385.5 MB (1.09x) depth 16 hit 12 waited 7 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=64   median     167.7 ms   0.93x  rss   385.5 MB (1.09x) depth 64 hit 17 waited 2 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=256  median     168.5 ms   0.93x  rss   385.5 MB (1.09x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1024 median     166.4 ms   0.94x  rss   385.5 MB (1.09x) depth 1024 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median     165.3 ms   0.94x  rss   385.4 MB (1.09x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A stock                median     560.8 ms   1.00x  rss   331.1 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=8    median     478.7 ms   1.17x  rss   370.8 MB (1.12x) depth 8 hit 2 waited 2 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=16   median     474.6 ms   1.18x  rss   370.8 MB (1.12x) depth 16 hit 2 waited 2 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=64   median     473.8 ms   1.18x  rss   370.8 MB (1.12x) depth 64 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=256  median     471.1 ms   1.19x  rss   370.8 MB (1.12x) depth 256 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1024 median     480.8 ms   1.17x  rss   370.9 MB (1.12x) depth 1024 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median     474.3 ms   1.18x  rss   370.7 MB (1.12x) depth 256 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median     529.3 ms   1.00x  rss   591.5 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=8    median     545.7 ms   0.97x  rss   687.7 MB (1.16x) depth 8 hit 63 waited 297 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=16   median     545.9 ms   0.97x  rss   687.7 MB (1.16x) depth 16 hit 120 waited 242 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=64   median     543.0 ms   0.97x  rss   687.8 MB (1.16x) depth 64 hit 341 waited 21 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=256  median     539.0 ms   0.98x  rss   688.2 MB (1.16x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1024 median     540.2 ms   0.98x  rss   688.6 MB (1.16x) depth 1024 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median     539.0 ms   0.98x  rss   688.2 MB (1.16x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     201.8 ms   1.00x  rss   374.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=8    median     214.9 ms   0.94x  rss   415.8 MB (1.11x) depth 8 hit 0 waited 3 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=16   median     214.3 ms   0.94x  rss   415.7 MB (1.11x) depth 16 hit 1 waited 2 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=64   median     213.1 ms   0.95x  rss   415.7 MB (1.11x) depth 64 hit 1 waited 2 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=256  median     214.0 ms   0.94x  rss   415.7 MB (1.11x) depth 256 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     215.5 ms   0.94x  rss   415.7 MB (1.11x) depth 1024 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     216.5 ms   0.93x  rss   415.8 MB (1.11x) depth 256 hit 3 waited 0 missed 0 dead 0
+2026-12-01 20:14:12 llvm-project bloom depth: done in 13.1 min
+2026-12-01 20:14:12 llvm-project bloom threads: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median     475.6 ms   1.00x  rss   601.9 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=1            median     485.2 ms   0.98x  rss   601.5 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=2            median     429.7 ms   1.11x  rss   657.2 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median     430.3 ms   1.11x  rss   657.2 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=8            median     427.5 ms   1.11x  rss   657.2 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:llvm/lib/Transforms/Vectori stock                median    4070.1 ms   1.00x  rss   888.0 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=1            median    4017.1 ms   1.01x  rss   887.5 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=2            median    2554.6 ms   1.59x  rss  1046.5 MB (1.18x) depth 256 hit 2922 waited 128 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    2498.9 ms   1.63x  rss  1059.7 MB (1.19x) depth 256 hit 3011 waited 39 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8            median    2510.9 ms   1.62x  rss  1072.6 MB (1.21x) depth 256 hit 2999 waited 51 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en stock                median     363.3 ms   1.00x  rss   467.8 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=1            median     345.0 ms   1.05x  rss   467.6 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=2            median     352.2 ms   1.03x  rss   522.8 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4            median     352.3 ms   1.03x  rss   522.9 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8            median     350.2 ms   1.04x  rss   523.0 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   19506.1 ms   1.00x  rss  1121.4 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=1            median   19354.5 ms   1.01x  rss  1120.8 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2            median   10535.4 ms   1.85x  rss  1310.4 MB (1.17x) depth 256 hit 8972 waited 1139 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   10114.9 ms   1.93x  rss  1346.5 MB (1.20x) depth 256 hit 9713 waited 398 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8            median    9973.2 ms   1.96x  rss  1352.3 MB (1.21x) depth 256 hit 9713 waited 398 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e stock                median     328.9 ms   1.00x  rss   443.5 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=1            median     315.5 ms   1.04x  rss   443.3 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=2            median     325.7 ms   1.01x  rss   502.9 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4            median     326.2 ms   1.01x  rss   503.0 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8            median     325.3 ms   1.01x  rss   503.0 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr stock                median     100.8 ms   1.00x  rss   263.9 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=1            median     102.9 ms   0.98x  rss   263.8 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=2            median     109.1 ms   0.92x  rss   282.0 MB (1.07x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median     108.3 ms   0.93x  rss   282.0 MB (1.07x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=8            median     108.0 ms   0.93x  rss   282.0 MB (1.07x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang stock                median      46.8 ms   1.00x  rss   121.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=1            median      47.2 ms   0.99x  rss   121.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=2            median      49.4 ms   0.95x  rss   130.0 MB (1.07x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4            median      49.6 ms   0.94x  rss   130.0 MB (1.07x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=8            median      49.4 ms   0.95x  rss   130.1 MB (1.07x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      19.2 ms   1.00x  rss    68.0 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=1            median      19.4 ms   0.99x  rss    68.0 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=2            median      19.5 ms   0.98x  rss    68.8 MB (1.01x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      20.1 ms   0.96x  rss    68.9 MB (1.01x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=8            median      19.5 ms   0.98x  rss    68.9 MB (1.01x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi stock                median     301.9 ms   1.00x  rss   527.8 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=1            median     306.6 ms   0.98x  rss   527.8 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=2            median     322.1 ms   0.94x  rss   576.9 MB (1.09x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4            median     324.3 ms   0.93x  rss   576.9 MB (1.09x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=8            median     322.1 ms   0.94x  rss   576.9 MB (1.09x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco stock                median      72.4 ms   1.00x  rss   193.1 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=1            median      74.4 ms   0.97x  rss   193.1 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=2            median      77.8 ms   0.93x  rss   206.0 MB (1.07x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4            median      78.2 ms   0.93x  rss   206.0 MB (1.07x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=8            median      77.1 ms   0.94x  rss   206.0 MB (1.07x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     142.4 ms   1.00x  rss   347.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=1            median     142.6 ms   1.00x  rss   347.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=2            median     152.3 ms   0.93x  rss   376.5 MB (1.08x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     152.7 ms   0.93x  rss   376.5 MB (1.08x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=8            median     153.1 ms   0.93x  rss   376.6 MB (1.08x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea stock                median     540.9 ms   1.00x  rss   608.2 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=1            median     528.4 ms   1.02x  rss   608.0 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=2            median     571.3 ms   0.95x  rss   723.5 MB (1.19x) depth 256 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median     572.0 ms   0.95x  rss   723.4 MB (1.19x) depth 256 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=8            median     569.8 ms   0.95x  rss   723.5 MB (1.19x) depth 256 hit 135 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution stock                median     239.0 ms   1.00x  rss   400.2 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=1            median     244.2 ms   0.98x  rss   400.2 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=2            median     262.7 ms   0.91x  rss   458.6 MB (1.15x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4            median     262.5 ms   0.91x  rss   458.6 MB (1.15x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=8            median     262.9 ms   0.91x  rss   458.7 MB (1.15x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod stock                median     155.6 ms   1.00x  rss   354.8 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=1            median     157.7 ms   0.99x  rss   354.7 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=2            median     167.3 ms   0.93x  rss   385.5 MB (1.09x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median     165.7 ms   0.94x  rss   385.5 MB (1.09x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=8            median     166.6 ms   0.93x  rss   385.4 MB (1.09x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A stock                median     562.1 ms   1.00x  rss   331.1 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=1            median     448.9 ms   1.25x  rss   331.0 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=2            median     477.7 ms   1.18x  rss   370.8 MB (1.12x) depth 256 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median     471.6 ms   1.19x  rss   370.7 MB (1.12x) depth 256 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=8            median     472.2 ms   1.19x  rss   370.8 MB (1.12x) depth 256 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median     520.9 ms   1.00x  rss   591.6 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=1            median     521.2 ms   1.00x  rss   591.3 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=2            median     543.3 ms   0.96x  rss   688.3 MB (1.16x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median     543.0 ms   0.96x  rss   688.3 MB (1.16x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=8            median     540.2 ms   0.96x  rss   688.2 MB (1.16x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     199.3 ms   1.00x  rss   374.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=1            median     196.6 ms   1.01x  rss   374.2 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=2            median     211.8 ms   0.94x  rss   415.7 MB (1.11x) depth 256 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     211.6 ms   0.94x  rss   415.8 MB (1.11x) depth 256 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=8            median     210.9 ms   0.94x  rss   415.7 MB (1.11x) depth 256 hit 3 waited 0 missed 0 dead 0
+2026-12-01 20:23:37 llvm-project bloom threads: done in 9.4 min
+git_diff.c {'cmd_to_setup': 1.38, 'setup_scoreboard': 0.5, 'setup_to_assign': 0.15, 'assign_blame': 557.56, 'sort_coalesce': 0.11, 'output': 8.08, 'cmd_total': 567.77, 'blob_read': 20.23, 'blob_read_calls': 1640, 'diff_hunks_total': 224.01, 'diff_hunks_total_calls': 1679, 'blame_chunk_cb': 1.43, 'blame_chunk_cb_calls': 17599, 'find_origin': 193.47, 'find_origin_calls': 22402, 'parse_commit': 97.11, 'parse_commit_calls': 44251, 'wall_stock': 570.57, 'wall_prof': 575.03}
+git_sequencer.c {'cmd_to_setup': 1.41, 'setup_scoreboard': 0.49, 'setup_to_assign': 0.15, 'assign_blame': 502.88, 'sort_coalesce': 0.1, 'output': 6.66, 'cmd_total': 511.66, 'blob_read': 22.98, 'blob_read_calls': 1181, 'diff_hunks_total': 161.03, 'diff_hunks_total_calls': 1206, 'blame_chunk_cb': 1.0, 'blame_chunk_cb_calls': 14311, 'find_origin': 249.01, 'find_origin_calls': 13124, 'parse_commit': 57.5, 'parse_commit_calls': 25866, 'wall_stock': 519.29, 'wall_prof': 518.13}
+git_read-cache.c {'cmd_to_setup': 1.44, 'setup_scoreboard': 0.34, 'setup_to_assign': 0.15, 'assign_blame': 514.69, 'sort_coalesce': 0.06, 'output': 4.6, 'cmd_total': 521.42, 'blob_read': 12.52, 'blob_read_calls': 988, 'diff_hunks_total': 67.0, 'diff_hunks_total_calls': 1004, 'blame_chunk_cb': 0.49, 'blame_chunk_cb_calls': 7039, 'find_origin': 327.85, 'find_origin_calls': 22456, 'parse_commit': 96.17, 'parse_commit_calls': 44562, 'wall_stock': 534.63, 'wall_prof': 528.58}
+git_diff.c {'cmd_to_setup': 0.51, 'setup_scoreboard': 1.82, 'setup_to_assign': 0.16, 'assign_blame': 314.98, 'sort_coalesce': 0.1, 'output': 8.49, 'cmd_total': 326.11, 'blob_read': 19.74, 'blob_read_calls': 1640, 'diff_hunks_total': 220.96, 'diff_hunks_total_calls': 1679, 'blame_chunk_cb': 1.45, 'blame_chunk_cb_calls': 17599, 'find_origin': 46.85, 'find_origin_calls': 22402, 'parse_commit': 7.29, 'parse_commit_calls': 44251, 'wall_stock': 324.58, 'wall_prof': 332.33}
+git_sequencer.c {'cmd_to_setup': 0.5, 'setup_scoreboard': 1.76, 'setup_to_assign': 0.15, 'assign_blame': 244.06, 'sort_coalesce': 0.09, 'output': 7.07, 'cmd_total': 253.8, 'blob_read': 22.43, 'blob_read_calls': 1181, 'diff_hunks_total': 158.81, 'diff_hunks_total_calls': 1206, 'blame_chunk_cb': 0.95, 'blame_chunk_cb_calls': 14311, 'find_origin': 49.34, 'find_origin_calls': 13124, 'parse_commit': 4.09, 'parse_commit_calls': 25866, 'wall_stock': 256.61, 'wall_prof': 259.45}
+git_read-cache.c {'cmd_to_setup': 0.5, 'setup_scoreboard': 1.61, 'setup_to_assign': 0.15, 'assign_blame': 177.14, 'sort_coalesce': 0.06, 'output': 4.79, 'cmd_total': 184.27, 'blob_read': 12.43, 'blob_read_calls': 988, 'diff_hunks_total': 64.72, 'diff_hunks_total_calls': 1004, 'blame_chunk_cb': 0.48, 'blame_chunk_cb_calls': 7039, 'find_origin': 83.27, 'find_origin_calls': 22456, 'parse_commit': 6.48, 'parse_commit_calls': 44562, 'wall_stock': 190.79, 'wall_prof': 190.4}
+2026-12-01 20:29:22 finished with exit 0

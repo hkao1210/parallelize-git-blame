@@ -15,7 +15,7 @@ sets=("HEAD" "--line-porcelain HEAD" "-w HEAD" "--diff-algorithm=histogram HEAD"
       "-L 1,80 HEAD" "--first-parent HEAD" "--root v2.30.0..HEAD")
 n=0 bad=0 failed=0
 for f in $files; do
-	[ -e "$R/$f" ] || { echo "skip missing $f"; continue; }
+	git -C "$R" cat-file -e "HEAD:$f" 2>/dev/null || { echo "skip missing $f"; continue; }
 	for s in $sets; do
 		a=$("$STOCK" -C "$R" blame ${=s} -- "$f" 2>&1); ra=$?
 		b=$("$PATCHED" -C "$R" blame --threads=$T ${=s} -- "$f" 2>&1); rb=$?

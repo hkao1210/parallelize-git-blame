@@ -1,0 +1,66 @@
+== none
+  hot    16:1.080 64:1.048 256:1.015 1024:1.008  adaptive:1.078  best fixed 16:1.080
+  random 16:0.981 64:0.955 256:0.932 1024:0.926  adaptive:0.974  best fixed 16:0.981
+    gitgit:object-file.c               0.97  depth 16 [16-64] grows 3 shrinks 5 gain_ms 116.6 dead_exp 3385
+    gitgit:refs.c                      1.00  depth 16 [16-128] grows 8 shrinks 10 gain_ms 120.7 dead_exp 3666
+    gitgit:sequencer.c                 1.18  depth 32 [16-128] grows 12 shrinks 13 gain_ms 249.4 dead_exp 4351
+    gitgit:builtin/submodule--helper.c 1.03  depth 32 [16-256] grows 7 shrinks 8 gain_ms 65.3 dead_exp 2628
+    gitgit:builtin/pack-objects.c      1.11  depth 16 [16-256] grows 13 shrinks 15 gain_ms 157.2 dead_exp 4456
+    owto/rebuild-from-update-hook.adoc 0.93  depth 32 [32-64] grows 0 shrinks 1 gain_ms 0.1 dead_exp 64
+    :Documentation/RelNotes/2.3.4.adoc 1.00  depth 64 [64-64] grows 0 shrinks 0 gain_ms 0.0 dead_exp 0
+    gitgit:replace-object.c            0.98  depth 16 [16-64] grows 0 shrinks 2 gain_ms 0.6 dead_exp 156
+    :Documentation/git-fetch-pack.adoc 0.99  depth 16 [16-64] grows 0 shrinks 2 gain_ms 0.6 dead_exp 206
+    gitgit:t/t0014-alias.sh            0.99  depth 32 [32-64] grows 0 shrinks 1 gain_ms 0.2 dead_exp 64
+    -merge-recursive-rename-options.sh 1.02  depth 64 [64-64] grows 0 shrinks 0 gain_ms 0.3 dead_exp 0
+    gitgit:pretty.c                    0.98  depth 16 [16-64] grows 3 shrinks 5 gain_ms 27.3 dead_exp 1359
+    gitgit:reftable/table.c            0.98  depth 16 [16-64] grows 0 shrinks 2 gain_ms 3.6 dead_exp 169
+    gitgit:t/t5702-protocol-v2.sh      0.94  depth 16 [16-64] grows 0 shrinks 2 gain_ms 7.2 dead_exp 788
+    gitgit:pack-bitmap.c               1.00  depth 16 [16-64] grows 4 shrinks 6 gain_ms 35.4 dead_exp 1187
+    gitgit:compat/regex/regcomp.c      0.91  depth 32 [32-64] grows 0 shrinks 1 gain_ms 2.8 dead_exp 64
+    gitgit:builtin/fetch.c             0.98  depth 32 [16-64] grows 8 shrinks 9 gain_ms 62.6 dead_exp 2906
+    gitgit:diff.c                      1.26  depth 32 [32-1024] grows 15 shrinks 16 gain_ms 429.5 dead_exp 11822
+    gitgit:read-cache.c                1.03  depth 16 [16-64] grows 11 shrinks 13 gain_ms 92.0 dead_exp 2740
+== plain
+  hot    16:1.125 64:1.097 256:1.089 1024:1.085  adaptive:1.139  best fixed 16:1.125
+  random 16:0.993 64:0.964 256:0.962 1024:0.944  adaptive:0.984  best fixed 16:0.993
+    gitgit:object-file.c               1.05  depth 16 [16-64] grows 7 shrinks 9 gain_ms 119.0 dead_exp 3828
+    gitgit:refs.c                      1.05  depth 16 [16-128] grows 9 shrinks 11 gain_ms 122.5 dead_exp 4093
+    gitgit:sequencer.c                 1.21  depth 32 [16-256] grows 11 shrinks 12 gain_ms 267.8 dead_exp 5485
+    gitgit:builtin/submodule--helper.c 1.07  depth 16 [16-256] grows 6 shrinks 8 gain_ms 71.2 dead_exp 3130
+    gitgit:builtin/pack-objects.c      1.19  depth 32 [16-256] grows 13 shrinks 14 gain_ms 190.6 dead_exp 7372
+    owto/rebuild-from-update-hook.adoc 1.04  depth 32 [32-64] grows 0 shrinks 1 gain_ms 0.1 dead_exp 64
+    :Documentation/RelNotes/2.3.4.adoc 0.96  depth 64 [64-64] grows 0 shrinks 0 gain_ms 0.0 dead_exp 0
+    gitgit:replace-object.c            0.99  depth 16 [16-64] grows 0 shrinks 2 gain_ms 0.7 dead_exp 156
+    :Documentation/git-fetch-pack.adoc 0.90  depth 16 [16-64] grows 0 shrinks 2 gain_ms 0.7 dead_exp 206
+    gitgit:t/t0014-alias.sh            1.00  depth 32 [32-64] grows 0 shrinks 1 gain_ms 0.2 dead_exp 64
+    -merge-recursive-rename-options.sh 0.97  depth 64 [64-64] grows 0 shrinks 0 gain_ms 0.3 dead_exp 0
+    gitgit:pretty.c                    0.97  depth 16 [16-64] grows 5 shrinks 7 gain_ms 30.3 dead_exp 1609
+    gitgit:reftable/table.c            0.97  depth 16 [16-64] grows 0 shrinks 2 gain_ms 3.6 dead_exp 169
+    gitgit:t/t5702-protocol-v2.sh      0.94  depth 16 [16-64] grows 0 shrinks 2 gain_ms 7.1 dead_exp 788
+    gitgit:pack-bitmap.c               1.01  depth 16 [16-64] grows 3 shrinks 5 gain_ms 34.2 dead_exp 1347
+    gitgit:compat/regex/regcomp.c      0.99  depth 32 [32-64] grows 0 shrinks 1 gain_ms 2.3 dead_exp 64
+    gitgit:builtin/fetch.c             1.06  depth 32 [16-64] grows 9 shrinks 10 gain_ms 62.6 dead_exp 3015
+    gitgit:diff.c                      1.45  depth 256 [32-1024] grows 15 shrinks 13 gain_ms 420.9 dead_exp 14426
+    gitgit:read-cache.c                1.01  depth 16 [16-64] grows 13 shrinks 15 gain_ms 86.4 dead_exp 2719
+== bloom
+  hot    16:1.244 64:1.390 256:1.518 1024:1.563  adaptive:1.509  best fixed 1024:1.563
+  random 16:1.028 64:1.028 256:1.037 1024:1.031  adaptive:1.050  best fixed 256:1.037
+    gitgit:object-file.c               1.24  depth 64 [64-256] grows 8 shrinks 10 gain_ms 120.7 dead_exp 11400
+    gitgit:refs.c                      1.40  depth 256 [128-1024] grows 9 shrinks 9 gain_ms 145.4 dead_exp 14167
+    gitgit:sequencer.c                 1.94  depth 1024 [256-1024] grows 6 shrinks 4 gain_ms 392.2 dead_exp 9744
+    gitgit:builtin/submodule--helper.c 1.32  depth 256 [128-1024] grows 5 shrinks 5 gain_ms 77.6 dead_exp 6774
+    gitgit:builtin/pack-objects.c      1.45  depth 1024 [64-1024] grows 12 shrinks 10 gain_ms 191.4 dead_exp 12540
+    owto/rebuild-from-update-hook.adoc 1.01  depth 128 [128-256] grows 0 shrinks 1 gain_ms 0.1 dead_exp 256
+    :Documentation/RelNotes/2.3.4.adoc 0.96  depth 256 [256-256] grows 0 shrinks 0 gain_ms 0.0 dead_exp 0
+    gitgit:replace-object.c            1.02  depth 64 [64-256] grows 1 shrinks 3 gain_ms 0.6 dead_exp 711
+    :Documentation/git-fetch-pack.adoc 0.96  depth 16 [16-256] grows 0 shrinks 4 gain_ms 0.6 dead_exp 599
+    gitgit:t/t0014-alias.sh            0.97  depth 128 [128-256] grows 0 shrinks 1 gain_ms 0.2 dead_exp 256
+    -merge-recursive-rename-options.sh 1.05  depth 256 [256-256] grows 0 shrinks 0 gain_ms 0.3 dead_exp 0
+    gitgit:pretty.c                    1.12  depth 128 [64-512] grows 8 shrinks 9 gain_ms 29.2 dead_exp 5883
+    gitgit:reftable/table.c            1.04  depth 32 [32-256] grows 0 shrinks 3 gain_ms 3.6 dead_exp 617
+    gitgit:t/t5702-protocol-v2.sh      1.02  depth 16 [16-256] grows 1 shrinks 5 gain_ms 7.0 dead_exp 1762
+    gitgit:pack-bitmap.c               1.21  depth 32 [32-256] grows 2 shrinks 5 gain_ms 34.8 dead_exp 3829
+    gitgit:compat/regex/regcomp.c      1.00  depth 256 [256-256] grows 0 shrinks 0 gain_ms 2.1 dead_exp 256
+    gitgit:builtin/fetch.c             1.28  depth 128 [32-1024] grows 7 shrinks 8 gain_ms 80.0 dead_exp 9376
+    gitgit:diff.c                      2.21  depth 512 [256-1024] grows 4 shrinks 3 gain_ms 444.7 dead_exp 17837
+    gitgit:read-cache.c                1.25  depth 64 [32-256] grows 10 shrinks 12 gain_ms 114.7 dead_exp 8493

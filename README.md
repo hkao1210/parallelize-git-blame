@@ -45,7 +45,8 @@ to 8 threads. ASan and TSan builds report nothing.
 
 These depths were tuned on git.git. The paper's evaluation runs on three
 other repositories (Linux, llvm-project, SQLite); see
-[docs/evaluation.md](docs/evaluation.md). Those runs are in progress.
+[docs/evaluation.md](docs/evaluation.md). Those runs finished on 2026-12-01;
+results and figures are in `results/eval/`.
 
 ## Documentation
 
@@ -55,6 +56,7 @@ other repositories (Linux, llvm-project, SQLite); see
 | [docs/git-blame-threads.md](docs/git-blame-threads.md) | The patch: design, how it evolved, depth tuning, correctness evidence |
 | [docs/evaluation.md](docs/evaluation.md) | Evaluation repositories, conditions, workloads, how to run, status |
 | [docs/git-blame-parallelism.md](docs/git-blame-parallelism.md) | Motivation: profile of stock `git blame`, which steps can be parallelized, Amdahl ceilings |
+| [docs/adaptive-depth.md](docs/adaptive-depth.md) | Parked work-in-progress: an adaptive lookahead depth (not in the paper) |
 | [docs/limitations.md](docs/limitations.md) | What the current evidence does and does not show |
 | [docs/novelty-review.md](docs/novelty-review.md) | Prior art (including the 2019 proposal to thread blame) |
 | [docs/archive/](docs/archive/README.md) | Earlier phase: a standalone parallel blame engine (Python reference, C11 engine v2/v3). Background only. |

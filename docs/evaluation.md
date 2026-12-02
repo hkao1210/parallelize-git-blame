@@ -1,5 +1,50 @@
 # Evaluation plan and status (2026-12-01)
 
+> **Rerun complete (2026-12-01 20:29; SQLite/Linux 16:51-18:03, llvm-project 18:05-20:29, all with Low Power Mode off).** The first full run (now in
+> `results/eval-v1/`) used a patch whose lookahead frontier popped the
+> *oldest* found commit first (`compare_commits_by_reverse_commit_date`, the
+> `--reverse` order) instead of the newest, as the design and the main loop
+> do. On linear histories this does not matter (llvm-project: no misses); on
+> merge histories the lookahead dived down old branches and left newer
+> commits for the main loop to diff inline (SQLite: 11% of needed diffs at
+> depth 1024; Linux: 3%). The fixed patch (`results/git-threads/git-blame-threads.patch`)
+> passes Git's t8* and t4211 blame tests with 4 threads at depths 1, 4 and 256,
+> and `bench/git_blame_equivalence.sh` (161/161). Quick checks: SQLite hot
+> files 1.7× -> 2.4×, no inline diffs, 3-10× fewer dead origins. All numbers
+> below and in the paper are from v1 until the rerun finishes; the default
+> depth rule is being rechecked on git.git first (`results/tune/v1-fixed.log`).
+> llvm-project is not rerun: on all 17 of its workloads at depths 16 and 1024
+> the old and fixed builds queue the same diffs, take the same lookahead steps
+> and mark the same origins dead (its 5 merges never put two origins in the
+> frontier), so its v1 rows were first copied into `results/eval/`. Only SQLite and
+> Linux are rerun (about 2.3 h).
+>
+> **Low Power Mode (found 2026-12-01 18:05).** The whole v1 run (03:17-08:06)
+> and the git.git profile behind the paper's Table 1 (`results/git-profile/`,
+> 2026-11-29) ran on AC power but with Low Power Mode on: their stock times are
+> 1.8-2.5x the times measured with it off (SQLite/Linux v1 vs rerun: median
+> 2.0-2.2x; git.git `diff.c` with Bloom filters: 646 ms vs 327 ms). So
+> llvm-project is rerun after all (`results/eval/rerun2.log`), and the git.git
+> profile is rerun on the tune clone (`results/git-profile/profile_gitgit_{none,bloom}.json`;
+> the old files are in `results/git-profile/v1-lowpower/`). `on_ac.sh` now
+> refuses to run with Low Power Mode on.
+>
+> **The bound is an overlap bound, not Amdahl's fork-join bound.** Workers diff
+> while the main thread walks, so with xdiff share p and n workers the speedup
+> ceiling is min(1/(1-p), n+1), not 1/((1-p)+p/n). The fork-join formula was
+> exceeded by measured speedups (SQLite `expr.c` with Bloom filters: 2.01x with
+> 2 workers against a fork-join bound of 1.68x), which is how this was noticed.
+> `bounds.csv` reports both.
+> **Default depth rule, fixed before seeing the re-tune (2026-12-01 16:45).**
+> On git.git only (`results/tune/v1-fixed/`), for fixed depths 16, 64, 256
+> and 1024 in each commit-graph state, take the hot-file and random-file
+> geometric-mean speedups. Choose the single depth that maximizes the minimum
+> hot-file speedup over the three states, among depths whose random-file
+> speedup is at least 0.97 in every state. Keep a per-state rule only if it
+> beats that single depth by more than 3% on hot files in some state.
+> Timing runs go through `.bench-workloads-eval/on_ac.sh`, which runs only on
+> AC power and pauses on battery.
+
 How the paper's claims will be tested. The thesis and research questions are
 in [paper-focus.md](paper-focus.md). The design under test is in
 [git-blame-threads.md](git-blame-threads.md).
@@ -151,6 +196,33 @@ fresh machine benchmarks the same history.
 | SQLite, llvm-project, Linux cloned, pinned, 17 workloads each | Done. Linux came from kernel.org's clone bundle plus a fetch from GitHub, because a direct clone dropped. |
 | Evaluation run (`run_eval.py`) | Done on 2026-12-01, 03:17 to 09:54, all 9 conditions and both grids. 1,477 configurations verified byte-for-byte; none differed. |
 | Figures and tables (`eval_figures.py`) | Done: `results/eval/figures/` |
+| Worker sweep (`run_eval.py --phases workers`, `--threads 1,2:1,2,4,8`) | Done on 2026-12-02, 01:32 to 03:11, all 9 conditions: `results/eval/workers/`, `workers.csv`, `fig_workers` (paper Figure 4). With every phase counted, 1,537 distinct configurations were verified byte-for-byte; none differed. |
+| Option sweep on evaluation repos (`bench/equivalence_eval.py`) | Done: 686 blames, 0 mismatches. Skipped 4 llvm-project workload/state pairs whose stock blame takes over 5 s. |
+
+### Worker sweep notes (2026-12-02)
+
+- The first worker sweep (01:32 to 03:11) used a `bin/pblame` built with
+  `make all`, without the usual `NO_GETTEXT=1 ... CFLAGS="-O2 -g"` flags, so it
+  linked gettext and libcurl. Its results are in `results/eval/workers-gettext/`.
+  The sweep was rerun from 09:40 to 11:20 with a build whose
+  `git version --build-options` matches stock (`results/eval/workers/`,
+  `results/eval/critique2.log`). The two runs agree within 2.5% on every
+  hot-file geometric mean. The paper uses the rerun.
+- One worker (`2:1`) is weak on hot files: 1.02 to 1.22x, and 1.04x on Linux
+  with Bloom filters. The main thread waits on 29 to 65% of needed diffs, and
+  almost never takes a queued diff itself. Two workers reach at least 63% of
+  the 4-worker gain. Going from 4 to 8 workers changes speedups by -0.5% to
+  +2.5% in this sweep, and by up to +6% in the grid.
+- CPU time at 4 workers is 1.03 to 1.45x stock on hot files and 1.00 to 1.12x
+  on random files. At 8 workers it is up to 1.64x.
+- `llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt` with Bloom filters runs
+  about 1.2x faster with every patched build, at any thread count including
+  1, with the same Bloom filter queries. This is not caused by the patch's
+  parallelism. Without this file, llvm-project's random files with Bloom
+  filters run at 0.945x, not 0.963x.
+- The same condition's geometric mean differs by at most 3% between runs
+  (depth, grid, workers, threads), with one exception: Linux hot files with
+  Bloom filters in the grid differ by 6% (5% before the rerun).
 
 ### Headline results (4 threads, geometric mean over the five hot files)
 

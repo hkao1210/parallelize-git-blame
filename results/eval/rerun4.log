@@ -1,0 +1,90 @@
+2026-12-02 01:07:36 on AC: starting python3 -m bench.run_eval --repos linux --states bloom --phases grid
+2026-12-02 01:09:17 linux bloom: commit-graph state set in 101 s
+2026-12-02 01:09:17 linux bloom grid: start
+linux:kernel/bpf/verifier.c              stock                median    1433.5 ms   1.00x  rss   724.4 MB (1.00x)
+linux:kernel/bpf/verifier.c              threads=1            median    1400.7 ms   1.02x  rss   723.9 MB (1.00x)
+linux:kernel/bpf/verifier.c              threads=2 depth=8    median    1181.2 ms   1.21x  rss   744.3 MB (1.03x) depth 8 hit 923 waited 1075 missed 158 dead 2718
+linux:kernel/bpf/verifier.c              threads=2 depth=16   median    1057.2 ms   1.36x  rss   754.5 MB (1.04x) depth 16 hit 1087 waited 922 missed 149 dead 4491
+linux:kernel/bpf/verifier.c              threads=2 depth=64   median     905.1 ms   1.58x  rss   785.2 MB (1.08x) depth 64 hit 1342 waited 710 missed 105 dead 13730
+linux:kernel/bpf/verifier.c              threads=2 depth=256  median     851.2 ms   1.68x  rss   853.2 MB (1.18x) depth 256 hit 1613 waited 476 missed 68 dead 30457
+linux:kernel/bpf/verifier.c              threads=2 depth=1024 median     858.2 ms   1.67x  rss  1009.0 MB (1.39x) depth 1024 hit 1658 waited 408 missed 93 dead 39221
+linux:kernel/bpf/verifier.c              threads=4 depth=8    median    1054.9 ms   1.36x  rss   754.1 MB (1.04x) depth 8 hit 1171 waited 884 missed 104 dead 2718
+linux:kernel/bpf/verifier.c              threads=4 depth=16   median     896.9 ms   1.60x  rss   770.9 MB (1.06x) depth 16 hit 1445 waited 645 missed 69 dead 4491
+linux:kernel/bpf/verifier.c              threads=4 depth=64   median     687.2 ms   2.09x  rss   823.0 MB (1.14x) depth 64 hit 1860 waited 279 missed 20 dead 13730
+linux:kernel/bpf/verifier.c              threads=4 depth=256  median     610.8 ms   2.35x  rss   906.2 MB (1.25x) depth 256 hit 2078 waited 76 missed 5 dead 30457
+linux:kernel/bpf/verifier.c              threads=4 depth=1024 median     602.8 ms   2.38x  rss  1074.7 MB (1.48x) depth 1024 hit 2118 waited 36 missed 5 dead 39221
+linux:kernel/bpf/verifier.c              threads=8 depth=8    median    1034.5 ms   1.39x  rss   758.5 MB (1.05x) depth 8 hit 1193 waited 868 missed 98 dead 2718
+linux:kernel/bpf/verifier.c              threads=8 depth=16   median     883.7 ms   1.62x  rss   772.5 MB (1.07x) depth 16 hit 1475 waited 632 missed 52 dead 4491
+linux:kernel/bpf/verifier.c              threads=8 depth=64   median     637.1 ms   2.25x  rss   817.5 MB (1.13x) depth 64 hit 1889 waited 259 missed 11 dead 13730
+linux:kernel/bpf/verifier.c              threads=8 depth=256  median     533.7 ms   2.69x  rss   887.2 MB (1.22x) depth 256 hit 2128 waited 30 missed 1 dead 30457
+linux:kernel/bpf/verifier.c              threads=8 depth=1024 median     546.2 ms   2.62x  rss  1056.6 MB (1.46x) depth 1024 hit 2159 waited 0 missed 0 dead 39221
+linux:sound/hda/codecs/realtek/alc269.c  stock                median    1142.9 ms   1.00x  rss   782.5 MB (1.00x)
+linux:sound/hda/codecs/realtek/alc269.c  threads=1            median    1129.6 ms   1.01x  rss   781.8 MB (1.00x)
+linux:sound/hda/codecs/realtek/alc269.c  threads=2 depth=8    median     877.2 ms   1.30x  rss   813.1 MB (1.04x) depth 8 hit 876 waited 1588 missed 36 dead 2182
+linux:sound/hda/codecs/realtek/alc269.c  threads=2 depth=16   median     863.4 ms   1.32x  rss   822.6 MB (1.05x) depth 16 hit 1165 waited 1313 missed 21 dead 3647
+linux:sound/hda/codecs/realtek/alc269.c  threads=2 depth=64   median     817.5 ms   1.40x  rss   869.8 MB (1.11x) depth 64 hit 1706 waited 781 missed 14 dead 10851
+linux:sound/hda/codecs/realtek/alc269.c  threads=2 depth=256  median     844.2 ms   1.35x  rss   963.2 MB (1.23x) depth 256 hit 2051 waited 439 missed 11 dead 30971
+linux:sound/hda/codecs/realtek/alc269.c  threads=2 depth=1024 median     854.8 ms   1.34x  rss  1081.4 MB (1.38x) depth 1024 hit 2254 waited 230 missed 17 dead 54114
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=8    median     824.3 ms   1.39x  rss   823.8 MB (1.05x) depth 8 hit 1209 waited 1261 missed 31 dead 2182
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=16   median     759.1 ms   1.51x  rss   849.5 MB (1.09x) depth 16 hit 1672 waited 811 missed 17 dead 3647
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=64   median     684.0 ms   1.67x  rss   911.5 MB (1.16x) depth 64 hit 2257 waited 236 missed 8 dead 10851
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=256  median     733.0 ms   1.56x  rss   992.3 MB (1.27x) depth 256 hit 2388 waited 110 missed 3 dead 30971
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=1024 median     758.6 ms   1.51x  rss  1151.3 MB (1.47x) depth 1024 hit 2481 waited 17 missed 3 dead 54114
+linux:sound/hda/codecs/realtek/alc269.c  threads=8 depth=8    median     836.5 ms   1.37x  rss   833.3 MB (1.06x) depth 8 hit 1178 waited 1292 missed 31 dead 2182
+linux:sound/hda/codecs/realtek/alc269.c  threads=8 depth=16   median     741.4 ms   1.54x  rss   853.6 MB (1.09x) depth 16 hit 1666 waited 820 missed 15 dead 3647
+linux:sound/hda/codecs/realtek/alc269.c  threads=8 depth=64   median     649.3 ms   1.76x  rss   916.4 MB (1.17x) depth 64 hit 2335 waited 160 missed 6 dead 10851
+linux:sound/hda/codecs/realtek/alc269.c  threads=8 depth=256  median     678.6 ms   1.68x  rss   989.9 MB (1.27x) depth 256 hit 2467 waited 34 missed 0 dead 30971
+linux:sound/hda/codecs/realtek/alc269.c  threads=8 depth=1024 median     716.8 ms   1.59x  rss  1125.2 MB (1.44x) depth 1024 hit 2498 waited 1 missed 2 dead 54114
+linux:kernel/sched/ext/ext.c             stock                median     374.5 ms   1.00x  rss   493.7 MB (1.00x)
+linux:kernel/sched/ext/ext.c             threads=1            median     366.6 ms   1.02x  rss   493.6 MB (1.00x)
+linux:kernel/sched/ext/ext.c             threads=2 depth=8    median     233.5 ms   1.60x  rss   503.1 MB (1.02x) depth 8 hit 411 waited 400 missed 33 dead 241
+linux:kernel/sched/ext/ext.c             threads=2 depth=16   median     227.7 ms   1.64x  rss   508.2 MB (1.03x) depth 16 hit 484 waited 334 missed 26 dead 399
+linux:kernel/sched/ext/ext.c             threads=2 depth=64   median     201.2 ms   1.86x  rss   530.9 MB (1.08x) depth 64 hit 604 waited 216 missed 22 dead 1176
+linux:kernel/sched/ext/ext.c             threads=2 depth=256  median     196.9 ms   1.90x  rss   566.8 MB (1.15x) depth 256 hit 672 waited 165 missed 10 dead 3187
+linux:kernel/sched/ext/ext.c             threads=2 depth=1024 median     196.3 ms   1.91x  rss   609.6 MB (1.23x) depth 1024 hit 678 waited 162 missed 7 dead 3796
+linux:kernel/sched/ext/ext.c             threads=4 depth=8    median     212.3 ms   1.76x  rss   509.7 MB (1.03x) depth 8 hit 577 waited 238 missed 31 dead 241
+linux:kernel/sched/ext/ext.c             threads=4 depth=16   median     191.2 ms   1.96x  rss   514.9 MB (1.04x) depth 16 hit 669 waited 155 missed 21 dead 399
+linux:kernel/sched/ext/ext.c             threads=4 depth=64   median     171.8 ms   2.18x  rss   537.0 MB (1.09x) depth 64 hit 784 waited 45 missed 14 dead 1176
+linux:kernel/sched/ext/ext.c             threads=4 depth=256  median     168.1 ms   2.23x  rss   572.0 MB (1.16x) depth 256 hit 824 waited 22 missed 1 dead 3187
+linux:kernel/sched/ext/ext.c             threads=4 depth=1024 median     169.7 ms   2.21x  rss   613.6 MB (1.24x) depth 1024 hit 838 waited 8 missed 1 dead 3796
+linux:kernel/sched/ext/ext.c             threads=8 depth=8    median     208.2 ms   1.80x  rss   510.5 MB (1.03x) depth 8 hit 572 waited 243 missed 31 dead 241
+linux:kernel/sched/ext/ext.c             threads=8 depth=16   median     187.9 ms   1.99x  rss   516.9 MB (1.05x) depth 16 hit 702 waited 125 missed 19 dead 399
+linux:kernel/sched/ext/ext.c             threads=8 depth=64   median     156.8 ms   2.39x  rss   540.3 MB (1.09x) depth 64 hit 812 waited 23 missed 12 dead 1176
+linux:kernel/sched/ext/ext.c             threads=8 depth=256  median     160.8 ms   2.33x  rss   577.0 MB (1.17x) depth 256 hit 847 waited 0 missed 0 dead 3187
+linux:kernel/sched/ext/ext.c             threads=8 depth=1024 median     157.0 ms   2.39x  rss   616.8 MB (1.25x) depth 1024 hit 847 waited 0 missed 0 dead 3796
+linux:fs/smb/server/smb2pdu.c            stock                median     303.9 ms   1.00x  rss   515.9 MB (1.00x)
+linux:fs/smb/server/smb2pdu.c            threads=1            median     297.1 ms   1.02x  rss   515.8 MB (1.00x)
+linux:fs/smb/server/smb2pdu.c            threads=2 depth=8    median     221.3 ms   1.37x  rss   525.9 MB (1.02x) depth 8 hit 341 waited 338 missed 34 dead 1015
+linux:fs/smb/server/smb2pdu.c            threads=2 depth=16   median     209.4 ms   1.45x  rss   529.7 MB (1.03x) depth 16 hit 402 waited 291 missed 20 dead 1768
+linux:fs/smb/server/smb2pdu.c            threads=2 depth=64   median     183.1 ms   1.66x  rss   546.7 MB (1.06x) depth 64 hit 529 waited 181 missed 3 dead 4363
+linux:fs/smb/server/smb2pdu.c            threads=2 depth=256  median     168.5 ms   1.80x  rss   567.1 MB (1.10x) depth 256 hit 626 waited 86 missed 1 dead 7116
+linux:fs/smb/server/smb2pdu.c            threads=2 depth=1024 median     166.1 ms   1.83x  rss   599.2 MB (1.16x) depth 1024 hit 669 waited 43 missed 1 dead 7423
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=8    median     198.3 ms   1.53x  rss   529.3 MB (1.03x) depth 8 hit 458 waited 221 missed 34 dead 1015
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=16   median     192.2 ms   1.58x  rss   533.3 MB (1.03x) depth 16 hit 531 waited 162 missed 20 dead 1768
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=64   median     160.5 ms   1.89x  rss   550.4 MB (1.07x) depth 64 hit 644 waited 66 missed 3 dead 4363
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=256  median     161.6 ms   1.88x  rss   572.0 MB (1.11x) depth 256 hit 710 waited 2 missed 1 dead 7116
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=1024 median     160.0 ms   1.90x  rss   600.7 MB (1.16x) depth 1024 hit 709 waited 3 missed 1 dead 7423
+linux:fs/smb/server/smb2pdu.c            threads=8 depth=8    median     202.1 ms   1.50x  rss   533.4 MB (1.03x) depth 8 hit 442 waited 237 missed 34 dead 1015
+linux:fs/smb/server/smb2pdu.c            threads=8 depth=16   median     190.2 ms   1.60x  rss   537.6 MB (1.04x) depth 16 hit 530 waited 163 missed 20 dead 1768
+linux:fs/smb/server/smb2pdu.c            threads=8 depth=64   median     157.9 ms   1.92x  rss   556.0 MB (1.08x) depth 64 hit 660 waited 50 missed 3 dead 4363
+linux:fs/smb/server/smb2pdu.c            threads=8 depth=256  median     162.3 ms   1.87x  rss   577.2 MB (1.12x) depth 256 hit 711 waited 1 missed 1 dead 7116
+linux:fs/smb/server/smb2pdu.c            threads=8 depth=1024 median     163.3 ms   1.86x  rss   604.9 MB (1.17x) depth 1024 hit 712 waited 0 missed 1 dead 7423
+linux:include/linux/bpf_verifier.h       stock                median     185.8 ms   1.00x  rss   665.9 MB (1.00x)
+linux:include/linux/bpf_verifier.h       threads=1            median     181.9 ms   1.02x  rss   665.7 MB (1.00x)
+linux:include/linux/bpf_verifier.h       threads=2 depth=8    median     181.8 ms   1.02x  rss   674.3 MB (1.01x) depth 8 hit 303 waited 94 missed 6 dead 1209
+linux:include/linux/bpf_verifier.h       threads=2 depth=16   median     182.6 ms   1.02x  rss   678.7 MB (1.02x) depth 16 hit 373 waited 30 missed 2 dead 2022
+linux:include/linux/bpf_verifier.h       threads=2 depth=64   median     191.2 ms   0.97x  rss   699.5 MB (1.05x) depth 64 hit 406 waited 0 missed 0 dead 6843
+linux:include/linux/bpf_verifier.h       threads=2 depth=256  median     220.0 ms   0.84x  rss   749.9 MB (1.13x) depth 256 hit 406 waited 0 missed 0 dead 17596
+linux:include/linux/bpf_verifier.h       threads=2 depth=1024 median     246.8 ms   0.75x  rss   794.3 MB (1.19x) depth 1024 hit 406 waited 0 missed 0 dead 28778
+linux:include/linux/bpf_verifier.h       threads=4 depth=8    median     180.7 ms   1.03x  rss   674.4 MB (1.01x) depth 8 hit 299 waited 97 missed 5 dead 1209
+linux:include/linux/bpf_verifier.h       threads=4 depth=16   median     180.3 ms   1.03x  rss   678.2 MB (1.02x) depth 16 hit 372 waited 30 missed 3 dead 2022
+linux:include/linux/bpf_verifier.h       threads=4 depth=64   median     189.2 ms   0.98x  rss   699.3 MB (1.05x) depth 64 hit 406 waited 0 missed 0 dead 6843
+linux:include/linux/bpf_verifier.h       threads=4 depth=256  median     227.0 ms   0.82x  rss   750.1 MB (1.13x) depth 256 hit 406 waited 0 missed 0 dead 17596
+linux:include/linux/bpf_verifier.h       threads=4 depth=1024 median     249.9 ms   0.74x  rss   795.1 MB (1.19x) depth 1024 hit 406 waited 0 missed 0 dead 28778
+linux:include/linux/bpf_verifier.h       threads=8 depth=8    median     184.9 ms   1.00x  rss   674.2 MB (1.01x) depth 8 hit 300 waited 96 missed 6 dead 1209
+linux:include/linux/bpf_verifier.h       threads=8 depth=16   median     180.6 ms   1.03x  rss   678.5 MB (1.02x) depth 16 hit 373 waited 27 missed 5 dead 2022
+linux:include/linux/bpf_verifier.h       threads=8 depth=64   median     191.7 ms   0.97x  rss   699.2 MB (1.05x) depth 64 hit 406 waited 0 missed 0 dead 6843
+linux:include/linux/bpf_verifier.h       threads=8 depth=256  median     219.9 ms   0.85x  rss   749.6 MB (1.13x) depth 256 hit 406 waited 0 missed 0 dead 17596
+linux:include/linux/bpf_verifier.h       threads=8 depth=1024 median     248.2 ms   0.75x  rss   794.5 MB (1.19x) depth 1024 hit 406 waited 0 missed 0 dead 28778
+2026-12-02 01:14:34 linux bloom grid: done in 5.3 min
+2026-12-02 01:14:37 finished with exit 0

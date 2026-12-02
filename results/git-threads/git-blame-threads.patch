@@ -1,42 +1,7 @@
---- git-src/blame.h	2026-11-29 23:30:17
-+++ git-par/blame.h	2026-11-30 00:14:54
-@@ -58,6 +58,23 @@
- 	 * blame list instead of other commits
- 	 */
- 	char guilty;
-+	/*
-+	 * Speculative diff prefetch (--threads): number of queued or running
-+	 * worker diffs reading this origin's file buffer, and whether the
-+	 * buffer was loaded by lookahead and not yet seen by the normal path
-+	 * (so --show-stats counts the read where stock git would).
-+	 */
-+	int prefetch_pins;
-+	char prefetch_held;     /* lookahead holds a reference until it stops */
-+	char prefetch_queued;   /* in the lookahead frontier */
-+	char prefetch_expanded; /* parents already looked up by lookahead */
-+	char prefetch_ahead;    /* expanded before the main loop got here */
-+	char prefetch_done;     /* reached by the main loop */
-+	char prefetch_dead;     /* main loop will not reach it */
-+	int prefetch_pending;   /* known children the main loop has not processed */
-+	int prefetch_parents_nr;
-+	struct blame_origin **prefetch_parents; /* parents found by expansion */
-+	char prefetched;
- 	char path[FLEX_ARRAY];
- };
- 
-@@ -156,6 +173,10 @@
- 
- 	void *found_guilty_entry_data;
- 	struct blame_bloom_data *bloom_data;
-+
-+	/* number of threads for speculative diffs; <= 1 means stock behavior */
-+	int num_threads;
-+	struct blame_prefetch *prefetch;
- };
- 
- /*
---- git-src/blame.c	2026-11-29 23:30:17
-+++ git-par/blame.c	2026-11-30 09:51:22
+diff --git git-src/blame.c git-par/blame.c
+index a3c49d1..667ae4a 100644
+--- git-src/blame.c
++++ git-par/blame.c
 @@ -19,6 +19,7 @@
  #include "tag.h"
  #include "trace2.h"
@@ -54,7 +19,7 @@
  struct blame_origin *get_blame_suspects(struct commit *commit)
  {
  	struct blame_origin **result;
-@@ -47,6 +50,8 @@
+@@ -47,6 +50,8 @@ void blame_origin_decref(struct blame_origin *o)
  		struct blame_origin *p, *l = NULL;
  		if (o->previous)
  			blame_origin_decref(o->previous);
@@ -63,7 +28,7 @@
  		free(o->file.ptr);
  		/* Should be present exactly once in commit chain */
  		for (p = get_blame_suspects(o->commit); p; l = p, p = p->next) {
-@@ -1053,15 +1058,22 @@
+@@ -1053,15 +1058,22 @@ static void fill_origin_blob(struct diff_options *opt,
  			    o->path);
  		o->file = *file;
  	}
@@ -87,13 +52,10 @@
  	drop_origin_fingerprints(o);
  }
  
-@@ -1930,6 +1942,555 @@
- 		    start_b + count_b, count_a, d->parent, d->target,
- 		    d->ignore_diffs);
- 	d->offset = start_a + count_a - (start_b + count_b);
-+	return 0;
-+}
-+
+@@ -1933,6 +1945,560 @@ static int blame_chunk_cb(long start_a, long count_a,
+ 	return 0;
+ }
+ 
 +/*
 + * Speculative parallel diffs (--threads=<n>).
 + *
@@ -332,13 +294,11 @@
 +static struct commit_list *first_scapegoat(struct rev_info *revs, struct commit *commit,
 +					   int reverse);
 +
-+static int compare_commits_by_reverse_commit_date(const void *a, const void *b,
-+						  void *c);
-+
-+static int compare_origins_by_reverse_commit_date(const void *a, const void *b, void *c)
++/* Newest commit first, the order sb->commits pops them (not --reverse). */
++static int compare_origins_by_commit_date(const void *a, const void *b, void *c)
 +{
 +	const struct blame_origin *oa = a, *ob = b;
-+	return compare_commits_by_reverse_commit_date(oa->commit, ob->commit, c);
++	return compare_commits_by_commit_date(oa->commit, ob->commit, c);
 +}
 +
 +/*
@@ -524,6 +484,7 @@
 +{
 +	struct blame_prefetch *pf;
 +	const char *depth = getenv("GIT_TEST_BLAME_LOOKAHEAD");
++	const char *workers = getenv("GIT_TEST_BLAME_WORKERS");
 +	int i;
 +
 +	CALLOC_ARRAY(pf, 1);
@@ -532,8 +493,14 @@
 +	pthread_cond_init(&pf->done_cond, NULL);
 +	strmap_init(&pf->jobs);
 +	strbuf_init(&pf->key, 0);
-+	pf->frontier.compare = compare_origins_by_reverse_commit_date;
++	pf->frontier.compare = compare_origins_by_commit_date;
 +	pf->nr_threads = sb->num_threads;
++	/*
++	 * For measurement only: --threads=<n> starts <n> workers and 1 means
++	 * the stock code path, so a single worker needs this override.
++	 */
++	if (workers && atoi(workers) >= 1)
++		pf->nr_threads = atoi(workers);
 +	/*
 +	 * Origins expanded ahead of the main loop. Most commits do not touch
 +	 * the file and pass blame through without a diff, so this has to be
@@ -640,10 +607,13 @@
 +	for (i = 0; i < job->nr; i += 4)
 +		blame_chunk_cb(job->hunks[i], job->hunks[i + 1],
 +			       job->hunks[i + 2], job->hunks[i + 3], d);
- 	return 0;
- }
- 
-@@ -1961,7 +2522,7 @@
++	return 0;
++}
++
+ /*
+  * We are looking at the origin 'target' and aiming to pass blame
+  * for the lines it is suspected to its parent.  Run diff to find
+@@ -1961,7 +2527,7 @@ static void pass_blame_to_parent(struct blame_scoreboard *sb,
  			 &sb->num_read_blob, ignore_diffs);
  	sb->num_get_patch++;
  
@@ -652,7 +622,7 @@
  		die("unable to generate diff (%s -> %s)",
  		    oid_to_hex(&parent->commit->object.oid),
  		    oid_to_hex(&target->commit->object.oid));
-@@ -2343,8 +2904,14 @@
+@@ -2343,8 +2909,14 @@ static void pass_whole_blame(struct blame_scoreboard *sb,
  
  	if (!porigin->file.ptr && origin->file.ptr) {
  		/* Steal its file */
@@ -667,7 +637,7 @@
  	}
  	suspects = origin->suspects;
  	origin->suspects = NULL;
-@@ -2421,6 +2988,8 @@
+@@ -2421,6 +2993,8 @@ static void pass_blame(struct blame_scoreboard *sb, struct blame_origin *origin,
  	struct blame_entry *toosmall = NULL;
  	struct blame_entry *blames, **blametail = &blames;
  
@@ -676,7 +646,7 @@
  	num_sg = num_scapegoats(revs, commit, sb->reverse);
  	if (!num_sg)
  		goto finish;
-@@ -2576,6 +3145,7 @@
+@@ -2576,6 +3150,7 @@ static void pass_blame(struct blame_scoreboard *sb, struct blame_origin *origin,
  	drop_origin_blob(origin);
  	if (sg_buf != sg_origin)
  		free(sg_origin);
@@ -684,19 +654,19 @@
  }
  
  /*
-@@ -2586,6 +3156,11 @@
- {
+@@ -2587,6 +3162,11 @@ void assign_blame(struct blame_scoreboard *sb, int opt)
  	struct rev_info *revs = sb->revs;
  	struct commit *commit = prio_queue_get(&sb->commits);
-+
+ 
 +	if (sb->num_threads > 1 && !sb->reverse &&
 +	    !(opt & (PICKAXE_BLAME_MOVE | PICKAXE_BLAME_COPY)) &&
 +	    !oidset_size(&sb->ignore_list))
 +		prefetch_start(sb);
- 
++
  	while (commit) {
  		struct blame_entry *ent;
-@@ -2644,6 +3219,7 @@
+ 		struct blame_origin *suspect = get_blame_suspects(commit);
+@@ -2644,6 +3224,7 @@ void assign_blame(struct blame_scoreboard *sb, int opt)
  		if (sb->debug) /* sanity */
  			sanity_check_refcnt(sb);
  	}
@@ -704,8 +674,49 @@
  }
  
  /*
---- git-src/builtin/blame.c	2026-11-29 23:30:17
-+++ git-par/builtin/blame.c	2026-11-29 23:57:57
+diff --git git-src/blame.h git-par/blame.h
+index 3b34be0..780d1f9 100644
+--- git-src/blame.h
++++ git-par/blame.h
+@@ -58,6 +58,23 @@ struct blame_origin {
+ 	 * blame list instead of other commits
+ 	 */
+ 	char guilty;
++	/*
++	 * Speculative diff prefetch (--threads): number of queued or running
++	 * worker diffs reading this origin's file buffer, and whether the
++	 * buffer was loaded by lookahead and not yet seen by the normal path
++	 * (so --show-stats counts the read where stock git would).
++	 */
++	int prefetch_pins;
++	char prefetch_held;     /* lookahead holds a reference until it stops */
++	char prefetch_queued;   /* in the lookahead frontier */
++	char prefetch_expanded; /* parents already looked up by lookahead */
++	char prefetch_ahead;    /* expanded before the main loop got here */
++	char prefetch_done;     /* reached by the main loop */
++	char prefetch_dead;     /* main loop will not reach it */
++	int prefetch_pending;   /* known children the main loop has not processed */
++	int prefetch_parents_nr;
++	struct blame_origin **prefetch_parents; /* parents found by expansion */
++	char prefetched;
+ 	char path[FLEX_ARRAY];
+ };
+ 
+@@ -156,6 +173,10 @@ struct blame_scoreboard {
+ 
+ 	void *found_guilty_entry_data;
+ 	struct blame_bloom_data *bloom_data;
++
++	/* number of threads for speculative diffs; <= 1 means stock behavior */
++	int num_threads;
++	struct blame_prefetch *prefetch;
+ };
+ 
+ /*
+diff --git git-src/builtin/blame.c git-par/builtin/blame.c
+index f3a11ef..8bbacc5 100644
+--- git-src/builtin/blame.c
++++ git-par/builtin/blame.c
 @@ -30,6 +30,7 @@
  #include "odb.h"
  #include "pager.h"
@@ -714,7 +725,7 @@
  #include "refs.h"
  #include "setup.h"
  #include "tag.h"
-@@ -946,6 +947,7 @@
+@@ -946,6 +947,7 @@ int cmd_blame(int argc,
  	struct string_list ignore_rev_list = STRING_LIST_INIT_NODUP;
  	int output_option = 0, opt = 0;
  	int show_stats = 0;
@@ -722,7 +733,7 @@
  	const char *revs_file = NULL;
  	const char *contents_from = NULL;
  	const struct option options[] = {
-@@ -953,6 +955,7 @@
+@@ -953,6 +955,7 @@ int cmd_blame(int argc,
  		OPT_BOOL('b', NULL, &blank_boundary, N_("do not show object names of boundary commits (Default: off)")),
  		OPT_BOOL(0, "root", &show_root, N_("do not treat root commits as boundaries (Default: off)")),
  		OPT_BOOL(0, "show-stats", &show_stats, N_("show work cost statistics")),
@@ -730,7 +741,7 @@
  		OPT_BOOL(0, "progress", &show_progress, N_("force progress reporting")),
  		OPT_BIT(0, "score-debug", &output_option, N_("show output score for blame entries"), OUTPUT_SHOW_SCORE),
  		OPT_BIT('f', "show-name", &output_option, N_("show original filename (Default: auto)"), OUTPUT_SHOW_NAME),
-@@ -1177,6 +1180,11 @@
+@@ -1177,6 +1180,11 @@ int cmd_blame(int argc,
  	}
  
  	init_scoreboard(&sb);

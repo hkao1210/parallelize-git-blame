@@ -1,0 +1,68 @@
+2026-12-01 16:41:35 on AC: starting python3 -m bench.tune_adaptive --label v1-fixed --patched .bench-workloads-eval/build/git-pblame/git
+== none
+  hot    16:1.113 64:1.021 256:0.949 1024:0.921  adaptive:1.123  best fixed 16:1.113
+  random 16:0.982 64:0.926 256:0.883 1024:0.863  adaptive:0.983  best fixed 16:0.982
+    gitgit:object-file.c               1.00  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:refs.c                      1.03  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:sequencer.c                 1.19  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/submodule--helper.c 1.13  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/pack-objects.c      1.16  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    owto/rebuild-from-update-hook.adoc 0.99  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    :Documentation/RelNotes/2.3.4.adoc 0.99  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:replace-object.c            0.98  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    :Documentation/git-fetch-pack.adoc 0.96  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:t/t0014-alias.sh            0.98  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    -merge-recursive-rename-options.sh 1.01  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:pretty.c                    0.97  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:reftable/table.c            0.97  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:t/t5702-protocol-v2.sh      0.93  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:pack-bitmap.c               0.98  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:compat/regex/regcomp.c      1.01  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/fetch.c             1.04  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:diff.c                      1.36  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:read-cache.c                1.03  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+== plain
+  hot    16:1.164 64:1.072 256:1.013 1024:0.979  adaptive:1.166  best fixed 16:1.164
+  random 16:0.987 64:0.935 256:0.895 1024:0.875  adaptive:0.990  best fixed 16:0.987
+    gitgit:object-file.c               1.04  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:refs.c                      1.05  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:sequencer.c                 1.27  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/submodule--helper.c 1.17  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/pack-objects.c      1.22  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    owto/rebuild-from-update-hook.adoc 0.99  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    :Documentation/RelNotes/2.3.4.adoc 1.00  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:replace-object.c            0.97  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    :Documentation/git-fetch-pack.adoc 0.99  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:t/t0014-alias.sh            0.99  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    -merge-recursive-rename-options.sh 1.00  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:pretty.c                    0.97  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:reftable/table.c            0.96  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:t/t5702-protocol-v2.sh      0.94  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:pack-bitmap.c               0.98  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:compat/regex/regcomp.c      1.00  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/fetch.c             1.09  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:diff.c                      1.42  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:read-cache.c                1.05  depth 16 [None-None] grows None shrinks None gain_ms None dead_exp None
+== bloom
+  hot    16:1.292 64:1.463 256:1.502 1024:1.499  adaptive:1.501  best fixed 256:1.502
+  random 16:1.016 64:1.014 256:1.004 1024:0.990  adaptive:1.002  best fixed 16:1.016
+    gitgit:object-file.c               1.21  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:refs.c                      1.39  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:sequencer.c                 1.91  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/submodule--helper.c 1.44  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/pack-objects.c      1.41  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    owto/rebuild-from-update-hook.adoc 0.94  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    :Documentation/RelNotes/2.3.4.adoc 0.97  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:replace-object.c            0.92  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    :Documentation/git-fetch-pack.adoc 0.91  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:t/t0014-alias.sh            0.90  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    -merge-recursive-rename-options.sh 0.94  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:pretty.c                    1.16  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:reftable/table.c            0.98  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:t/t5702-protocol-v2.sh      1.01  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:pack-bitmap.c               1.13  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:compat/regex/regcomp.c      0.99  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:builtin/fetch.c             1.27  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:diff.c                      2.26  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+    gitgit:read-cache.c                1.17  depth 256 [None-None] grows None shrinks None gain_ms None dead_exp None
+2026-12-01 16:47:05 finished with exit 0

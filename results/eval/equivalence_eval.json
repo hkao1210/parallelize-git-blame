@@ -1,0 +1,5527 @@
+{
+ "threads": 8,
+ "sets": [
+  "",
+  "--line-porcelain",
+  "-w",
+  "--diff-algorithm=histogram",
+  "-L 1,80",
+  "--first-parent",
+  "--root RANGE"
+ ],
+ "runs": [
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/select.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/select.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/select.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/select.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/select.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/select.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/select.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/expr.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/expr.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/expr.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/expr.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/expr.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/expr.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/expr.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/where.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/where.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/where.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/where.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/where.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/where.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/where.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vtab.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vtab.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vtab.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/os_win.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/os_win.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/os_win.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "bloom",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/sqliteInt.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/select.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/select.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/select.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/select.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/select.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/select.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/select.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/expr.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/expr.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/expr.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/expr.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/expr.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/expr.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/expr.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/where.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/where.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/where.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/where.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/where.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/where.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/where.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbe.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/test_loadext.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/winmain.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/rtree/test_rtreedoc.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:tool/lempar.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vtab.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vtab.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vtab.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vtab.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:test/sessionfuzz.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/os_win.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/os_win.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/os_win.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/os_win.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "sqlite",
+   "state": "none",
+   "workload": "sqlite:src/vdbeaux.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "bloom",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/bpf/verifier.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/hda/codecs/realtek/alc269.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:kernel/sched/ext/ext.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/smb/server/smb2pdu.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:include/linux/bpf_verifier.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/cpuidle/dt_idle_genpd.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/testing/selftests/proc/proc-self-isnt-kthread.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:arch/powerpc/include/asm/highmem.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/infiniband/ulp/ipoib/ipoib_fs.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/clk/sophgo/clk-sg2042-pll.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:fs/ntfs/unistr.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:tools/perf/util/s390-cpumsf.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/nvme/target/admin-cmd.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/pinctrl/pinctrl-zynq.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:sound/isa/es18xx.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/net/ipa/gsi.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "linux",
+   "state": "none",
+   "workload": "linux:drivers/gpu/drm/i915/display/intel_dp_link_training.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/docs/ReleaseNotes.md",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/X86/movrs-builtins.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/test/lib/Dialect/Test/TestOpsInterfaces.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/Analysis/find-binop-constraints.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libc/src/__support/math/acosf16.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:lldb/source/Breakpoint/BreakpointLocation.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:mlir/include/mlir/ExecutionEngine/CRunnerUtils.h",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:libcxx/test/libcxx/time/nodiscard.verify.cpp",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--line-porcelain",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "-w",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--diff-algorithm=histogram",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "-L 1,80",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--first-parent",
+   "stock_exit": 0,
+   "same": true
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c",
+   "options": "--root RANGE",
+   "stock_exit": 0,
+   "same": true
+  }
+ ],
+ "skipped": [
+  {
+   "repo": "llvm-project",
+   "state": "bloom",
+   "workload": "llvm-project:llvm/lib/Target/X86/X86ISelLowering.cpp"
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp"
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/lib/Target/X86/X86ISelLowering.cpp"
+  },
+  {
+   "repo": "llvm-project",
+   "state": "none",
+   "workload": "llvm-project:llvm/include/llvm/IR/DIBuilder.h"
+  }
+ ],
+ "mismatches": [],
+ "compared": 686,
+ "stock_failed": 0
+}

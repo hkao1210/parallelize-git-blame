@@ -1,50 +1,111 @@
-2026-12-01 03:17:44 sqlite none: commit-graph state set in 0 s
-2026-12-01 03:17:44 sqlite none depth: start
-2026-12-01 03:26:49 sqlite none depth: done in 9.1 min
-2026-12-01 03:26:49 sqlite none threads: start
-2026-12-01 03:33:38 sqlite none threads: done in 6.8 min
-2026-12-01 03:33:38 sqlite plain: commit-graph state set in 0 s
-2026-12-01 03:33:38 sqlite plain depth: start
-2026-12-01 03:40:55 sqlite plain depth: done in 7.3 min
-2026-12-01 03:40:55 sqlite plain threads: start
-2026-12-01 03:46:30 sqlite plain threads: done in 5.6 min
-2026-12-01 03:46:32 sqlite bloom: commit-graph state set in 2 s
-2026-12-01 03:46:32 sqlite bloom depth: start
-2026-12-01 03:50:58 sqlite bloom depth: done in 4.4 min
-2026-12-01 03:50:58 sqlite bloom threads: start
-2026-12-01 03:54:21 sqlite bloom threads: done in 3.4 min
-2026-12-01 03:54:21 sqlite bloom grid: start
-2026-12-01 04:02:44 sqlite bloom grid: done in 8.4 min
-2026-12-01 04:02:44 llvm-project none: commit-graph state set in 0 s
-2026-12-01 04:02:44 llvm-project none depth: start
-2026-12-01 05:13:34 llvm-project none depth: done in 70.8 min
-2026-12-01 05:13:34 llvm-project none threads: start
-2026-12-01 06:08:52 llvm-project none threads: done in 55.3 min
-2026-12-01 06:09:00 llvm-project plain: commit-graph state set in 8 s
-2026-12-01 06:09:00 llvm-project plain depth: start
-2026-12-01 07:01:05 llvm-project plain depth: done in 52.1 min
-2026-12-01 07:01:05 llvm-project plain threads: start
-2026-12-01 07:41:02 llvm-project plain threads: done in 39.9 min
-2026-12-01 07:42:25 llvm-project bloom: commit-graph state set in 83 s
-2026-12-01 07:42:25 llvm-project bloom depth: start
-2026-12-01 08:06:47 llvm-project bloom depth: done in 24.4 min
-2026-12-01 08:06:47 llvm-project bloom threads: start
-2026-12-01 08:24:31 llvm-project bloom threads: done in 17.7 min
-2026-12-01 08:24:31 linux: not in repos.json, skipped (run bench.setup_eval_repos)
-2026-12-01 08:32:46 linux none: commit-graph state set in 0 s
-2026-12-01 08:32:46 linux none depth: start
-2026-12-01 08:50:21 linux none depth: done in 17.6 min
-2026-12-01 08:50:21 linux none threads: start
-2026-12-01 09:03:20 linux none threads: done in 13.0 min
-2026-12-01 09:03:20 linux none grid: start
-2026-12-01 09:18:39 linux none grid: done in 15.3 min
-2026-12-01 09:19:05 linux plain: commit-graph state set in 26 s
-2026-12-01 09:19:05 linux plain depth: start
-2026-12-01 09:31:18 linux plain depth: done in 12.2 min
-2026-12-01 09:31:18 linux plain threads: start
-2026-12-01 09:40:36 linux plain threads: done in 9.3 min
-2026-12-01 09:43:32 linux bloom: commit-graph state set in 176 s
-2026-12-01 09:43:32 linux bloom depth: start
-2026-12-01 09:49:51 linux bloom depth: done in 6.3 min
-2026-12-01 09:49:51 linux bloom threads: start
-2026-12-01 09:54:39 linux bloom threads: done in 4.8 min
+2026-12-01 16:51:14 sqlite none: commit-graph state set in 0 s
+2026-12-01 16:51:14 sqlite none depth: start
+2026-12-01 16:55:34 sqlite none depth: done in 4.3 min
+2026-12-01 16:55:34 sqlite none threads: start
+2026-12-01 16:58:51 sqlite none threads: done in 3.3 min
+2026-12-01 16:58:51 sqlite plain: commit-graph state set in 0 s
+2026-12-01 16:58:51 sqlite plain depth: start
+2026-12-01 17:02:17 sqlite plain depth: done in 3.4 min
+2026-12-01 17:02:17 sqlite plain threads: start
+2026-12-01 17:04:56 sqlite plain threads: done in 2.7 min
+2026-12-01 17:04:57 sqlite bloom: commit-graph state set in 1 s
+2026-12-01 17:04:57 sqlite bloom depth: start
+2026-12-01 17:07:01 sqlite bloom depth: done in 2.1 min
+2026-12-01 17:07:01 sqlite bloom threads: start
+2026-12-01 17:08:35 sqlite bloom threads: done in 1.6 min
+2026-12-01 17:08:35 sqlite bloom grid: start
+2026-12-01 17:12:27 sqlite bloom grid: done in 3.9 min
+2026-12-01 17:12:27 linux none: commit-graph state set in 0 s
+2026-12-01 17:12:27 linux none depth: start
+2026-12-01 17:21:06 linux none depth: done in 8.7 min
+2026-12-01 17:21:06 linux none threads: start
+2026-12-01 17:27:12 linux none threads: done in 6.1 min
+2026-12-01 17:27:12 linux none grid: start
+2026-12-01 17:35:23 linux none grid: done in 8.2 min
+2026-12-01 17:35:37 linux plain: commit-graph state set in 14 s
+2026-12-01 17:35:37 linux plain depth: start
+2026-12-01 17:41:30 linux plain depth: done in 5.9 min
+2026-12-01 17:41:30 linux plain threads: start
+2026-12-01 17:45:51 linux plain threads: done in 4.3 min
+2026-12-01 17:47:19 linux bloom: commit-graph state set in 88 s
+2026-12-01 17:47:19 linux bloom depth: start
+2026-12-01 17:50:22 linux bloom depth: done in 3.1 min
+2026-12-01 17:50:22 linux bloom threads: start
+2026-12-01 17:52:45 linux bloom threads: done in 2.4 min
+2026-12-01 18:04:53 llvm-project none: commit-graph state set in 0 s
+2026-12-01 18:04:53 llvm-project none depth: start
+2026-12-01 18:44:45 llvm-project none depth: done in 39.9 min
+2026-12-01 18:44:45 llvm-project none threads: start
+2026-12-01 19:14:20 llvm-project none threads: done in 29.6 min
+2026-12-01 19:14:24 llvm-project plain: commit-graph state set in 4 s
+2026-12-01 19:14:24 llvm-project plain depth: start
+2026-12-01 19:40:29 llvm-project plain depth: done in 26.1 min
+2026-12-01 19:40:29 llvm-project plain threads: start
+2026-12-01 20:00:23 llvm-project plain threads: done in 19.9 min
+2026-12-01 20:01:04 llvm-project bloom: commit-graph state set in 41 s
+2026-12-01 20:01:04 llvm-project bloom depth: start
+2026-12-01 20:14:12 llvm-project bloom depth: done in 13.1 min
+2026-12-01 20:14:12 llvm-project bloom threads: start
+2026-12-01 20:23:37 llvm-project bloom threads: done in 9.4 min
+2026-12-02 00:41:47 llvm-project bloom: commit-graph state set in 45 s
+2026-12-02 00:41:47 llvm-project bloom grid: start
+2026-12-02 01:07:23 llvm-project bloom grid: done in 25.6 min
+2026-12-02 01:09:17 linux bloom: commit-graph state set in 101 s
+2026-12-02 01:09:17 linux bloom grid: start
+2026-12-02 01:14:34 linux bloom grid: done in 5.3 min
+2026-12-02 01:32:49 sqlite none: commit-graph state set in 0 s
+2026-12-02 01:32:49 sqlite none workers: start
+2026-12-02 01:36:46 sqlite none workers: done in 4.0 min
+2026-12-02 01:36:47 sqlite plain: commit-graph state set in 0 s
+2026-12-02 01:36:47 sqlite plain workers: start
+2026-12-02 01:40:01 sqlite plain workers: done in 3.2 min
+2026-12-02 01:40:02 sqlite bloom: commit-graph state set in 1 s
+2026-12-02 01:40:02 sqlite bloom workers: start
+2026-12-02 01:41:55 sqlite bloom workers: done in 1.9 min
+2026-12-02 01:41:55 llvm-project none: commit-graph state set in 0 s
+2026-12-02 01:41:55 llvm-project none workers: start
+2026-12-02 02:17:48 llvm-project none workers: done in 35.9 min
+2026-12-02 02:17:52 llvm-project plain: commit-graph state set in 4 s
+2026-12-02 02:17:52 llvm-project plain workers: start
+2026-12-02 02:41:58 llvm-project plain workers: done in 24.1 min
+2026-12-02 02:42:39 llvm-project bloom: commit-graph state set in 41 s
+2026-12-02 02:42:39 llvm-project bloom workers: start
+2026-12-02 02:54:00 llvm-project bloom workers: done in 11.4 min
+2026-12-02 02:54:00 linux none: commit-graph state set in 0 s
+2026-12-02 02:54:00 linux none workers: start
+2026-12-02 03:01:29 linux none workers: done in 7.5 min
+2026-12-02 03:01:42 linux plain: commit-graph state set in 13 s
+2026-12-02 03:01:42 linux plain workers: start
+2026-12-02 03:07:04 linux plain workers: done in 5.4 min
+2026-12-02 03:08:31 linux bloom: commit-graph state set in 87 s
+2026-12-02 03:08:31 linux bloom workers: start
+2026-12-02 03:11:28 linux bloom workers: done in 3.0 min
+2026-12-02 09:39:39 sqlite none: commit-graph state set in 0 s
+2026-12-02 09:39:39 sqlite none workers: start
+2026-12-02 09:40:39 sqlite none: commit-graph state set in 0 s
+2026-12-02 09:40:39 sqlite none workers: start
+2026-12-02 09:44:35 sqlite none workers: done in 3.9 min
+2026-12-02 09:44:36 sqlite plain: commit-graph state set in 0 s
+2026-12-02 09:44:36 sqlite plain workers: start
+2026-12-02 09:47:49 sqlite plain workers: done in 3.2 min
+2026-12-02 09:47:50 sqlite bloom: commit-graph state set in 1 s
+2026-12-02 09:47:50 sqlite bloom workers: start
+2026-12-02 09:49:45 sqlite bloom workers: done in 1.9 min
+2026-12-02 09:49:45 llvm-project none: commit-graph state set in 0 s
+2026-12-02 09:49:45 llvm-project none workers: start
+2026-12-02 10:25:45 llvm-project none workers: done in 36.0 min
+2026-12-02 10:25:49 llvm-project plain: commit-graph state set in 4 s
+2026-12-02 10:25:49 llvm-project plain workers: start
+2026-12-02 10:50:36 llvm-project plain workers: done in 24.8 min
+2026-12-02 10:51:19 llvm-project bloom: commit-graph state set in 43 s
+2026-12-02 10:51:19 llvm-project bloom workers: start
+2026-12-02 11:02:35 llvm-project bloom workers: done in 11.3 min
+2026-12-02 11:02:35 linux none: commit-graph state set in 0 s
+2026-12-02 11:02:35 linux none workers: start
+2026-12-02 11:10:12 linux none workers: done in 7.6 min
+2026-12-02 11:10:26 linux plain: commit-graph state set in 14 s
+2026-12-02 11:10:26 linux plain workers: start
+2026-12-02 11:15:57 linux plain workers: done in 5.5 min
+2026-12-02 11:17:28 linux bloom: commit-graph state set in 91 s
+2026-12-02 11:17:28 linux bloom workers: start
+2026-12-02 11:20:26 linux bloom workers: done in 3.0 min

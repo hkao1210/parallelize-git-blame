@@ -1,0 +1,50 @@
+2026-12-01 03:17:44 sqlite none: commit-graph state set in 0 s
+2026-12-01 03:17:44 sqlite none depth: start
+2026-12-01 03:26:49 sqlite none depth: done in 9.1 min
+2026-12-01 03:26:49 sqlite none threads: start
+2026-12-01 03:33:38 sqlite none threads: done in 6.8 min
+2026-12-01 03:33:38 sqlite plain: commit-graph state set in 0 s
+2026-12-01 03:33:38 sqlite plain depth: start
+2026-12-01 03:40:55 sqlite plain depth: done in 7.3 min
+2026-12-01 03:40:55 sqlite plain threads: start
+2026-12-01 03:46:30 sqlite plain threads: done in 5.6 min
+2026-12-01 03:46:32 sqlite bloom: commit-graph state set in 2 s
+2026-12-01 03:46:32 sqlite bloom depth: start
+2026-12-01 03:50:58 sqlite bloom depth: done in 4.4 min
+2026-12-01 03:50:58 sqlite bloom threads: start
+2026-12-01 03:54:21 sqlite bloom threads: done in 3.4 min
+2026-12-01 03:54:21 sqlite bloom grid: start
+2026-12-01 04:02:44 sqlite bloom grid: done in 8.4 min
+2026-12-01 04:02:44 llvm-project none: commit-graph state set in 0 s
+2026-12-01 04:02:44 llvm-project none depth: start
+2026-12-01 05:13:34 llvm-project none depth: done in 70.8 min
+2026-12-01 05:13:34 llvm-project none threads: start
+2026-12-01 06:08:52 llvm-project none threads: done in 55.3 min
+2026-12-01 06:09:00 llvm-project plain: commit-graph state set in 8 s
+2026-12-01 06:09:00 llvm-project plain depth: start
+2026-12-01 07:01:05 llvm-project plain depth: done in 52.1 min
+2026-12-01 07:01:05 llvm-project plain threads: start
+2026-12-01 07:41:02 llvm-project plain threads: done in 39.9 min
+2026-12-01 07:42:25 llvm-project bloom: commit-graph state set in 83 s
+2026-12-01 07:42:25 llvm-project bloom depth: start
+2026-12-01 08:06:47 llvm-project bloom depth: done in 24.4 min
+2026-12-01 08:06:47 llvm-project bloom threads: start
+2026-12-01 08:24:31 llvm-project bloom threads: done in 17.7 min
+2026-12-01 08:24:31 linux: not in repos.json, skipped (run bench.setup_eval_repos)
+2026-12-01 08:32:46 linux none: commit-graph state set in 0 s
+2026-12-01 08:32:46 linux none depth: start
+2026-12-01 08:50:21 linux none depth: done in 17.6 min
+2026-12-01 08:50:21 linux none threads: start
+2026-12-01 09:03:20 linux none threads: done in 13.0 min
+2026-12-01 09:03:20 linux none grid: start
+2026-12-01 09:18:39 linux none grid: done in 15.3 min
+2026-12-01 09:19:05 linux plain: commit-graph state set in 26 s
+2026-12-01 09:19:05 linux plain depth: start
+2026-12-01 09:31:18 linux plain depth: done in 12.2 min
+2026-12-01 09:31:18 linux plain threads: start
+2026-12-01 09:40:36 linux plain threads: done in 9.3 min
+2026-12-01 09:43:32 linux bloom: commit-graph state set in 176 s
+2026-12-01 09:43:32 linux bloom depth: start
+2026-12-01 09:49:51 linux bloom depth: done in 6.3 min
+2026-12-01 09:49:51 linux bloom threads: start
+2026-12-01 09:54:39 linux bloom threads: done in 4.8 min

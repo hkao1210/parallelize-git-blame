@@ -1,0 +1,90 @@
+2026-12-02 00:41:03 on AC: starting python3 -m bench.run_eval --repos llvm-project --states bloom --phases grid
+2026-12-02 00:41:47 llvm-project bloom: commit-graph state set in 45 s
+2026-12-02 00:41:47 llvm-project bloom grid: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median     478.5 ms   1.00x  rss   602.0 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=1            median     478.8 ms   1.00x  rss   601.6 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=2 depth=8    median     502.9 ms   0.95x  rss   653.3 MB (1.09x) depth 8 hit 700 waited 3288 missed 0 dead 9
+llvm-project:clang/docs/ReleaseNotes.md  threads=2 depth=16   median     469.0 ms   1.02x  rss   653.3 MB (1.09x) depth 16 hit 1669 waited 2325 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=2 depth=64   median     433.1 ms   1.10x  rss   654.1 MB (1.09x) depth 64 hit 3924 waited 70 missed 0 dead 65
+llvm-project:clang/docs/ReleaseNotes.md  threads=2 depth=256  median     441.8 ms   1.08x  rss   657.2 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=2 depth=1024 median     443.7 ms   1.08x  rss   664.9 MB (1.10x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=8    median     495.0 ms   0.97x  rss   652.8 MB (1.08x) depth 8 hit 690 waited 3210 missed 0 dead 9
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=16   median     472.5 ms   1.01x  rss   653.3 MB (1.09x) depth 16 hit 1624 waited 2370 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=64   median     429.9 ms   1.11x  rss   654.0 MB (1.09x) depth 64 hit 3930 waited 64 missed 0 dead 65
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=256  median     430.7 ms   1.11x  rss   657.4 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1024 median     438.3 ms   1.09x  rss   663.7 MB (1.10x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=8 depth=8    median     506.7 ms   0.94x  rss   653.2 MB (1.09x) depth 8 hit 691 waited 3209 missed 0 dead 9
+llvm-project:clang/docs/ReleaseNotes.md  threads=8 depth=16   median     480.7 ms   1.00x  rss   653.3 MB (1.09x) depth 16 hit 1628 waited 2366 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=8 depth=64   median     429.3 ms   1.11x  rss   654.3 MB (1.09x) depth 64 hit 3928 waited 66 missed 0 dead 65
+llvm-project:clang/docs/ReleaseNotes.md  threads=8 depth=256  median     435.1 ms   1.10x  rss   657.3 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=8 depth=1024 median     430.2 ms   1.11x  rss   663.6 MB (1.10x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:llvm/lib/Transforms/Vectori stock                median    4081.4 ms   1.00x  rss   888.2 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=1            median    4043.0 ms   1.01x  rss   890.5 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=2 depth=8    median    3876.0 ms   1.05x  rss   995.3 MB (1.12x) depth 8 hit 264 waited 2786 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=2 depth=16   median    3736.2 ms   1.09x  rss  1004.0 MB (1.13x) depth 16 hit 425 waited 2625 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=2 depth=64   median    3100.7 ms   1.32x  rss  1018.9 MB (1.15x) depth 64 hit 1374 waited 1676 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=2 depth=256  median    2629.1 ms   1.55x  rss  1053.1 MB (1.19x) depth 256 hit 2927 waited 123 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=2 depth=1024 median    2549.8 ms   1.60x  rss  1111.2 MB (1.25x) depth 1024 hit 3016 waited 34 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=8    median    3911.3 ms   1.04x  rss   996.7 MB (1.12x) depth 8 hit 298 waited 2751 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=16   median    3630.4 ms   1.12x  rss  1006.0 MB (1.13x) depth 16 hit 460 waited 2590 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=64   median    2987.1 ms   1.37x  rss  1027.5 MB (1.16x) depth 64 hit 1501 waited 1549 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=256  median    2550.6 ms   1.60x  rss  1063.6 MB (1.20x) depth 256 hit 3010 waited 40 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1024 median    2513.8 ms   1.62x  rss  1127.4 MB (1.27x) depth 1024 hit 3050 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8 depth=8    median    3903.1 ms   1.05x  rss   999.4 MB (1.13x) depth 8 hit 292 waited 2757 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8 depth=16   median    3699.7 ms   1.10x  rss  1009.5 MB (1.14x) depth 16 hit 464 waited 2586 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8 depth=64   median    2962.8 ms   1.38x  rss  1030.2 MB (1.16x) depth 64 hit 1473 waited 1577 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8 depth=256  median    2528.5 ms   1.61x  rss  1073.6 MB (1.21x) depth 256 hit 3008 waited 42 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=8 depth=1024 median    2516.1 ms   1.62x  rss  1146.8 MB (1.29x) depth 1024 hit 3050 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en stock                median     370.1 ms   1.00x  rss   467.8 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=1            median     343.0 ms   1.08x  rss   467.7 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=2 depth=8    median     378.2 ms   0.98x  rss   521.4 MB (1.11x) depth 8 hit 178 waited 726 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=2 depth=16   median     366.3 ms   1.01x  rss   521.7 MB (1.12x) depth 16 hit 434 waited 479 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=2 depth=64   median     349.7 ms   1.06x  rss   522.1 MB (1.12x) depth 64 hit 894 waited 19 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=2 depth=256  median     349.6 ms   1.06x  rss   522.9 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=2 depth=1024 median     362.9 ms   1.02x  rss   525.5 MB (1.12x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=8    median     381.1 ms   0.97x  rss   521.3 MB (1.11x) depth 8 hit 176 waited 736 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=16   median     370.0 ms   1.00x  rss   521.4 MB (1.11x) depth 16 hit 437 waited 476 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=64   median     356.7 ms   1.04x  rss   522.1 MB (1.12x) depth 64 hit 886 waited 27 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=256  median     359.8 ms   1.03x  rss   522.9 MB (1.12x) depth 256 hit 907 waited 1 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1024 median     357.2 ms   1.04x  rss   525.7 MB (1.12x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8 depth=8    median     370.4 ms   1.00x  rss   521.2 MB (1.11x) depth 8 hit 164 waited 740 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8 depth=16   median     367.3 ms   1.01x  rss   521.6 MB (1.12x) depth 16 hit 430 waited 478 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8 depth=64   median     354.2 ms   1.04x  rss   522.1 MB (1.12x) depth 64 hit 890 waited 23 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8 depth=256  median     351.4 ms   1.05x  rss   522.9 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=8 depth=1024 median     360.4 ms   1.03x  rss   525.6 MB (1.12x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   20004.2 ms   1.00x  rss  1111.5 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=1            median   19888.6 ms   1.01x  rss  1130.7 MB (1.02x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2 depth=8    median   18320.8 ms   1.09x  rss  1227.8 MB (1.10x) depth 8 hit 1470 waited 8635 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2 depth=16   median   16735.6 ms   1.20x  rss  1249.2 MB (1.12x) depth 16 hit 2282 waited 7828 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2 depth=64   median   13470.2 ms   1.49x  rss  1274.3 MB (1.15x) depth 64 hit 4909 waited 5202 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2 depth=256  median   10891.8 ms   1.84x  rss  1341.0 MB (1.21x) depth 256 hit 8945 waited 1166 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=2 depth=1024 median   10323.4 ms   1.94x  rss  1534.2 MB (1.38x) depth 1024 hit 9797 waited 314 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=8    median   17878.2 ms   1.12x  rss  1240.8 MB (1.12x) depth 8 hit 1683 waited 8422 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=16   median   16784.8 ms   1.19x  rss  1220.9 MB (1.10x) depth 16 hit 2639 waited 7460 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=64   median   12672.1 ms   1.58x  rss  1279.9 MB (1.15x) depth 64 hit 5761 waited 4350 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=256  median   10388.5 ms   1.93x  rss  1378.2 MB (1.24x) depth 256 hit 9696 waited 415 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1024 median    9979.1 ms   2.00x  rss  1541.9 MB (1.39x) depth 1024 hit 10085 waited 26 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8 depth=8    median   17778.1 ms   1.13x  rss  1249.5 MB (1.12x) depth 8 hit 1701 waited 8407 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8 depth=16   median   16715.7 ms   1.20x  rss  1254.8 MB (1.13x) depth 16 hit 2671 waited 7435 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8 depth=64   median   12541.8 ms   1.60x  rss  1289.0 MB (1.16x) depth 64 hit 5777 waited 4334 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8 depth=256  median   10238.7 ms   1.95x  rss  1360.1 MB (1.22x) depth 256 hit 9716 waited 395 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=8 depth=1024 median   10215.6 ms   1.96x  rss  1551.8 MB (1.40x) depth 1024 hit 10088 waited 23 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e stock                median     337.5 ms   1.00x  rss   443.5 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=1            median     317.8 ms   1.06x  rss   443.3 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=2 depth=8    median     347.5 ms   0.97x  rss   502.1 MB (1.13x) depth 8 hit 115 waited 570 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=2 depth=16   median     341.8 ms   0.99x  rss   502.4 MB (1.13x) depth 16 hit 284 waited 403 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=2 depth=64   median     332.9 ms   1.01x  rss   502.3 MB (1.13x) depth 64 hit 676 waited 11 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=2 depth=256  median     333.6 ms   1.01x  rss   503.2 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=2 depth=1024 median     332.6 ms   1.01x  rss   505.1 MB (1.14x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=8    median     350.1 ms   0.96x  rss   502.2 MB (1.13x) depth 8 hit 111 waited 574 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=16   median     342.3 ms   0.99x  rss   502.2 MB (1.13x) depth 16 hit 275 waited 412 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=64   median     330.2 ms   1.02x  rss   502.4 MB (1.13x) depth 64 hit 674 waited 13 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=256  median     331.4 ms   1.02x  rss   503.0 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1024 median     330.7 ms   1.02x  rss   505.2 MB (1.14x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8 depth=8    median     352.0 ms   0.96x  rss   502.2 MB (1.13x) depth 8 hit 111 waited 570 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8 depth=16   median     343.6 ms   0.98x  rss   502.5 MB (1.13x) depth 16 hit 271 waited 413 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8 depth=64   median     331.1 ms   1.02x  rss   502.3 MB (1.13x) depth 64 hit 674 waited 13 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8 depth=256  median     330.3 ms   1.02x  rss   503.0 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=8 depth=1024 median     336.9 ms   1.00x  rss   505.5 MB (1.14x) depth 1024 hit 687 waited 0 missed 0 dead 0
+2026-12-02 01:07:23 llvm-project bloom grid: done in 25.6 min
+2026-12-02 01:07:35 finished with exit 0

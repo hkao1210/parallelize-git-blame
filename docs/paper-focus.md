@@ -79,9 +79,13 @@ depth differs between repositories and is what the evaluation must show.
 4. Correctness evidence: byte-for-byte sweeps, Git's own blame test suite
    forced multithreaded, and ASan/TSan builds.
 
-Stretch contribution: a depth policy that adapts instead of using fixed
-constants, for example a budget counted in queued diffs rather than commits,
-or one that shrinks when the dead-branch rate rises.
+Adaptive depth is future work (decided 2026-12-01, for page budget). The
+paper keeps the fixed rule (256 with Bloom filters, 16 without) and reports
+its cost as a finding: without Bloom filters the best depth beats the default
+by up to 0.19 on hot files, while single merge-heavy files (Linux
+`bpf_verifier.h`) need the shallow depth. The conclusion sketches the policy:
+grow while the walk waits for diffs, shrink while expanded branches die, or
+count the budget in queued diffs. Its counters already exist in the patch.
 
 ## Not claimed
 
@@ -89,7 +93,7 @@ or one that shrinks when the dead-branch rate rises.
   and thread-safe object access; see [novelty-review.md](novelty-review.md).
   Novelty rests on the lookahead design and the depth analysis, and should be
   phrased that way.
-- **Not a general large speedup.** Gains are modest (about 1.2–2× where they
+- **Not a general large speedup.** Gains are modest (1.3–1.8× on average for hot files with Bloom filters, up to 2.4× on one file, where they
   happen) and bounded by the serial main thread. Say so plainly.
 - **Not about thread scaling.** No claim about many-core machines without
   measuring on one.

@@ -1,0 +1,95 @@
+% Overview of Pblame (Section 3). TikZ, one column wide, text at 8 pt.
+\begin{figure}[t]
+  \centering
+  \footnotesize
+  \begin{tikzpicture}[
+      x=1cm, y=1cm, >={Stealth[length=4pt]},
+      commit/.style={circle, draw, minimum size=8pt, inner sep=0pt, line width=0.6pt},
+      done/.style={commit, draw=black!40, fill=black!15},
+      skip/.style={commit, fill=white},
+      change/.style={commit, fill=black},
+      found/.style={commit, dashed, fill=white},
+      dead/.style={commit, draw=black!40, fill=white},
+      box/.style={draw, rounded corners=2pt, line width=0.6pt, align=center, inner sep=2pt},
+      job/.style={draw, fill=black!10, minimum width=0.55cm, minimum height=0.3cm, inner sep=0pt},
+      note/.style={align=center, inner sep=1pt},
+    ]
+    % Lookahead window (behind the commits).
+    \fill[black!7, rounded corners=3pt] (1.75, 2.72) rectangle (5.93, 3.28);
+    \node[note] at (4.2, 3.47) {lookahead (main thread, $\le D$ commits)};
+
+    % Commit history, newest first (left).
+    \draw[black!50, line width=0.6pt] (0.6, 3.0) -- (7.08, 3.0);
+    \node[done]   (c0) at (0.60, 3.0) {};
+    \node[change, fill=black!55] (c1) at (1.32, 3.0) {};
+    \node[skip]   (c2) at (2.04, 3.0) {};
+    \node[change] (c3) at (2.76, 3.0) {};
+    \node[skip]   (c4) at (3.48, 3.0) {};
+    \node[skip]   (c5) at (4.20, 3.0) {};
+    \node[skip]   (c6) at (4.92, 3.0) {};
+    \node[change] (c7) at (5.64, 3.0) {};
+    \node[found]  (c8) at (6.36, 3.0) {};
+    \node[found]  (c9) at (7.08, 3.0) {};
+    \node[note, above=2pt of c1] {main loop};
+    \node[note] at (7.12, 3.47) {frontier};
+
+    % Side branch of the merge M (c3), as in the example of Section 3.2:
+    % S3 changed the file and receives lines; S2 and S1 receive none.
+    \node[note, anchor=north east, inner sep=0.5pt] at (c3.south west) {$M$};
+    \draw[black!50, line width=0.6pt] (c3) -- (3.08, 2.42) -- (3.35, 2.42);
+    \draw[black!40, line width=0.6pt] (3.35, 2.42) -- (4.75, 2.42);
+    \node[change] (s3) at (3.35, 2.42) {};
+    \node[note, anchor=north west, inner sep=0.5pt] at (s3.south east) {$S_3$};
+    \foreach \x/\n/\l in {4.00/s2/S_2, 4.65/s1/S_1} {
+      \node[dead] (\n) at (\x, 2.42) {};
+      \draw[black!40, line width=0.6pt] (\n.north west) -- (\n.south east)
+                                        (\n.north east) -- (\n.south west);
+      \node[note, anchor=north, text=black!60] at (\n.south) {$\l$};
+    }
+    \node[note, text=black!60, anchor=west] at (4.80, 2.42) {dead};
+
+    % Job queue.
+    \node[box, minimum width=4.0cm, minimum height=0.5cm] (queue) at (4.2, 1.35) {};
+    \node[note, anchor=west] at (queue.east) {job queue};
+    \node[job] (j1) at (2.76, 1.35) {};
+    \node[job] (j2) at (3.40, 1.35) {};
+    \node[job] (j3) at (5.64, 1.35) {};
+    \draw[->] (c3) -- node[note, left, pos=0.55] {diff} (j1);
+    \draw[->] (s3) -- node[note, right, pos=0.5] {diff} (j2);
+    \draw[->] (c7) -- node[note, right, pos=0.45] {diff} (j3);
+
+    % Workers.
+    \foreach \i/\x in {1/2.30, 2/3.60, 3/4.90, 4/6.20} {
+      \node[box, minimum width=1.1cm] (w\i) at (\x, 0.25) {worker\\[-2pt]xdiff};
+      \draw[->] (\x, 1.10) -- (w\i.north);
+      \draw (w\i.south) -- (\x, -0.42);
+    }
+
+    % Finished diffs, kept in memory until the main loop needs them.
+    \node[box, fill=black!10, minimum width=1.0cm] (store) at (1.00, 0.25)
+      {finished\\[-2pt]diffs};
+    \draw[->] (6.20, -0.42) -- (1.00, -0.42) -- (store.south);
+    \node[note, anchor=north] at (4.25, -0.44) {store results in memory};
+
+    % In-order replay back to the main loop.
+    \draw[->, line width=0.8pt] (store.north -| c1) -- (c1.south);
+    \node[note, anchor=east] at (1.25, 1.55) {look up,\\[-2pt]replay\\[-2pt]in order};
+  \end{tikzpicture}
+  \Description{Diagram of a commit history drawn left to right, newest first. A shaded window marks the commits the lookahead has expanded ahead of the main loop. Commits that change the file send diff jobs down into a job queue; four worker boxes below run xdiff and store results in a box of finished diffs, from which an arrow leads back up to the main loop. A side branch hangs off a merge commit M: its newest commit changes the file and sends a diff job to the queue, and its two older commits are crossed out as dead.}
+  \caption{\sys{} on one file. The main loop walks commits newest first (left
+    to right); light grey commits are done and the dark grey one is the
+    current step. At the start of each step, the lookahead runs on the same
+    main thread, ahead of the main loop in the same order, and expands up to
+    $D$ commits. Only commits that change the file (black) queue a diff; the
+    others (white) pass every line to their parent without one. $M$ is the merge
+    of the example in \S\ref{sec:design-budget}: on its side branch only
+    $S_3$ changed the file, and it receives the lines it wrote; $S_2$ and
+    $S_1$ receive none. The lookahead expanded them before knowing this, and
+    once they are known to be dead (crossed) their slots are given back; had
+    they changed the file, their queued diffs would be wasted. Dashed commits are found but not yet
+    expanded. Workers store each finished diff in memory. When the main loop
+    reaches a commit, it looks up the finished diff and replays its changed
+    regions in the order xdiff would have produced them, or diffs inline if
+    no job exists.}
+  \label{fig:overview}
+\end{figure}

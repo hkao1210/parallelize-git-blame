@@ -16,25 +16,7 @@
   doi       = {10.1145/209936.209958},
 }
 
-@article{dagum1998openmp,
-  author    = {Leonardo Dagum and Ramesh Menon},
-  title     = {{OpenMP}: An Industry Standard {API} for Shared-Memory Programming},
-  journal   = {IEEE Computational Science and Engineering},
-  volume    = {5},
-  number    = {1},
-  pages     = {46--55},
-  year      = {1998},
-  doi       = {10.1109/99.660313},
-}
 
-@book{herlihy2020art,
-  author    = {Maurice Herlihy and Nir Shavit and Victor Luchangco and Michael Spear},
-  title     = {The Art of Multiprocessor Programming},
-  edition   = {2nd},
-  publisher = {Morgan Kaufmann},
-  address   = {Cambridge, MA, USA},
-  year      = {2020},
-}
 
 % ---- Pblame references. Verify each against DBLP / the original source before submission. ----
 
@@ -51,9 +33,10 @@
   title     = {An {O(ND)} Difference Algorithm and Its Variations},
   journal   = {Algorithmica},
   volume    = {1},
-  number    = {1--4},
+  number    = {2},
   pages     = {251--266},
   year      = {1986},
+  doi          = {10.1007/BF01840446},
 }
 
 @inproceedings{amdahl1967validity,
@@ -63,6 +46,9 @@
   booktitle = {Proceedings of the AFIPS Spring Joint Computer Conference},
   pages     = {483--485},
   year      = {1967},
+  publisher    = {ACM},
+  doi          = {10.1145/1465482.1465560},
+  address      = {New York, NY, USA},
 }
 
 @article{bloom1970space,
@@ -73,6 +59,7 @@
   number    = {7},
   pages     = {422--426},
   year      = {1970},
+  doi          = {10.1145/362686.362692},
 }
 
 @inproceedings{steffan1998potential,
@@ -82,6 +69,10 @@
   booktitle = {Proceedings of the Fourth International Symposium on
                High-Performance Computer Architecture (HPCA)},
   year      = {1998},
+  pages        = {2--13},
+  publisher    = {IEEE},
+  doi          = {10.1109/HPCA.1998.650541},
+  address      = {Piscataway, NJ, USA},
 }
 
 @inproceedings{gote2019git2net,
@@ -91,6 +82,10 @@
   booktitle = {Proceedings of the 16th International Conference on Mining Software
                Repositories (MSR)},
   year      = {2019},
+  pages        = {433--444},
+  publisher    = {IEEE},
+  doi          = {10.1109/MSR.2019.00070},
+  address      = {Piscataway, NJ, USA},
 }
 
 @misc{tavares2019proposal,
@@ -98,7 +93,7 @@
   title        = {Improving Parallelism on {Git}},
   howpublished = {Capstone project proposal, University of S\~{a}o Paulo},
   year         = {2019},
-  note         = {\url{https://matheustavares.dev/assets/tavares-capstone-project-proposal.pdf}},
+  note         = {\url{https://matheustavares.dev/assets/tavares-capstone-project-proposal.pdf}, accessed 2026-12-02},
 }
 
 @misc{stolee2022history,
@@ -106,5 +101,198 @@
   title        = {Git's Database Internals {III}: File History Queries},
   howpublished = {The GitHub Blog},
   year         = {2022},
-  note         = {\url{https://github.blog/open-source/git/gits-database-internals-iii-file-history-queries/}},
+  note         = {\url{https://github.blog/open-source/git/gits-database-internals-iii-file-history-queries/}, accessed 2026-12-02},
+}
+
+@misc{stackoverflow2022survey,
+  author       = {{Stack Overflow}},
+  title        = {2022 Developer Survey},
+  howpublished = {\url{https://survey.stackoverflow.co/2022/}},
+  year         = {2022},
+  note         = {The most recent edition that asks about version control; accessed 2026-12-02},
+}
+
+@misc{kastrup2014blame,
+  author       = {David Kastrup},
+  title        = {blame: Large-Scale Performance Rewrite},
+  howpublished = {Git commit 7e6ac6e4391c},
+  year         = {2014},
+  note         = {\url{https://github.com/git/git/commit/7e6ac6e4391caa0fc379cb699013d503380e4214}, accessed 2026-12-02},
+}
+
+@misc{fastannotate,
+  author       = {{The Mercurial Project}},
+  title        = {fastannotate: Yet Another Version of Annotate Command},
+  howpublished = {Mercurial extension},
+  year         = {2018},
+  note         = {\url{https://repo.mercurial-scm.org/hg/file/tip/hgext/fastannotate}, accessed 2026-12-02},
+}
+
+@misc{gixblame,
+  author       = {{The gitoxide Project}},
+  title        = {gix-blame},
+  howpublished = {Rust crate},
+  year         = {2026},
+  note         = {Version 0.21.0, \url{https://docs.rs/gix-blame}, accessed 2026-12-02},
+}
+
+@misc{sonar2023filesblame,
+  author       = {{SonarSource}},
+  title        = {git-files-blame},
+  howpublished = {\url{https://github.com/SonarSource/git-files-blame}},
+  year         = {2026},
+  note         = {Version 2.1.0.160, accessed 2026-12-02},
+}
+
+@inproceedings{mutlu2003runahead,
+  author    = {Onur Mutlu and Jared Stark and Chris Wilkerson and Yale N. Patt},
+  title     = {Runahead Execution: An Alternative to Very Large Instruction
+               Windows for Out-of-Order Processors},
+  booktitle = {Proceedings of the Ninth International Symposium on
+               High-Performance Computer Architecture (HPCA)},
+  year      = {2003},
+  pages        = {129--140},
+  publisher    = {IEEE},
+  doi          = {10.1109/HPCA.2003.1183532},
+  address      = {Piscataway, NJ, USA},
+}
+
+@inproceedings{collins2001speculative,
+  author    = {Jamison D. Collins and Hong Wang and Dean M. Tullsen and
+               Christopher Hughes and Yong-Fong Lee and Dan Lavery and John P. Shen},
+  title     = {Speculative Precomputation: Long-Range Prefetching of Delinquent Loads},
+  booktitle = {Proceedings of the 28th Annual International Symposium on
+               Computer Architecture (ISCA)},
+  year      = {2001},
+  pages        = {14--25},
+  publisher    = {ACM},
+  doi          = {10.1145/379240.379248},
+  address      = {New York, NY, USA},
+}
+
+@inproceedings{ottoni2005dswp,
+  author    = {Guilherme Ottoni and Ram Rangan and Adam Stoler and David I. August},
+  title     = {Automatic Thread Extraction with Decoupled Software Pipelining},
+  booktitle = {Proceedings of the 38th Annual IEEE/ACM International Symposium on
+               Microarchitecture (MICRO)},
+  year      = {2005},
+  pages        = {105--118},
+  publisher    = {IEEE},
+  doi          = {10.1109/MICRO.2005.13},
+  address      = {Piscataway, NJ, USA},
+}
+
+@misc{gitlens,
+  author       = {{GitKraken}},
+  title        = {{GitLens}: Git Supercharged for {Visual Studio Code}},
+  howpublished = {\url{https://github.com/gitkraken/vscode-gitlens}},
+  year         = {2026},
+  note         = {Version 19.7.0, accessed 2026-12-02},
+}
+
+@misc{zager2014threads,
+  author       = {Stefan Zager},
+  title        = {Make the {Git} Codebase Thread-Safe},
+  howpublished = {Message to the git@vger.kernel.org mailing list},
+  year         = {2014},
+  note         = {\url{https://lore.kernel.org/git/CAHOQ7J_pg6Nqc5TdU9OA81=d+ZG_JpLFQ5-eFLY3uW8CuAQrUQ@mail.gmail.com/}, accessed 2026-12-02},
+}
+
+@inproceedings{etsion2010tasksuperscalar,
+  author    = {Yoav Etsion and Felipe Cabarcas and Alejandro Rico and Alex Ramirez and
+               Rosa M. Badia and Eduard Ayguad{\'e} and Jes{\'u}s Labarta and Mateo Valero},
+  title     = {Task Superscalar: An Out-of-Order Task Pipeline},
+  booktitle = {Proceedings of the 43rd Annual IEEE/ACM International Symposium on
+               Microarchitecture (MICRO)},
+  pages     = {89--100},
+  year      = {2010},
+  publisher    = {IEEE},
+  doi          = {10.1109/MICRO.2010.13},
+  address      = {Piscataway, NJ, USA},
+}
+
+@article{duran2011ompss,
+  author    = {Alejandro Duran and Eduard Ayguad{\'e} and Rosa M. Badia and Jes{\'u}s Labarta and
+               Luis Martinell and Xavier Martorell and Judit Planas},
+  title     = {{OmpSs}: A Proposal for Programming Heterogeneous Multi-Core Architectures},
+  journal   = {Parallel Processing Letters},
+  volume    = {21},
+  number    = {2},
+  pages     = {173--193},
+  year      = {2011},
+  doi          = {10.1142/S0129626411000151},
+}
+
+@article{augonnet2011starpu,
+  author    = {C{\'e}dric Augonnet and Samuel Thibault and Raymond Namyst and
+               Pierre-Andr{\'e} Wacrenier},
+  title     = {{StarPU}: A Unified Platform for Task Scheduling on Heterogeneous
+               Multicore Architectures},
+  journal   = {Concurrency and Computation: Practice and Experience},
+  volume    = {23},
+  number    = {2},
+  pages     = {187--198},
+  year      = {2011},
+  doi          = {10.1002/cpe.1631},
+}
+
+@inproceedings{luk2001preexecution,
+  author    = {Chi-Keung Luk},
+  title     = {Tolerating Memory Latency through Software-Controlled Pre-Execution in
+               Simultaneous Multithreading Processors},
+  booktitle = {Proceedings of the 28th Annual International Symposium on Computer
+               Architecture (ISCA)},
+  pages     = {40--51},
+  year      = {2001},
+  publisher    = {ACM},
+  doi          = {10.1145/379240.379250},
+  address      = {New York, NY, USA},
+}
+
+@inproceedings{zilles2001slices,
+  author    = {Craig Zilles and Gurindar S. Sohi},
+  title     = {Execution-Based Prediction Using Speculative Slices},
+  booktitle = {Proceedings of the 28th Annual International Symposium on Computer
+               Architecture (ISCA)},
+  pages     = {2--13},
+  year      = {2001},
+  publisher    = {ACM},
+  doi          = {10.1145/379240.379246},
+  address      = {New York, NY, USA},
+}
+
+@book{nielsen1993usability,
+  author    = {Jakob Nielsen},
+  title     = {Usability Engineering},
+  publisher = {Academic Press},
+  address   = {Boston},
+  year      = {1993},
+  note      = {Chapter 5, response time limits}
+}
+
+@misc{libgit2,
+  author       = {{The libgit2 Contributors}},
+  title        = {libgit2: A Cross-Platform, Linkable Library Implementation of {Git}},
+  howpublished = {\url{https://libgit2.org}},
+  note         = {Version 1.9.7, blame API \texttt{git\_blame\_file}, accessed 2026-12-02},
+  year         = {2026},
+}
+
+@misc{jgit,
+  author       = {{Eclipse Foundation}},
+  title        = {{JGit}: A Pure {Java} Implementation of {Git}},
+  howpublished = {\url{https://www.eclipse.org/jgit/}},
+  note         = {Version 8.0.0, blame API \texttt{BlameCommand}, accessed 2026-12-02},
+  year         = {2026},
+}
+
+@article{nugroho2020diff,
+  author  = {Yusuf Sulistyo Nugroho and Hideaki Hata and Kenichi Matsumoto},
+  title   = {How Different Are Different Diff Algorithms in {Git}? {Use} {\texttt{--histogram}} for Code Changes},
+  journal = {Empirical Software Engineering},
+  volume  = {25},
+  number  = {1},
+  pages   = {790--823},
+  year    = {2020},
+  doi     = {10.1007/s10664-019-09772-z}
 }

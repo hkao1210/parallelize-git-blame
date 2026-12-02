@@ -1,0 +1,7 @@
+repo,kind,configurations,median_spread,p90_spread,max_spread
+linux,hot,440,0.0325,0.1956,0.714
+linux,random,648,0.0328,0.1084,0.9156
+llvm-project,hot,355,0.0226,0.102,0.7064
+llvm-project,random,648,0.0228,0.0738,0.4996
+sqlite,hot,355,0.0258,0.0586,0.6055
+sqlite,random,648,0.0376,0.1218,1.2871

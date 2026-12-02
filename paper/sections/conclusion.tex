@@ -1,26 +1,36 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper presented \sys, a speculative lookahead that parallelizes
-\texttt{git blame} inside stock Git with byte-identical output. On Linux,
-llvm-project and SQLite, \sys{} blames frequently changed files
-$1.32$--$1.78\times$ faster than stock Git with Bloom filters and 4 threads,
-and up to $2.43\times$ on a single file, while files that rarely change run
-within a few percent of stock Git.
+\sys{} parallelizes \texttt{git blame} as a patch to Git with byte-identical
+output. With Bloom filters and four workers it blames frequently changed files
+of Linux, llvm-project, and SQLite $1.30$--$1.92\times$ faster than stock Git, and up to $2.40\times$ on one
+file, on top of what the filters gain. It pays off
+where diffs dominate a blame, on large files with long edit histories, and
+matters most to a waiting user where blame takes seconds, as on
+\texttt{X86ISelLowering.cpp} (19.5\,s to 10.1\,s). Change frequency alone is
+not enough: \texttt{bpf\_verifier.h} changes often
+but has cheap diffs and slows to $0.86\times$. Rarely changed files cost up
+to 4\% on average and 10\% at worst, so \texttt{--threads} stays opt-in and suits users and interactive tools,
+such as editors, that blame large, actively developed files. A simple rule follows from our results:
+enable it in repositories with Bloom filters for files whose blame takes
+more than about a second; all four such files in our set gained
+$1.6$--$2.4\times$. Shorter blames of frequently changed files can gain as
+much but matter less to a waiting user, and files that rarely change gain
+nothing.
 
-The parameter that decides these results is the lookahead depth, not the
-thread count. Because the budget is counted in commits while the work comes
-in diffs, a lookahead must run tens to hundreds of commits ahead to keep even
-a few diffs in flight; and because faster walks reach queued diffs sooner,
-Bloom filters call for a deeper lookahead, not a shallower one. Beyond two to
-four threads, extra workers add almost nothing at any depth.
+The parameter to choose is the depth. The lookahead must cover the time one
+diff takes, so faster walks need deeper lookaheads, while lookahead steps on
+branches the walk never visits are pure loss. Two workers give most of the
+gain and more than four add little, because the main thread's own work bounds
+the speedup.
 
-The evaluation points to three directions. First, an adaptive depth: a budget
-counted in queued diffs rather than commits, or one that backs off on
-branches that keep dying, would capture the gains a fixed depth leaves
-without Bloom filters while protecting merge-heavy files. Second, the
-per-commit cost of the lookahead's bookkeeping, which is what \sys{} pays on
-files that rarely change. Third, parallelizing the commit walk itself, which
-would raise the serial bound but requires making Git's tree-diff machinery
-thread-safe. Move and copy detection, which needs many independent extra
-diffs, is a natural further target.
+Three directions follow. First, an adaptive depth. The fixed per-state
+default leaves 5--12\% on SQLite and llvm-project without Bloom filters and
+6\% on Linux with a plain commit-graph, yet any deeper lookahead loses on
+Linux without a commit-graph. Measuring at run time how fast the walk moves
+and how long diffs take, and choosing the depth from these, could serve both
+kinds of history, and \sys{} already times its lookahead steps. Second,
+reducing the lookahead's per-step bookkeeping, which is what \sys{} pays on
+rarely changed files. Third, making Git's object store and tree-diff code
+thread-safe, which would let more of the walk leave the main thread, and
+supporting ignored revisions and move and copy detection.
