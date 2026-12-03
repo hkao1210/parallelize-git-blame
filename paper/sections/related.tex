@@ -6,7 +6,8 @@ Threading slow Git commands, blame among them, has been proposed on Git's
 mailing list since at least 2014~\cite{zager2014threads}. Tavares
 Bernardino~\cite{tavares2019proposal} proposed threading \texttt{git blame}
 and making Git's object store safe for concurrent reads; the project went on
-to parallelize \texttt{git grep} and left blame as future work. To our
+to parallelize \texttt{git grep} and left blame as future
+work~\cite{tavares2020grep}. To our
 knowledge, no multithreaded blame has been merged into Git. \sys{} avoids
 the object store question by keeping all object reads on the main thread.
 
@@ -16,7 +17,7 @@ filters~\cite{bloom1970space,stolee2022history} are serial optimizations
 that make each step of a history walk cheaper. \sys{} is complementary: the
 filters make the lookahead's steps cheap, which is what makes deep
 speculation pay off. Git's 2014 rewrite of blame gave each commit its own
-work list and ordered commits in a priority queue by date, which made blame three or more
+work list and ordered commits in a priority queue by date, which often made blame three or more
 times faster on large files with diverse histories~\cite{kastrup2014blame};
 \sys{} keeps that walk and its order. Mercurial's fastannotate
 extension~\cite{fastannotate} caches annotations in a linelog, trading a
@@ -31,7 +32,10 @@ returns what stock Git returns under each of them.
 Repository mining tools such as git2net~\cite{gote2019git2net} run blame on
 many commits and parallelize across independent queries, and SonarSource's
 git-files-blame~\cite{sonar2023filesblame} blames many files in one shared
-walk. When many queries already keep every core busy, parallelism within one
+walk. Its optional multithreading diffs the files a commit changed on
+several threads while the walk stays on one, which helps only when many
+files are blamed: for one file, a commit needs at most one diff per parent.
+When many queries already keep every core busy, parallelism within one
 query adds little. \sys{} targets the other case: a single blame that a
 developer, or an editor annotating the open file, is waiting for.
 
@@ -40,21 +44,27 @@ Thread-level speculation~\cite{steffan1998potential} runs code ahead of
 time in parallel and discards the results that turn out to conflict. \sys{}
 speculates only about \emph{which} work will be needed: the diffs are pure,
 so they never conflict and nothing is rolled back, and a wrong prediction
-costs only wasted work. In that respect \sys{} is closest to helper-thread
-prefetching. Software pre-execution~\cite{luk2001preexecution}, speculative
-slices~\cite{zilles2001slices}, speculative
-precomputation~\cite{collins2001speculative}, and runahead
-execution~\cite{mutlu2003runahead} run a reduced copy of the main thread's
-work ahead of it to prefetch its data; \sys's lookahead is likewise a copy
-of blame's own walk, though it runs on the main thread itself, and what it
-prefetches is diffs rather than cache lines. Decoupled software pipelining~\cite{ottoni2005dswp} splits an irregular
+costs only wasted work. In that respect \sys{} is closest to prefetching by
+pre-execution. Software pre-execution~\cite{luk2001preexecution}, speculative
+slices~\cite{zilles2001slices}, and speculative
+precomputation~\cite{collins2001speculative} use idle hardware threads to
+execute the main thread's upcoming code, or in the latter two a small slice
+of it, ahead of the main thread so that its data are prefetched. Runahead
+execution~\cite{mutlu2003runahead} needs no second thread: while a cache
+miss blocks the processor, it keeps executing further along the program to
+prefetch the data needed later. \sys's lookahead likewise runs ahead on the
+main thread itself, following blame's own walk, but it does so at every
+step rather than only during stalls, and what it prefetches is diffs,
+computed on other cores, rather than cache lines. Decoupled software pipelining~\cite{ottoni2005dswp} splits an irregular
 loop into a pipeline of threads; \sys's lookahead and workers form a
 two-stage pipeline of this kind, with the first stage kept on the main
 thread. How far ahead to look is a known
-question in task-based runtimes: Task Superscalar~\cite{etsion2010tasksuperscalar},
-OmpSs~\cite{duran2011ompss}, and StarPU~\cite{augonnet2011starpu} discover
-tasks ahead of execution within a bounded window. In those systems the
-window bounds tasks or memory, and discovering a task is cheap. In \sys{},
+question in task-based execution. In OmpSs~\cite{duran2011ompss} and
+StarPU~\cite{augonnet2011starpu}, the main thread submits tasks
+asynchronously, ahead of their execution, and Task
+Superscalar~\cite{etsion2010tasksuperscalar} discovers tasks in hardware
+within a window of tens of thousands of in-flight tasks. In those systems,
+discovering a task is cheap. In \sys{},
 each step of discovery costs time on the very thread that bounds the
 speedup, most steps discover no task, and the cost of a step depends on the
 repository; this is what makes the depth hard to choose.
