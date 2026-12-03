@@ -1,7 +1,7 @@
 \section{Design of \sys}
 \label{sec:design}
 
-\sys{} adds one option to \texttt{git blame}, \texttt{--threads=<n>}. With
+\sys{} adds one option to \texttt{git blame}, \texttt{-{}-threads=<n>}. With
 $n=1$, the default, stock Git's code runs; the hooks the patch adds to it
 return at once. With $n>1$, three
 pieces are added to blame's main loop: a \textbf{lookahead} that runs ahead of the loop in the same order and queues the diffs the loop will
@@ -129,7 +129,7 @@ version a queued or running job uses: wherever stock Git frees or hands over
 a version, the main thread first cancels queued jobs that use it and waits
 for running ones. The lookahead keeps a reference to each origin it touches,
 the small structure rather than its file version, so no queue holds a freed
-origin. Versions it loads are counted in \texttt{--show-stats} only when the
+origin. Versions it loads are counted in \texttt{-{}-show-stats} only when the
 main loop reaches the point where stock Git would read them, so dead-branch
 loads are never counted and statistics output is unchanged.
 
@@ -137,10 +137,10 @@ loads are never counted and statistics output is unchanged.
 \label{sec:design-impl}
 
 \sys{} falls back to the stock path for move and copy detection,
-\texttt{--reverse}, ignored revisions, and builds without pthreads; it always diffs the working-tree version inline. The only observable difference from
+\texttt{-{}-reverse}, ignored revisions, and builds without pthreads; it always diffs the working-tree version inline. The only observable difference from
 stock Git is that trace2's Bloom filter counters include the lookahead's
 queries. The patch adds about 600 lines to Git v2.54.0, almost all in
-\texttt{blame.c}. As with Git's other \texttt{--threads} options, $n$ counts worker threads:
+\texttt{blame.c}. As with Git's other \texttt{-{}-threads} options, $n$ counts worker threads:
 0 means one per CPU, and 1 means no threading, which here runs the stock
 code path. A single worker gains little (\S\ref{sec:eval-threads})
 and is reachable only through a test variable. Idle workers wait on the queue. Going from four to eight workers changed speedups by between 1\% slower

@@ -10,7 +10,7 @@ matters most to a waiting user where blame takes seconds, as on
 \texttt{X86ISelLowering.cpp} (19.5\,s to 10.1\,s). Change frequency alone is
 not enough: \texttt{bpf\_verifier.h} changes often
 but has cheap diffs and slows to $0.86\times$. Rarely changed files cost up
-to 4\% on average and 10\% at worst, so \texttt{--threads} stays opt-in and suits users and interactive tools,
+to 4\% on average and 10\% at worst, so \texttt{-{}-threads} stays opt-in and suits users and interactive tools,
 such as editors, that blame large, actively developed files. A simple rule follows from our results:
 enable it in repositories with Bloom filters for files whose blame takes
 more than about a second; all four such files in our set gained
