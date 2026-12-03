@@ -4,19 +4,19 @@
 \sys{} parallelizes \texttt{git blame} as a patch to Git with byte-identical
 output. With Bloom filters and four workers it blames frequently changed files
 of Linux, llvm-project, and SQLite $1.30$--$1.92\times$ faster than stock Git, and up to $2.40\times$ on one
-file, on top of what the filters gain. It pays off
+file, on top of what the commit-graph and its filters gain. It pays off
 where diffs dominate a blame, on large files with long edit histories, and
 matters most to a waiting user where blame takes seconds, as on
 \texttt{X86ISelLowering.cpp} (19.5\,s to 10.1\,s). Change frequency alone is
 not enough: \texttt{bpf\_verifier.h} changes often
-but has cheap diffs and slows to $0.86\times$. Rarely changed files cost up
-to 4\% on average and 10\% at worst, so \texttt{--threads} stays opt-in and suits users and interactive tools,
-such as editors, that blame large, actively developed files. A simple rule follows from our results:
-enable it in repositories with Bloom filters for files whose blame takes
-more than about a second; all four such files in our set gained
-$1.6$--$2.4\times$. Shorter blames of frequently changed files can gain as
-much but matter less to a waiting user, and files that rarely change gain
-nothing.
+but has cheap diffs and slows to $0.86\times$. Randomly sampled files cost up to 4\% on average and 10\% at worst, so
+\texttt{--threads} stays opt-in and suits users who blame large, actively
+developed files. Editors that annotate the open file, such as GitLens, are a
+natural further use, which we leave open. Our results suggest a simple rule, which remains to be tested
+on other files and machines: enable it in repositories with Bloom filters for
+files whose blame takes more than about a second; all four such files in our
+set gained $1.6$--$2.4\times$. Shorter blames of frequently changed files can
+gain as much but matter less to a waiting user.
 
 The parameter to choose is the depth. The lookahead must cover the time one
 diff takes, so faster walks need deeper lookaheads, while lookahead steps on
@@ -30,7 +30,6 @@ default leaves 5--12\% on SQLite and llvm-project without Bloom filters and
 Linux without a commit-graph. Measuring at run time how fast the walk moves
 and how long diffs take, and choosing the depth from these, could serve both
 kinds of history, and \sys{} already times its lookahead steps. Second,
-reducing the lookahead's per-step bookkeeping, which is what \sys{} pays on
-rarely changed files. Third, making Git's object store and tree-diff code
-thread-safe, which would let more of the walk leave the main thread, and
-supporting ignored revisions and move and copy detection.
+reducing the lookahead's per-step bookkeeping, which is what \sys{} pays on files with little to parallelize. Third, making Git's object store and tree-diff code
+thread-safe, which would let more of the walk leave the main thread, and supporting ignored revisions, which editors such as GitLens pass
+automatically, and move and copy detection.

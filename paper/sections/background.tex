@@ -99,10 +99,12 @@ git.git's \texttt{diff.c}, in the three commit-graph states.
 
 \paragraph{Bloom filters and \sys{} are complementary.}
 Without a commit-graph, parsing commits and finding the file in each parent
-take about half the time. Bloom filters remove most of that: they made three
-long git.git blames 1.8--2.8$\times$ faster with no change to Git's code, and
-for a slow blame they are the first thing to enable. They leave the diffs
-untouched, however, so with them the diffs dominate, and the diffs are what
+take about half the time. A commit-graph makes parsing cheap, and Bloom
+filters then skip most of the finding: together they made three long git.git
+blames 1.8--2.8$\times$ faster with no change to Git's code (on
+\texttt{diff.c}, $1.13\times$ from the graph and a further $1.56\times$ from
+the filters), and for a slow blame they are the first thing to enable. They
+leave the diffs untouched, however, so with them the diffs dominate, and the diffs are what
 \sys{} parallelizes; the two gains combine (\S\ref{sec:eval-conditions}).
 
 \paragraph{The ceiling for moving diffs off the main thread.} Each diff is a
@@ -111,9 +113,11 @@ pure function of two file versions, so it can run on another core
 work leaves the main thread, the remaining $1-p$ is a critical path that no
 schedule shortens, so the speedup cannot exceed $1/(1-p)$, the limit
 Amdahl's law~\cite{amdahl1967validity} gives for unlimited processors; nor
-can it exceed $n$ with $n$ threads, since the total work is unchanged. This
-work--span bound~\cite{blumofe1995cilk}, $\min(1/(1-p), n)$, is reached
-only if the diffs fully overlap the main thread's work; making them overlap
+can it exceed $w+1$ with $w$ workers and the main thread, since the total
+work is unchanged. This work--span bound~\cite{blumofe1995cilk},
+$\min(1/(1-p), w+1)$, is idealized: it assumes \sys{} adds no work of its own
+to the main thread, and it is reached only if the diffs fully overlap the
+main thread's work; making them overlap
 is the lookahead's job. For \texttt{diff.c} with
 Bloom filters, $p=0.68$ gives $3.1\times$. Moving file reads off the main
 thread as well would give $3.8\times$, and moving commit parsing and

@@ -3,13 +3,19 @@
 
 \paragraph{Parallelism in Git.}
 Threading slow Git commands, blame among them, has been proposed on Git's
-mailing list since at least 2014~\cite{zager2014threads}. Tavares
-Bernardino~\cite{tavares2019proposal} proposed threading \texttt{git blame}
-and making Git's object store safe for concurrent reads; the project went on
-to parallelize \texttt{git grep} and left blame as future
-work~\cite{tavares2020grep}. To our
-knowledge, no multithreaded blame has been merged into Git. \sys{} avoids
-the object store question by keeping all object reads on the main thread.
+mailing list since at least 2014~\cite{zager2014threads}. Tavares Bernardino's 2019 proposal~\cite{tavares2019proposal} is the
+closest prior work: it proposed making Git's object store safe for
+concurrent reads and then threading \texttt{git blame}, either with a
+producer--consumer scheme in \texttt{assign\_blame()} or by threading
+lower-level work such as xdiff, to be settled with the Git community. The
+project went on to parallelize \texttt{git grep} and left blame as a target
+for future work~\cite{tavares2020grep}. To our knowledge, no multithreaded
+blame has been merged into Git. \sys{} builds on both ideas, as its main thread
+produces xdiff jobs that workers consume. What it adds is how the jobs are
+found without changing the object store, a bounded speculative walk on the
+main thread that keeps all object reads there and tracks dead branches,
+in-order replay of finished diffs, and a measured analysis of when depth
+helps and when it hurts.
 
 \paragraph{Faster history queries.}
 Git's commit-graph file and changed-path Bloom
@@ -56,9 +62,9 @@ prefetch the data needed later. \sys's lookahead likewise runs ahead on the
 main thread itself, following blame's own walk, but it does so at every
 step rather than only during stalls, and what it prefetches is diffs,
 computed on other cores, rather than cache lines. Decoupled software pipelining~\cite{ottoni2005dswp} splits an irregular
-loop into a pipeline of threads; \sys's lookahead and workers form a
-two-stage pipeline of this kind, with the first stage kept on the main
-thread. How far ahead to look is a known
+loop into a pipeline of threads automatically; \sys's lookahead and workers
+form a two-stage pipeline of this kind, with stages assigned by hand and the
+first kept on the main thread. How far ahead to look is a known
 question in task-based execution. In OmpSs~\cite{duran2011ompss} and
 StarPU~\cite{augonnet2011starpu}, the main thread submits tasks
 asynchronously, ahead of their execution, and Task

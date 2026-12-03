@@ -26,10 +26,11 @@ lookahead \emph{step}. Expanding an origin does what
 the main loop's step~2 would do later (\S\ref{sec:bg-blame}): it finds the
 file in each parent with the same \texttt{find\_origin}, loads both file
 versions where they differ, queues their diff, and adds the parents to the
-frontier. It mirrors the main loop's parent handling exactly, including the
-shortcut that skips the remaining parents when one holds the identical blob,
-and because it calls the same \texttt{find\_origin}, it creates the origins
-the main loop would create, only earlier; the main loop reuses them.
+frontier. It follows the main loop's parent handling, including the shortcut that
+skips the remaining parents when one holds the identical blob; where the file
+was renamed, it stops and leaves that parent to the main loop. Because it
+calls the same \texttt{find\_origin}, it creates the origins the main loop
+would create, only earlier, and the main loop reuses them.
 Following only first parents would be simpler but would miss every diff on
 the other side of a merge. When the main loop reaches an origin the
 lookahead has not expanded, its diffs are needed at once, and waiting for a
@@ -75,13 +76,11 @@ diff. We chose the default on git.git, not one of our evaluation
 repositories, from seven frequently changed and twelve size-stratified random
 files at depths 16, 64, 256, and 1,024, with a rule fixed before measuring: the single depth with the
 best worst-case speedup on frequently changed files over the three
-commit-graph states, among depths that slow rarely changed files by at most
-3\% in every state, with a per-state depth only where that gains more than
-3\%. On git.git, any depth above 16 slows rarely changed files without Bloom
-filters ($0.88\times$ at 256 without a commit-graph), so the single depth is
+commit-graph states, among depths that slow random files by at most 3\% in every state, with a per-state depth only where that gains more than
+3\%. On git.git, any depth above 16 slows random files without Bloom filters ($0.88\times$ at 256 without a commit-graph), so the single depth is
 16. With a plain graph no depth beats 16, but with Bloom filters depth 256
 beats it on frequently changed files by 16\%, well above the 3\% threshold,
-and keeps rarely changed files at $1.00\times$. \sys{} therefore uses $D=256$ with Bloom filters and
+and keeps random files at $1.00\times$. \sys{} therefore uses $D=256$ with Bloom filters and
 $D=16$ otherwise; \S\ref{sec:eval-conditions} tests how well this
 carries over.
 
@@ -128,8 +127,12 @@ it to a parent's origin, while a worker is still reading it. \sys{} therefore \e
 version a queued or running job uses: wherever stock Git frees or hands over
 a version, the main thread first cancels queued jobs that use it and waits
 for running ones. The lookahead keeps a reference to each origin it touches,
-the small structure rather than its file version, so no queue holds a freed
-origin. Versions it loads are counted in \texttt{--show-stats} only when the
+the small structure rather than its file version, so no queue holds a freed origin. It keeps these references, and the
+records of its diffs, until the blame ends, so $D$ bounds how far ahead it
+runs but not how much it holds: the origins held grow with the history
+walked (583,106 for llvm-project's \texttt{X86ISelLowering.cpp}), and peak
+memory is 1.05--1.22$\times$ stock Git's on hot files
+(\S\ref{sec:eval-threads}). Versions it loads are counted in \texttt{--show-stats} only when the
 main loop reaches the point where stock Git would read them, so dead-branch
 loads are never counted and statistics output is unchanged.
 
@@ -137,7 +140,8 @@ loads are never counted and statistics output is unchanged.
 \label{sec:design-impl}
 
 \sys{} falls back to the stock path for move and copy detection,
-\texttt{--reverse}, ignored revisions, and builds without pthreads; it always diffs the working-tree version inline. The only observable difference from
+\texttt{--reverse}, ignored revisions (which GitLens passes automatically
+when a repository lists them), and builds without pthreads; it always diffs the working-tree version inline. The only observable difference from
 stock Git is that trace2's Bloom filter counters include the lookahead's
 queries. The patch adds about 600 lines to Git v2.54.0, almost all in
 \texttt{blame.c}. As with Git's other \texttt{--threads} options, $n$ counts worker threads:

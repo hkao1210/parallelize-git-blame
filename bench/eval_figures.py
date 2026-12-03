@@ -49,7 +49,7 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 REPOS = ['linux', 'llvm-project', 'sqlite']
 REPO_LABEL = {'linux': 'Linux', 'llvm-project': 'llvm-project', 'sqlite': 'SQLite'}
 STATES = ['none', 'plain', 'bloom']
-STATE_LABEL = {'none': 'none (no commit-graph)', 'plain': 'plain (commit-graph)', 'bloom': 'Bloom (commit-graph + Bloom filters)'}
+STATE_LABEL = {'none': 'none (no commit-graph)', 'plain': 'plain (commit-graph)', 'bloom': 'Bloom (+ Bloom filters)'}
 # Categorical slots 1-3 of the reference palette, validated all-pairs on white.
 # Two are below 3:1 contrast, so each series also has its own marker, a legend,
 # and the CSV tables as the table view.
@@ -57,7 +57,7 @@ STATE_COLOR = {'none': '#257de0', 'plain': '#f47230', 'bloom': '#00b894'}
 STATE_MARKER = {'none': 'o', 'plain': 's', 'bloom': '^'}
 DEFAULT_DEPTH = {'none': 16, 'plain': 16, 'bloom': 256}
 INK, INK2, GRID, AXIS = '#191919', '#666666', '#e7e7e7', '#c2c2c2'
-FULL_WIDTH = 7.0
+FULL_WIDTH = 6.9  # a little under the 7 in text width, so placed text stays >= 8 pt
 
 plt.rcParams.update({
     'font.family': 'sans-serif', 'font.size': 8, 'axes.titlesize': 8, 'axes.labelsize': 8,

@@ -129,9 +129,19 @@ afterwards. SQLite's hot files are `sqliteInt.h`, `select.c`, `expr.c`,
 The whole evaluation is one resumable command, then one for the figures:
 
 ```sh
-caffeinate -i python3 -m bench.run_eval      # depth, threads, grid; SQLite first
+# All runs that the paper uses. Each phase skips finished files, so this resumes.
+.bench-workloads-eval/on_ac.sh results/eval/run.log \
+    python3 -m bench.run_eval --phases depth,threads,grid,workers
 .venv/bin/python -m bench.eval_figures       # CSV tables + PDF/PNG figures
+# Copy the four figures into the paper (Figure 4 is the worker sweep).
+for pair in depth:depth mechanism:mechanism heatmap:heatmap workers:threads; do
+  cp results/eval/figures/fig_${pair%%:*}.pdf paper/figures/eval_${pair##*:}.pdf
+done
 ```
+
+The final results are in `results/eval/{depth,threads,grid,workers}/` and
+`results/eval/figures/`. `results/eval/workers-gettext/` holds a superseded
+worker sweep that was run with a build linking gettext; the paper does not use it.
 
 `bench/run_eval.py` sets each commit-graph state once per repository and runs
 every phase in it: depth sweep (4 threads; depths 8, 16, 64, 256, 1024 and
@@ -149,9 +159,9 @@ condition, for all, hot and random files), `mechanism.csv`, `threads.csv`,
 `fig_heatmap` as PDF (for the paper: 7 in wide, 8 pt text, embedded fonts)
 and PNG. Speedups are geometric means over workloads of stock median /
 configuration median. The paper includes copies as
-`paper/figures/eval_{depth,mechanism,threads,heatmap}.pdf`; after rerunning
-`eval_figures.py`, copy them again
-(`for f in depth mechanism threads heatmap; do cp results/eval/figures/fig_$f.pdf paper/figures/eval_$f.pdf; done`).
+`paper/figures/eval_{depth,mechanism,threads,heatmap}.pdf`, where
+`eval_threads.pdf` is a copy of `fig_workers.pdf`, not `fig_threads.pdf`. Use the
+copy loop above after rerunning `eval_figures.py`.
 
 The individual steps, for running parts by hand:
 
@@ -224,30 +234,20 @@ fresh machine benchmarks the same history.
   (depth, grid, workers, threads), with one exception: Linux hot files with
   Bloom filters in the grid differ by 6% (5% before the rerun).
 
-### Headline results (4 threads, geometric mean over the five hot files)
+### Headline results (paper Table 3; 4 workers, geometric mean over the five hot files)
 
 | Repository | No commit-graph: default / best depth | Plain commit-graph | Bloom filters |
 |---|---|---|---|
-| Linux | 1.40× / 1.49× (256) | 1.48× / 1.67× (256) | 1.78× / 1.83× (1024) |
-| llvm-project | 1.06× / 1.17× (256) | 1.07× / 1.21× (256) | 1.32× / 1.33× (1024) |
-| SQLite | 1.33× / 1.38× (1024) | 1.36× / 1.49× (1024) | 1.63× / 1.69× (1024) |
+| Linux | 1.38× / 1.38× (16) | 1.46× / 1.54× (64) | 1.72× / 1.72× (256) |
+| llvm-project | 1.06× / 1.15× (256) | 1.07× / 1.19× (1024) | 1.30× / 1.30× (1024) |
+| SQLite | 1.41× / 1.48× (64) | 1.43× / 1.60× (64) | 1.92× / 1.92× (256) |
 
-Random files: 0.97× to 1.06×. The worst is llvm-project with Bloom filters,
-0.97×: the lookahead's per-commit bookkeeping on files that rarely change in a
-long linear history. Best single blame: Linux `kernel/sched/ext/ext.c`, Bloom
-filters, depth 1024, 2.43×. Peak memory at 4 threads and the default depth is
-1.06× stock Git on average (at most 1.24×).
-
-Findings to carry into the paper:
-- Without Bloom filters, the default depth of 16 is too shallow in every
-  repository: depth 256 beats it on hot files by 7 to 13 percentage points.
-- With Bloom filters, the default of 256 is within 1 to 4% of the best depth.
-- Thread count beyond 2 to 4 adds almost nothing at any depth (both grids).
-- Linux without a commit-graph peaks at depth 64 to 256 and falls at 1024;
-  SQLite with Bloom filters keeps rising to 1024.
-- Merge cost appears per file: `include/linux/bpf_verifier.h` runs at
-  0.86× to 0.96× with 15,000 to 21,000 dead origins.
-- "Queued diffs never used" is a lower bound: one job can serve several steps.
+Random files at the default depth: 0.96× to 1.09× (geometric means); the worst
+single random file is Linux `admin-cmd.c` with Bloom filters, 0.90×. Best
+single hot file: Linux `kernel/bpf/verifier.c` with Bloom filters, 2.40×.
+Peak memory at the default depth: 1.05× to 1.22× stock Git on hot files.
+These numbers are from the depth sweep. Linux with Bloom filters at depth 64
+vs 256 is within noise: 256 wins in the depth sweep, 64 in the grid.
 
 ## Tooling notes
 

@@ -22,8 +22,7 @@ measured in the three commit-graph states of \S\ref{sec:background}: none (a
 fresh clone), plain (what \texttt{git gc} writes), and Bloom filters. Linux has
 a merge-heavy history, with only 5\% of its commits on the main line,
 and a large tree: the hardest case for dead branches and for lookahead steps
-without Bloom filters. llvm-project has a linear history and the most
-files; most of its commits change other parts of the project, so the
+without Bloom filters. llvm-project has a near-linear history (five merges) and the most files; most of its commits change other parts of the project, so the
 lookahead walks many commits for each diff, but none on dead branches. SQLite has a small tree and large core files that change very
 often.
 
@@ -47,18 +46,20 @@ often.
 \end{table}
 
 \paragraph{Workloads.}
-From each repository we take the five most-changed files of at least 16\,KiB
-among the last 20,000 commits (12 years of SQLite's history, two to four
+Only files with common source, script, and text extensions are eligible.
+From each repository we take the five most-changed files of at least
+16\,KiB among the last 20,000 commits (12 years of SQLite's history, two to four
 months of the others'). We expect these \emph{hot} files to be blamed often
 during active development, though change frequency alone does not guarantee a gain (RQ3). We add twelve \emph{random} files, three from each of
-four size ranges (1--4, 4--16, 16--64, and over 64\,KiB), a sample stratified
-by size rather than representative of all files. Workloads were fixed before
+four size ranges (1--4, 4--16, 16--64, and over 64\,KiB), a sample stratified by size rather than representative of all files; it
+does not select by how often a file changes. Workloads were fixed before
 any measurement.
 
 \paragraph{Method.}
 Before timing, every configuration's porcelain output is compared
 byte-for-byte with stock Git's. Stock Git and the \sys{} configurations then
-run interleaved in shuffled order for seven rounds; we report medians per file and
+run interleaved in shuffled order for seven rounds (three to six for the
+slowest files); we report medians per file and
 geometric means over files. \emph{Every speedup compares \sys{} with stock
 Git in the same commit-graph state}, so with Bloom filters it is what \sys{}
 adds on top of the filters; the only comparison across states, against a
@@ -74,16 +75,17 @@ and its default depth.
 \subsection{RQ1: Exact Output}
 \label{sec:eval-correctness}
 
-No output differed in any of four checks. \emph{Option sweeps:} 161 blames
-of 23 git.git files, including renames and merges, under seven option sets
+No output differed in any of four checks. \emph{Option sweeps:} 161 blames of 23 git.git files, including renames
+and merges, in each of the three commit-graph states (483 in all), under
+seven option sets
 (default, line porcelain, \texttt{-w}, the histogram algorithm, \texttt{-L},
-\texttt{--first-parent}, and \texttt{--root} with a revision range), with eight workers in all three commit-graph states; and 686 blames of all
+\texttt{--first-parent}, and \texttt{--root} with a revision range), with eight workers; and 686 blames of all
 17 workloads of each evaluation repository, with and without Bloom filters,
 under the same option sets with eight workers at the default depth (we
 skipped the four llvm-project workload--state pairs whose
-default blame takes over 5\,s; their default output is covered by the
-benchmarks). \emph{Benchmarks:} all 1,537 benchmarked configurations
-(workload, state, workers, depth). \emph{Git's tests:} its 15 blame test
+default blame takes over 5\,s; their default output is covered by the benchmarks). Both sweeps compare
+output and error messages. \emph{Benchmarks:} the porcelain output of all
+1,537 benchmarked configurations (workload, state, workers, depth). \emph{Git's tests:} its 15 blame test
 scripts pass as built, with eight workers at the default depth, and with eight workers or one at depth 4, which makes the lookahead refill on the tests'
 short histories (with eight workers, 291 invocations through \sys, 176 of them
 using prefetched diffs).
@@ -123,8 +125,9 @@ is 11--49\% faster than the worst. On random files, depth barely matters, except
   \centering
   \includegraphics[width=\textwidth]{eval_mechanism}
   \Description{Three line charts, one per repository, showing against lookahead depth the share of needed diffs that were ready when the walk reached them; it rises toward 100 percent with depth, more slowly with Bloom filters.}
-  \caption{Share of needed diffs whose result was already computed when the
-    walk reached them, 4 workers, diffs counted over all 17 benchmark files of each repository (5 hot, 12 random).}
+  \caption{Share of needed diffs whose result was already computed when the walk
+    reached them, 4 workers, counting diffs between versions of the same path
+    (lookups across a rename are not counted), diffs counted over all 17 benchmark files of each repository (5 hot, 12 random).}
   \label{fig:mechanism}
 \end{figure*}
 
@@ -227,33 +230,33 @@ Git at depth 8 to 1.15--1.44$\times$ at 1,024.
   \end{tabular}
 \end{table}
 
-\paragraph{With Bloom filters, the default is the best depth.} Depth 256 is
-the best tested depth on Linux and SQLite and within 0.5\% of it on
-llvm-project (Table~\ref{tab:conditions}), giving $1.92\times$ on SQLite,
+\paragraph{With Bloom filters, the default is the best depth.} Depth 256 is the best tested depth on Linux and SQLite and within 0.5\% of
+it on llvm-project (Table~\ref{tab:conditions}); on Linux, depth 64 is as
+good within noise and came out ahead in the grid of
+Figure~\ref{fig:heatmap}. At the default, \sys{} reaches $1.92\times$ on SQLite,
 $1.72\times$ on Linux, and $1.30\times$ on llvm-project. Individual hot files reach
 $2.0$--$2.4\times$ (Table~\ref{tab:hotfiles}): Linux's \texttt{verifier.c}
 drops from 1.41\,s to 0.59\,s, llvm-project's \texttt{X86ISelLowering.cpp}
-from 19.5\,s to 10.1\,s. These gains combine with the filters' own: against stock
-Git without a commit-graph, hot-file blame becomes $2.5\times$ faster on
-Linux, $2.8\times$ on SQLite, and $4.8\times$ on llvm-project, of which the
-filters alone give $1.4$--$3.7\times$, most of the gain on llvm-project.
+from 19.5\,s to 10.1\,s. These gains combine with those of the commit-graph and its filters: against
+stock Git without a commit-graph, hot-file blame becomes $2.5\times$ faster
+on Linux, $2.8\times$ on SQLite, and $4.8\times$ on llvm-project. Of that,
+the commit-graph alone gives $1.15$--$1.71\times$ and the Bloom filters a
+further $1.21$--$2.17\times$, most on llvm-project.
 
 \paragraph{Without Bloom filters, the default is safe but not always best.}
 Without Bloom filters, \sys{} uses $D=16$, because a deeper lookahead can hurt
 badly: on Linux without a commit-graph, depth 256 would cut the hot-file
 speedup from $1.38\times$ to $1.16\times$ and slow random files to
 $0.92\times$. Elsewhere, depth 16 leaves some gain unused. With a plain graph, depth 64 beats it
-on Linux by 6\%. On SQLite, whose small tree makes steps cheap, and on
-llvm-project, whose linear history wastes none, deeper lookahead gains
+on Linux by 6\%. On SQLite, whose small tree makes steps cheap, and on llvm-project, whose near-linear history wastes almost none, deeper lookahead gains
 5--12\%: \texttt{X86ISelLowering.cpp} without a
 commit-graph takes 26.4\,s in stock Git, 21.9\,s at depth 16, and 16.4\,s at
 256. No depth fixed per commit-graph state serves both kinds of history; choosing the depth
 at run time is future work (\S\ref{sec:conclusion}).
 
-\paragraph{Files that rarely change.} Random files run at $0.96$--$1.09\times$
+\paragraph{Random files.} They run at $0.96$--$1.09\times$
 stock Git (geometric means), and the worst at $0.90\times$ (Linux's
-\texttt{admin-cmd.c} with Bloom filters). They offer little to parallelize,
-while \sys{} still pays a small bookkeeping cost on every lookahead step.
+\texttt{admin-cmd.c} with Bloom filters). Most offer little to parallelize, while \sys{} still pays a small bookkeeping cost on every lookahead step.
 
 \subsection{RQ4: Workers and the Serial Bound}
 \label{sec:eval-threads}
@@ -278,7 +281,7 @@ four, and going from four to eight workers changes speedups by between
 grid of Figure~\ref{fig:heatmap}). With one worker the main thread
 waited for 29--65\% of the diffs it needed, against 1--3\% with four workers
 and Bloom filters. With four workers, \sys{} uses $1.03$--$1.45\times$ stock Git's CPU time on hot files and $1.00$--$1.12\times$ on random files; eight
-workers raise it to up to $1.64\times$ for at most 3\% more speed.
+workers raise it to up to $1.64\times$ for at most 3\% more speed in this sweep.
 
 \begin{figure*}[t]
   \centering
@@ -303,15 +306,15 @@ worker count the best depth is 13--54\% faster than the worst. In the
 fourth condition, Linux without a commit-graph (not shown), the best depth
 is 16 for every worker count.
 
-\paragraph{What bounds the speedup.} The speedup cannot exceed $1/(1-p)$,
+\paragraph{What bounds the speedup.} The idealized ceiling is $1/(1-p)$,
 where $p$ is the share of a stock blame spent in diffs
 (\S\ref{sec:bg-profile}); Table~\ref{tab:hotfiles} lists $p$ and this cap.
-The cap, not how often a file changes, explains which files gain. On
-llvm-project's three files with cheap diffs and on Linux's
+The cap, not how often a file changes, explains which files gain. With
+Bloom filters, on llvm-project's three files with cheap diffs and on Linux's
 \texttt{bpf\_verifier.h}, diffs take 20\% or less of the time, so the cap is
 below $1.3\times$, and these files run at $0.86$--$1.11\times$ although they
-change often. On Linux's and SQLite's other hot files, diffs take 38--76\%,
-so the cap is 1.6--4.1$\times$. Even some large random files gain: with Bloom filters, SQLite's
+change often. On Linux's and SQLite's other hot files, diffs take 49--76\%, so the cap is
+2.0--4.1$\times$. Even some large random files gain: with Bloom filters, SQLite's
 \texttt{os\_win.c} runs $1.75\times$ faster. \sys{} stays below the cap;
 Linux's \texttt{verifier.c} could reach $4.1\times$ and reaches
 $2.4\times$.
