@@ -86,13 +86,15 @@ Everything runs inside the stock `assign_blame()` loop:
    queued jobs using it and waits for running ones. Lookahead keeps one
    reference to each origin it touches until the loop ends, so no queue ever
    holds a freed origin.
-6. **Stats parity.** A blob loaded by the lookahead is counted in
+6. **Read accounting.** A blob loaded by the lookahead is counted in
    `--show-stats` at the point stock Git would have read it.
 
 Off (stock path) for `-M`/`-C`, `--reverse`, `--ignore-rev`, and builds
-without pthreads. The working-tree pseudo-commit is always diffed inline.
-The only observable difference: trace2's Bloom-filter query counters include
-the lookahead's queries.
+without pthreads. Partial clones take the stock path to avoid speculative fetches.
+An external text converter on the starting path, or the default diff driver,
+also selects stock blame when conversion is enabled. Lookahead stops if a rename
+leads to a converted path. The working-tree pseudo-commit is always diffed inline.
+Trace2's Bloom-filter query counters include speculative lookups.
 
 Tuning knobs for experiments: `GIT_TEST_BLAME_THREADS` (default thread count,
 so Git's own test suite can be forced multithreaded),

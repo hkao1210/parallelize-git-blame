@@ -1,5 +1,5 @@
 diff --git git-src/blame.c git-par/blame.c
-index a3c49d1..667ae4a 100644
+index a3c49d1..bb287f8 100644
 --- git-src/blame.c
 +++ git-par/blame.c
 @@ -19,6 +19,7 @@
@@ -52,7 +52,7 @@ index a3c49d1..667ae4a 100644
  	drop_origin_fingerprints(o);
  }
  
-@@ -1933,6 +1945,560 @@ static int blame_chunk_cb(long start_a, long count_a,
+@@ -1933,6 +1945,590 @@ static int blame_chunk_cb(long start_a, long count_a,
  	return 0;
  }
  
@@ -76,14 +76,16 @@ index a3c49d1..667ae4a 100644
 + * or moves an origin's buffer first cancels queued jobs that use it and
 + * waits for running ones (prefetch_quiesce()).
 + *
-+ * Not used with -M/-C, --reverse or ignored revisions (stock path), and
-+ * the working-tree pseudo-commit is always diffed inline. Visible
-+ * differences from stock: none in output or --show-stats; trace2 Bloom
-+ * query counts include lookahead's queries.
++ * Use the stock path for partial clones, external text conversion, -M/-C,
++ * --reverse and ignored revisions. The working-tree pseudo-commit is
++ * always diffed inline. Trace2 Bloom query counts include speculative
++ * lookups.
 + */
 +#ifndef NO_PTHREADS
++#include "promisor-remote.h"
 +#include "strmap.h"
 +#include "thread-utils.h"
++#include "userdiff.h"
 +
 +enum prefetch_state { PREFETCH_QUEUED, PREFETCH_RUNNING, PREFETCH_DONE, PREFETCH_CANCELLED };
 +
@@ -383,6 +385,24 @@ index a3c49d1..667ae4a 100644
 +}
 +
 +/*
++ * Never invoke an external converter on a version the real walk may skip.
++ * A non-regular version can use the default driver regardless of attributes.
++ */
++static int prefetch_uses_textconv(struct blame_scoreboard *sb, const char *path)
++{
++	struct userdiff_driver *driver;
++
++	if (!sb->revs->diffopt.flags.allow_textconv)
++		return 0;
++	if (userdiff_find_by_name("default")->textconv)
++		return 1;
++	driver = userdiff_find_by_path(sb->repo->index, path);
++	return driver && driver->textconv;
++}
++
++static void prefetch_stop(struct blame_scoreboard *sb);
++
++/*
 + * Called as the main loop starts on 'origin'. Lookahead keeps up to
 + * pf->depth origins expanded ahead of the main loop, newest commit first
 + * (the order sb->commits pops them). The diffs of 'origin' itself are needed
@@ -405,6 +425,12 @@ index a3c49d1..667ae4a 100644
 +		}
 +	}
 +	if (!origin->prefetch_expanded) {
++		/* Only the real walk discovers a new path across a rename. */
++		if (strcmp(origin->path, sb->path) &&
++		    prefetch_uses_textconv(sb, origin->path)) {
++			prefetch_stop(sb);
++			return;
++		}
 +		pf->cold++;
 +		prefetch_expand(sb, origin, 0);
 +	}
@@ -486,6 +512,10 @@ index a3c49d1..667ae4a 100644
 +	const char *depth = getenv("GIT_TEST_BLAME_LOOKAHEAD");
 +	const char *workers = getenv("GIT_TEST_BLAME_WORKERS");
 +	int i;
++
++	/* Speculative object reads must not trigger a lazy fetch. */
++	if (repo_has_promisor_remote(sb->repo) || prefetch_uses_textconv(sb, sb->path))
++		return;
 +
 +	CALLOC_ARRAY(pf, 1);
 +	pthread_mutex_init(&pf->mutex, NULL);
@@ -613,7 +643,7 @@ index a3c49d1..667ae4a 100644
  /*
   * We are looking at the origin 'target' and aiming to pass blame
   * for the lines it is suspected to its parent.  Run diff to find
-@@ -1961,7 +2527,7 @@ static void pass_blame_to_parent(struct blame_scoreboard *sb,
+@@ -1961,7 +2557,7 @@ static void pass_blame_to_parent(struct blame_scoreboard *sb,
  			 &sb->num_read_blob, ignore_diffs);
  	sb->num_get_patch++;
  
@@ -622,7 +652,7 @@ index a3c49d1..667ae4a 100644
  		die("unable to generate diff (%s -> %s)",
  		    oid_to_hex(&parent->commit->object.oid),
  		    oid_to_hex(&target->commit->object.oid));
-@@ -2343,8 +2909,14 @@ static void pass_whole_blame(struct blame_scoreboard *sb,
+@@ -2343,8 +2939,14 @@ static void pass_whole_blame(struct blame_scoreboard *sb,
  
  	if (!porigin->file.ptr && origin->file.ptr) {
  		/* Steal its file */
@@ -637,7 +667,7 @@ index a3c49d1..667ae4a 100644
  	}
  	suspects = origin->suspects;
  	origin->suspects = NULL;
-@@ -2421,6 +2993,8 @@ static void pass_blame(struct blame_scoreboard *sb, struct blame_origin *origin,
+@@ -2421,6 +3023,8 @@ static void pass_blame(struct blame_scoreboard *sb, struct blame_origin *origin,
  	struct blame_entry *toosmall = NULL;
  	struct blame_entry *blames, **blametail = &blames;
  
@@ -646,7 +676,7 @@ index a3c49d1..667ae4a 100644
  	num_sg = num_scapegoats(revs, commit, sb->reverse);
  	if (!num_sg)
  		goto finish;
-@@ -2576,6 +3150,7 @@ static void pass_blame(struct blame_scoreboard *sb, struct blame_origin *origin,
+@@ -2576,6 +3180,7 @@ finish:
  	drop_origin_blob(origin);
  	if (sg_buf != sg_origin)
  		free(sg_origin);
@@ -654,7 +684,7 @@ index a3c49d1..667ae4a 100644
  }
  
  /*
-@@ -2587,6 +3162,11 @@ void assign_blame(struct blame_scoreboard *sb, int opt)
+@@ -2587,6 +3192,11 @@ void assign_blame(struct blame_scoreboard *sb, int opt)
  	struct rev_info *revs = sb->revs;
  	struct commit *commit = prio_queue_get(&sb->commits);
  
@@ -666,7 +696,7 @@ index a3c49d1..667ae4a 100644
  	while (commit) {
  		struct blame_entry *ent;
  		struct blame_origin *suspect = get_blame_suspects(commit);
-@@ -2644,6 +3224,7 @@ void assign_blame(struct blame_scoreboard *sb, int opt)
+@@ -2644,6 +3254,7 @@ void assign_blame(struct blame_scoreboard *sb, int opt)
  		if (sb->debug) /* sanity */
  			sanity_check_refcnt(sb);
  	}
@@ -741,7 +771,7 @@ index f3a11ef..8bbacc5 100644
  		OPT_BOOL(0, "progress", &show_progress, N_("force progress reporting")),
  		OPT_BIT(0, "score-debug", &output_option, N_("show output score for blame entries"), OUTPUT_SHOW_SCORE),
  		OPT_BIT('f', "show-name", &output_option, N_("show original filename (Default: auto)"), OUTPUT_SHOW_NAME),
-@@ -1177,6 +1180,11 @@ int cmd_blame(int argc,
+@@ -1177,6 +1180,11 @@ parse_done:
  	}
  
  	init_scoreboard(&sb);
@@ -753,3 +783,66 @@ index f3a11ef..8bbacc5 100644
  	sb.revs = &revs;
  	sb.contents_from = contents_from;
  	sb.reverse = reverse;
+diff --git git-src/t/t8016-blame-prefetch.sh git-par/t/t8016-blame-prefetch.sh
+new file mode 100755
+index 0000000..7f47c22
+--- /dev/null
++++ git-par/t/t8016-blame-prefetch.sh
+@@ -0,0 +1,57 @@
++#!/bin/sh
++
++test_description='speculative blame uses only safe file versions'
++
++. ./test-lib.sh
++
++test_expect_success 'external converter rejects an obsolete version' '
++	write_script convert <<-\EOF_CONVERT &&
++	grep -q "^supported " "$1" || exit 1
++	cat "$1"
++	EOF_CONVERT
++	git config diff.review.textconv ./convert &&
++	echo "*.bin diff=review" >.gitattributes &&
++	git add .gitattributes &&
++	test_commit old history.bin obsolete &&
++	test_commit middle history.bin "supported middle" &&
++	test_commit current history.bin "supported current" &&
++	git blame --threads=1 --porcelain HEAD -- history.bin >expect &&
++	git blame --threads=4 --porcelain HEAD -- history.bin >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success PTHREADS 'disabling conversion keeps workers enabled' '
++	GIT_TRACE_BLAME_PREFETCH=1 git blame --no-textconv --threads=4 HEAD -- history.bin >out 2>trace &&
++	grep "blame prefetch:" trace
++'
++
++test_expect_success 'rename into an older converted path' '
++	git mv history.bin history.txt &&
++	git commit -m rename &&
++	git blame --threads=1 --porcelain HEAD -- history.txt >expect &&
++	git blame --threads=4 --porcelain HEAD -- history.txt >actual &&
++	test_cmp expect actual
++'
++
++test_expect_success PTHREADS 'an unrelated converter keeps workers enabled' '
++	test_commit other1 other one &&
++	test_commit other2 other two &&
++	GIT_TRACE_BLAME_PREFETCH=1 git blame --threads=4 HEAD -- other >out 2>trace &&
++	grep "blame prefetch:" trace
++'
++
++test_expect_success 'partial clone needs only the blobs used by serial blame' '
++	git init source &&
++	test_commit -C source v1 file old &&
++	test_commit -C source v2 file middle &&
++	test_commit -C source v3 file current &&
++	git -C source config uploadpack.allowFilter true &&
++	git clone --no-checkout --filter=blob:none "file://$(pwd)/source" client &&
++	git -C client blame --threads=1 --porcelain HEAD -- file >expect &&
++	old=$(git -C source rev-parse HEAD~2:file) &&
++	test_must_fail git --no-lazy-fetch -C client cat-file -e "$old" &&
++	git --no-lazy-fetch -C client blame --threads=4 --porcelain HEAD -- file >actual &&
++	test_cmp expect actual
++'
++
++test_done

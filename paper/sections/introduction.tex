@@ -34,9 +34,9 @@ This paper presents \sys, a patch to Git that parallelizes blame by
 main thread runs a lookahead further down the same history, in the same
 order. It predicts which diffs the walk will need and queues them for worker
 threads. When the walk reaches a diff, it replays the precomputed result in
-order, exactly as the inline diff would have produced it. Output is therefore
-byte-identical to that of unmodified (``stock'') Git, and the rest of blame is
-unchanged Git code.
+order, exactly as the inline diff would have produced it. For eligible blames, the resulting line attribution matches unmodified
+(``stock'') Git byte for byte. Partial clones and external text conversion
+use the stock walk (\S\ref{sec:design-impl}).
 
 The central design question is \emph{how far ahead to look}, the lookahead
 \emph{depth}, counted in commits. A deeper

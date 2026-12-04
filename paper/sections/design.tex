@@ -91,8 +91,7 @@ A job holds pointers to the two file versions and xdiff's options. Workers
 run only \texttt{diff\_hunks}, Git's wrapper around xdiff, and collect the
 \emph{changed regions}, the line ranges that differ. xdiff touches no shared
 state, so workers need no locks beyond the job queue. Jobs are keyed by the
-two blobs and the path, since Git may convert content by path (textconv)
-before diffing; one job can serve several steps that need the same pair,
+two blobs and the path. One job can serve several steps that need the same pair,
 such as a merge whose parents hold the same version.
 
 \subsection{In-Order Replay}
@@ -107,7 +106,7 @@ further instead; \sys{} does not, which keeps the lookahead independent of
 worker timing). If it is \textbf{missing} or was cancelled
 (\S\ref{sec:design-safety}), the stock inline diff runs.
 
-The output is identical because xdiff's result is a deterministic function
+For eligible blames, line attribution is identical because xdiff's result is a deterministic function
 of the two versions and the options, which the key and the job fix, and the
 main loop feeds it to \texttt{blame\_chunk\_cb} at the same point and in the
 same order as stock Git. Lines move only through unchanged Git code on the main thread; the
@@ -134,16 +133,21 @@ walked (583,106 for llvm-project's \texttt{X86ISelLowering.cpp}), and peak
 memory is 1.05--1.22$\times$ stock Git's on hot files
 (\S\ref{sec:eval-threads}). Versions it loads are counted in \texttt{--show-stats} only when the
 main loop reaches the point where stock Git would read them, so dead-branch
-loads are never counted and statistics output is unchanged.
+loads are excluded from this count.
 
 \subsection{Scope and Implementation}
 \label{sec:design-impl}
 
 \sys{} falls back to the stock path for move and copy detection,
 \texttt{--reverse}, ignored revisions (which GitLens passes automatically
-when a repository lists them), and builds without pthreads; it always diffs the working-tree version inline. The only observable difference from
-stock Git is that trace2's Bloom filter counters include the lookahead's
-queries. The patch adds about 600 lines to Git v2.54.0, almost all in
+when a repository lists them), and builds without pthreads. It also uses
+the stock walk in partial clones, where a speculative read could fetch a
+promised object, and for paths that use an external text converter, which
+could fail on an unneeded version. It checks the starting path and stops
+lookahead if blame follows a rename to a converted path. A configured
+default converter also selects the stock walk when text conversion is enabled.
+The working-tree version is diffed inline. Trace2's Bloom filter counters
+include the lookahead's queries. The patch adds about 600 lines to Git v2.54.0, almost all in
 \texttt{blame.c}. As with Git's other \texttt{--threads} options, $n$ counts worker threads:
 0 means one per CPU, and 1 means no threading, which here runs the stock
 code path. A single worker gains little (\S\ref{sec:eval-threads})

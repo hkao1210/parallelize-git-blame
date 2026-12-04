@@ -32,9 +32,9 @@ Limitations of the earlier standalone engine are in
   commits, not queued diffs, so files that change rarely get little
   parallelism from a given depth.
 - **Options that take the stock path:** `-M`/`-C`, `--reverse`,
-  `--ignore-rev`, and builds without pthreads. These are not parallelized and
-  not measured.
-- **Observable difference:** trace2's Bloom-filter query counters include the
+  `--ignore-rev`, and builds without pthreads. Partial clones and paths with
+  external text conversion also use the stock walk.
+- **Diagnostics:** trace2's Bloom-filter query counters include the
   lookahead's queries. Blame output itself is unchanged.
 
 ## Correctness
