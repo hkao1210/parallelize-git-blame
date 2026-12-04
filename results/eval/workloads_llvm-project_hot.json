@@ -1,7 +1,7 @@
 [
  {
   "name": "llvm-project:clang/docs/ReleaseNotes.md",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
+  "repo": ".bench-workloads-eval/llvm-project.git",
   "revision": "6b87a4304ff47b0787d8d9fab10317471c7bda61",
   "path": "clang/docs/ReleaseNotes.md",
   "kind": "hot",
@@ -11,7 +11,7 @@
  },
  {
   "name": "llvm-project:llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
+  "repo": ".bench-workloads-eval/llvm-project.git",
   "revision": "6b87a4304ff47b0787d8d9fab10317471c7bda61",
   "path": "llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
   "kind": "hot",
@@ -21,7 +21,7 @@
  },
  {
   "name": "llvm-project:libc/config/linux/x86_64/entrypoints.txt",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
+  "repo": ".bench-workloads-eval/llvm-project.git",
   "revision": "6b87a4304ff47b0787d8d9fab10317471c7bda61",
   "path": "libc/config/linux/x86_64/entrypoints.txt",
   "kind": "hot",
@@ -31,7 +31,7 @@
  },
  {
   "name": "llvm-project:llvm/lib/Target/X86/X86ISelLowering.cpp",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
+  "repo": ".bench-workloads-eval/llvm-project.git",
   "revision": "6b87a4304ff47b0787d8d9fab10317471c7bda61",
   "path": "llvm/lib/Target/X86/X86ISelLowering.cpp",
   "kind": "hot",
@@ -41,7 +41,7 @@
  },
  {
   "name": "llvm-project:libc/config/linux/aarch64/entrypoints.txt",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
+  "repo": ".bench-workloads-eval/llvm-project.git",
   "revision": "6b87a4304ff47b0787d8d9fab10317471c7bda61",
   "path": "libc/config/linux/aarch64/entrypoints.txt",
   "kind": "hot",

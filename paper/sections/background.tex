@@ -57,7 +57,7 @@ diff in step~2 and skips the tree diff on a ``no''. Most commits did not
 touch the file, so most tree diffs are skipped; a merge's other parents still
 need one. In Git~2.54.0, a fresh clone has no commit-graph, and \texttt{git gc} and
 \texttt{git maintenance} write one without Bloom filters. The filters are
-added by \texttt{git commit-graph write --changed-paths}, or by maintenance
+added by \texttt{git commit-graph write -{}-changed-paths}, or by maintenance
 when the setting \texttt{commitGraph.changedPaths} is on, as Scalar sets it
 for the repositories it manages; once a graph has the filters, later writes
 keep them. Since

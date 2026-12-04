@@ -1,7 +1,7 @@
 [
  {
   "name": "sqlite:src/sqliteInt.h",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/sqliteInt.h",
   "kind": "hot",
@@ -11,7 +11,7 @@
  },
  {
   "name": "sqlite:src/select.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/select.c",
   "kind": "hot",
@@ -21,7 +21,7 @@
  },
  {
   "name": "sqlite:src/expr.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/expr.c",
   "kind": "hot",
@@ -31,7 +31,7 @@
  },
  {
   "name": "sqlite:src/where.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/where.c",
   "kind": "hot",
@@ -41,7 +41,7 @@
  },
  {
   "name": "sqlite:src/vdbe.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/vdbe.c",
   "kind": "hot",
@@ -51,7 +51,7 @@
  },
  {
   "name": "sqlite:ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java",
   "kind": "random 1-4KiB",
@@ -61,7 +61,7 @@
  },
  {
   "name": "sqlite:src/test_loadext.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/test_loadext.c",
   "kind": "random 1-4KiB",
@@ -71,7 +71,7 @@
  },
  {
   "name": "sqlite:tool/winmain.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "tool/winmain.c",
   "kind": "random 1-4KiB",
@@ -81,7 +81,7 @@
  },
  {
   "name": "sqlite:ext/fts3/fts3_tokenize_vtab.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "ext/fts3/fts3_tokenize_vtab.c",
   "kind": "random 4-16KiB",
@@ -91,7 +91,7 @@
  },
  {
   "name": "sqlite:ext/rtree/test_rtreedoc.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "ext/rtree/test_rtreedoc.c",
   "kind": "random 4-16KiB",
@@ -101,7 +101,7 @@
  },
  {
   "name": "sqlite:ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java",
   "kind": "random 4-16KiB",
@@ -111,7 +111,7 @@
  },
  {
   "name": "sqlite:tool/lempar.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "tool/lempar.c",
   "kind": "random 16-64KiB",
@@ -121,7 +121,7 @@
  },
  {
   "name": "sqlite:src/vtab.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/vtab.c",
   "kind": "random 16-64KiB",
@@ -131,7 +131,7 @@
  },
  {
   "name": "sqlite:test/sessionfuzz.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "test/sessionfuzz.c",
   "kind": "random 16-64KiB",
@@ -141,7 +141,7 @@
  },
  {
   "name": "sqlite:src/os_win.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/os_win.c",
   "kind": "random 64+KiB",
@@ -151,7 +151,7 @@
  },
  {
   "name": "sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp.js",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "ext/wasm/api/sqlite3-api-oo1.c-pp.js",
   "kind": "random 64+KiB",
@@ -161,7 +161,7 @@
  },
  {
   "name": "sqlite:src/vdbeaux.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/vdbeaux.c",
   "kind": "random 64+KiB",

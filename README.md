@@ -5,7 +5,8 @@
 A patch to Git v2.54.0 that adds `git blame --threads=<n>`. A lookahead on the
 main thread runs ahead of blame's own commit walk, queues the diffs blame will
 need, and worker threads compute them. The main loop then replays the results
-in order, so **output is byte-identical to stock Git**. The commit walk, the
+in order, preserving stock Git’s line attribution for the blames it parallelizes.
+Partial clones and paths that use an external text converter use stock blame. The commit walk, the
 bookkeeping, the output code and every option are stock Git code. With
 `--threads=1` (the default), the stock code path runs unchanged.
 

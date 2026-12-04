@@ -67,10 +67,10 @@ form a two-stage pipeline of this kind, with stages assigned by hand and the
 first kept on the main thread. How far ahead to look is a known
 question in task-based execution. In OmpSs~\cite{duran2011ompss} and
 StarPU~\cite{augonnet2011starpu}, the main thread submits tasks
-asynchronously, ahead of their execution, and Task
+asynchronously under configurable throttling limits, and Task
 Superscalar~\cite{etsion2010tasksuperscalar} discovers tasks in hardware
-within a window of tens of thousands of in-flight tasks. In those systems,
-discovering a task is cheap. In \sys{},
+within a window of tens of thousands of in-flight tasks. In those settings,
+discovering a task is typically much cheaper than executing it. In \sys{},
 each step of discovery costs time on the very thread that bounds the
 speedup, most steps discover no task, and the cost of a step depends on the
 repository; this is what makes the depth hard to choose.

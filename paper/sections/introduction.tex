@@ -34,9 +34,9 @@ This paper presents \sys, a patch to Git that parallelizes blame by
 main thread runs a lookahead further down the same history, in the same
 order. It predicts which diffs the walk will need and queues them for worker
 threads. When the walk reaches a diff, it replays the precomputed result in
-order, exactly as the inline diff would have produced it. Output is therefore
-byte-identical to that of unmodified (``stock'') Git, and the rest of blame is
-unchanged Git code.
+order, exactly as the inline diff would have produced it. For eligible blames, the resulting line attribution matches unmodified
+(``stock'') Git byte for byte. Partial clones and external text conversion
+use the stock walk (\S\ref{sec:design-impl}).
 
 The central design question is \emph{how far ahead to look}, the lookahead
 \emph{depth}, counted in commits. A deeper
@@ -70,8 +70,8 @@ This paper makes the following contributions:
     histories (Linux, llvm-project, and SQLite), each in three commit-graph
     states (\S\ref{sec:eval}). With Bloom filters, \sys{} makes blame of
     frequently changed files $1.30$--$1.92\times$ faster, on top of what
-    the filters gain on their own. Linux's \texttt{verifier.c} drops from
-    1.41\,s to 0.59\,s and llvm-project's \texttt{X86ISelLowering.cpp}
+    the commit-graph and its filters gain. Linux's \texttt{verifier.c} drops from
+    1.41\,s to 0.59\,s, and \texttt{X86ISelLowering.cpp} in llvm-project
     from 19.5\,s to 10.1\,s.
   \item \textbf{Evidence of exact output}: byte-for-byte comparison with
     stock Git under several option sets on all four repositories and in every

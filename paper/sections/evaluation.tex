@@ -1,7 +1,7 @@
 \section{Evaluation}
 \label{sec:eval}
 
-We ask whether \sys's output is identical to stock Git's (RQ1), how depth
+We ask whether \sys's output is identical to stock Git's on eligible blames (RQ1), how depth
 affects the speedup and why (RQ2), how the best depth depends on the
 repository (RQ3), and what the worker count and the main thread contribute
 (RQ4).
@@ -23,7 +23,8 @@ fresh clone), plain (what \texttt{git gc} writes), and Bloom filters. Linux has
 a merge-heavy history, with only 5\% of its commits on the main line,
 and a large tree: the hardest case for dead branches and for lookahead steps
 without Bloom filters. llvm-project has a near-linear history (five merges) and the most files; most of its commits change other parts of the project, so the
-lookahead walks many commits for each diff, but none on dead branches. SQLite has a small tree and large core files that change very
+lookahead walks many commits for each diff, and almost none on dead branches
+(257 dead origins at depth 256, from overshooting). SQLite has a small tree and large core files that change very
 often.
 
 \begin{table}[t]
@@ -68,27 +69,27 @@ Across a configuration's runs, the fastest and slowest times differ by a
 median of 2--4\% of the median. Each figure and table comes from one
 benchmark run; the same configuration's geometric mean differs between runs
 by at most 3\%, except Linux's hot files with Bloom filters in the grid of
-Figure~\ref{fig:heatmap} (6\%). Worker counts follow the \texttt{--threads} semantics of
+Figure~\ref{fig:heatmap} (6\%). Worker counts follow the \texttt{-{}-threads} semantics of
 \S\ref{sec:design-impl}. Unless stated otherwise, \sys{} uses four workers
 and its default depth.
 
 \subsection{RQ1: Exact Output}
 \label{sec:eval-correctness}
 
-No output differed in any of four checks. \emph{Option sweeps:} 161 blames of 23 git.git files, including renames
+On eligible blames (\S\ref{sec:design-impl}), no output differed in any of four checks. \emph{Option sweeps:} 161 blames of 23 git.git files, including renames
 and merges, in each of the three commit-graph states (483 in all), under
 seven option sets
 (default, line porcelain, \texttt{-w}, the histogram algorithm, \texttt{-L},
-\texttt{--first-parent}, and \texttt{--root} with a revision range), with eight workers; and 686 blames of all
+\texttt{-{}-first-parent}, and \texttt{-{}-root} with a revision range), with eight workers; and 686 blames of all
 17 workloads of each evaluation repository, with and without Bloom filters,
 under the same option sets with eight workers at the default depth (we
 skipped the four llvm-project workload--state pairs whose
 default blame takes over 5\,s; their default output is covered by the benchmarks). Both sweeps compare
-output and error messages. \emph{Benchmarks:} the porcelain output of all
+output, error messages, and exit status. \emph{Benchmarks:} the porcelain output of all
 1,537 benchmarked configurations (workload, state, workers, depth). \emph{Git's tests:} its 15 blame test
 scripts pass as built, with eight workers at the default depth, and with eight workers or one at depth 4, which makes the lookahead refill on the tests'
 short histories (with eight workers, 291 invocations through \sys, 176 of them
-using prefetched diffs).
+using prefetched diffs). A regression script (\texttt{t8016-blame-prefetch.sh}) also passes in all three modes for external text converters and partial clones (\texttt{-{}-no-lazy-fetch}).
 \emph{Sanitizers:} AddressSanitizer and ThreadSanitizer builds ran 24 blames
 on git.git with eight workers and no reports, at depths 1 and 3, which make the
 lookahead refill at nearly every step, and at the Bloom-filter default of
@@ -117,7 +118,7 @@ $1.41\times$ to $1.72\times$ on Linux, $1.29\times$ to $1.92\times$ on SQLite, a
 without a commit-graph, at 64 on Linux with a plain graph and on SQLite
 without Bloom filters, at 256 on Linux and SQLite with Bloom filters, and at
 256--1,024 on llvm-project. Past the peak it falls, steeply on Linux without
-a commit-graph: $1.38\times$ at depth 16, $1.16\times$ at 256, and $1.04\times$ at 1,024. Over the nine repository--state conditions, the best tested depth
+a commit-graph: $1.38\times$ at depth 16, $1.15\times$ at 256, and $1.04\times$ at 1,024. Over the nine repository--state conditions, the best tested depth
 is 11--49\% faster than the worst. On random files, depth barely matters, except on Linux, where depth
 256 costs 3--7\% against depth 16.
 
@@ -246,8 +247,8 @@ further $1.21$--$2.17\times$, most on llvm-project.
 \paragraph{Without Bloom filters, the default is safe but not always best.}
 Without Bloom filters, \sys{} uses $D=16$, because a deeper lookahead can hurt
 badly: on Linux without a commit-graph, depth 256 would cut the hot-file
-speedup from $1.38\times$ to $1.16\times$ and slow random files to
-$0.92\times$. Elsewhere, depth 16 leaves some gain unused. With a plain graph, depth 64 beats it
+speedup from $1.38\times$ to $1.15\times$ and slow random files to
+$0.93\times$. Elsewhere, depth 16 leaves some gain unused. With a plain graph, depth 64 beats it
 on Linux by 6\%. On SQLite, whose small tree makes steps cheap, and on llvm-project, whose near-linear history wastes almost none, deeper lookahead gains
 5--12\%: \texttt{X86ISelLowering.cpp} without a
 commit-graph takes 26.4\,s in stock Git, 21.9\,s at depth 16, and 16.4\,s at
@@ -268,7 +269,7 @@ stock Git (geometric means), and the worst at $0.90\times$ (Linux's
   \caption{Speedup over stock Git in the same commit-graph state on the hot
     files against the number of
     worker threads at \sys's default depth, geometric mean. ``stock'' is
-    \texttt{--threads=1}, stock Git's code path; one worker is set through
+    \texttt{-{}-threads=1}, stock Git's code path; one worker is set through
     the test variable. The horizontal axis is categorical, not numeric.}
   \label{fig:threads}
 \end{figure*}
@@ -330,5 +331,4 @@ The default depths were fixed on git.git before these measurements; the best
 depths in Table~\ref{tab:conditions} were chosen afterwards and are
 optimistic. Five hot and twelve size-stratified random files per repository,
 at one revision each, are few. We did not compare against eagerly diffing every commit that touches the
-file (\S\ref{sec:bg-why}). All runs are on one laptop, so results on servers with many cores, or
-with cold caches, may differ.
+file (\S\ref{sec:bg-why}). All runs are on one laptop (where runs above four threads spill onto efficiency cores), so servers with many homogeneous cores or cold caches may differ.

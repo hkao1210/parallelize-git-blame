@@ -10,7 +10,9 @@ which pairs it needs.
 
 \sys, a patch to Git, runs a speculative lookahead on the main thread ahead of
 blame's walk, in the same order, and queues the diffs the walk will need for
-worker threads; the walk replays them in order, so output is byte-identical.
+worker threads. For the blames it parallelizes, the walk replays these diffs
+in order and preserves stock Git's line attribution. Partial clones and paths
+that require external text conversion use the stock walk.
 How far ahead to look is the central question: each step costs main-thread
 time, and most steps produce no diff. A precomputed diff helps most if it finishes before the walk reaches it, so the lookahead must stay ahead of the
 walk by at least the time one diff takes. When the walk is faster, as with Git's changed-path Bloom filters, it passes more commits during one diff, so the lookahead must be deeper. We evaluate \sys{} on three large repositories with different histories:
