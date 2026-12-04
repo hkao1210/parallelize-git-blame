@@ -1,7 +1,7 @@
 \section{Design of \sys}
 \label{sec:design}
 
-\sys{} adds one option to \texttt{git blame}, \texttt{--threads=<n>}. With
+\sys{} adds one option to \texttt{git blame}, \texttt{-{}-threads=<n>}. With
 $n=1$, the default, stock Git's code runs; the hooks the patch adds to it
 return at once. With $n>1$, three
 pieces are added to blame's main loop: a \textbf{lookahead} that runs ahead of the loop in the same order and queues the diffs the loop will
@@ -131,7 +131,7 @@ records of its diffs, until the blame ends, so $D$ bounds how far ahead it
 runs but not how much it holds: the origins held grow with the history
 walked (583,106 for llvm-project's \texttt{X86ISelLowering.cpp}), and peak
 memory is 1.05--1.22$\times$ stock Git's on hot files
-(\S\ref{sec:eval-threads}). Versions it loads are counted in \texttt{--show-stats} only when the
+(\S\ref{sec:eval-threads}). Versions it loads are counted in \texttt{-{}-show-stats} only when the
 main loop reaches the point where stock Git would read them, so dead-branch
 loads are excluded from this count.
 
@@ -139,7 +139,7 @@ loads are excluded from this count.
 \label{sec:design-impl}
 
 \sys{} falls back to the stock path for move and copy detection,
-\texttt{--reverse}, ignored revisions (which GitLens passes automatically
+\texttt{-{}-reverse}, ignored revisions (which GitLens passes automatically
 when a repository lists them), and builds without pthreads. It also uses
 the stock walk in partial clones, where a speculative read could fetch a
 promised object, and for paths that use an external text converter, which
@@ -148,7 +148,7 @@ lookahead if blame follows a rename to a converted path. A configured
 default converter also selects the stock walk when text conversion is enabled.
 The working-tree version is diffed inline. Trace2's Bloom filter counters
 include the lookahead's queries. The patch adds about 600 lines to Git v2.54.0, almost all in
-\texttt{blame.c}. As with Git's other \texttt{--threads} options, $n$ counts worker threads:
+\texttt{blame.c}. As with Git's other \texttt{-{}-threads} options, $n$ counts worker threads:
 0 means one per CPU, and 1 means no threading, which here runs the stock
 code path. A single worker gains little (\S\ref{sec:eval-threads})
 and is reachable only through a test variable. Idle workers wait on the queue. Going from four to eight workers changed speedups by between 1\% slower

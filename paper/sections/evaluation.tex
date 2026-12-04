@@ -68,7 +68,7 @@ Across a configuration's runs, the fastest and slowest times differ by a
 median of 2--4\% of the median. Each figure and table comes from one
 benchmark run; the same configuration's geometric mean differs between runs
 by at most 3\%, except Linux's hot files with Bloom filters in the grid of
-Figure~\ref{fig:heatmap} (6\%). Worker counts follow the \texttt{--threads} semantics of
+Figure~\ref{fig:heatmap} (6\%). Worker counts follow the \texttt{-{}-threads} semantics of
 \S\ref{sec:design-impl}. Unless stated otherwise, \sys{} uses four workers
 and its default depth.
 
@@ -79,7 +79,7 @@ No output differed in any of four checks. \emph{Option sweeps:} 161 blames of 23
 and merges, in each of the three commit-graph states (483 in all), under
 seven option sets
 (default, line porcelain, \texttt{-w}, the histogram algorithm, \texttt{-L},
-\texttt{--first-parent}, and \texttt{--root} with a revision range), with eight workers; and 686 blames of all
+\texttt{-{}-first-parent}, and \texttt{-{}-root} with a revision range), with eight workers; and 686 blames of all
 17 workloads of each evaluation repository, with and without Bloom filters,
 under the same option sets with eight workers at the default depth (we
 skipped the four llvm-project workload--state pairs whose
@@ -268,7 +268,7 @@ stock Git (geometric means), and the worst at $0.90\times$ (Linux's
   \caption{Speedup over stock Git in the same commit-graph state on the hot
     files against the number of
     worker threads at \sys's default depth, geometric mean. ``stock'' is
-    \texttt{--threads=1}, stock Git's code path; one worker is set through
+    \texttt{-{}-threads=1}, stock Git's code path; one worker is set through
     the test variable. The horizontal axis is categorical, not numeric.}
   \label{fig:threads}
 \end{figure*}

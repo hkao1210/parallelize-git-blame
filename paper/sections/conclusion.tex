@@ -10,7 +10,7 @@ matters most to a waiting user where blame takes seconds, as on
 \texttt{X86ISelLowering.cpp} (19.5\,s to 10.1\,s). Change frequency alone is
 not enough: \texttt{bpf\_verifier.h} changes often
 but has cheap diffs and slows to $0.86\times$. Randomly sampled files cost up to 4\% on average and 10\% at worst, so
-\texttt{--threads} stays opt-in and suits users who blame large, actively
+\texttt{-{}-threads} stays opt-in and suits users who blame large, actively
 developed files. Editors that annotate the open file, such as GitLens, are a
 natural further use, which we leave open. Our results suggest a simple rule, which remains to be tested
 on other files and machines: enable it in repositories with Bloom filters for
