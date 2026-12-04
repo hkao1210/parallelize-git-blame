@@ -14,7 +14,7 @@
 %% ======================================================================
 
 %% ---------------- 模式切換：只需改這一行 ----------------
-%%   true  = 投稿版（匿名、無行號、有頁碼、不印 CCS/ACM Reference）
+%%   true  = 投稿版（匿名、有行號、有頁碼、不印 CCS/ACM Reference）
 %%   false = Camera-ready 最終版（錄取後使用）
 \newif\ifsubmission
 \submissiontrue
@@ -22,8 +22,8 @@
 %% --------------------------------------------------------
 
 \ifsubmission
-  %% 投稿版：不加 review 選項，避免頁邊行號觸發 HotCRP 格式檢查
-  \documentclass[sigplan,10pt,anonymous]{acmart}
+  %% 投稿版：NTU-PP-MiniConf 規定行號必須可見，故加 review 選項（頁邊行號，不影響版面）
+  \documentclass[sigplan,10pt,anonymous,review]{acmart}
   \settopmatter{printfolios=true,printccs=false,printacmref=false}
 \else
   %% Camera-ready：ACM 寄來的 rights 資訊請填在下方

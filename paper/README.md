@@ -33,11 +33,11 @@ latexmkrc, Makefile       編譯設定
 `main.tex` 開頭只需改一行：
 
 ```latex
-\submissiontrue      % 投稿版：匿名、有頁碼、無行號、不印 CCS / ACM Reference
+\submissiontrue      % 投稿版：匿名、有頁碼、有行號、不印 CCS / ACM Reference
 %\submissionfalse    % camera-ready：錄取後使用
 ```
 
-投稿版不使用 `review` 選項，因為它會在頁邊加行號，可能觸發 HotCRP 的格式檢查。作者資訊請照常填寫，`anonymous` 選項會自動隱藏，致謝（`acks`）也會自動隱藏。
+投稿版使用 `review` 選項在頁邊加行號，因為 NTU-PP-MiniConf 規定投稿 PDF 必須看得到行號（行號不影響版面）。作者資訊請照常填寫，`anonymous` 選項會自動隱藏，致謝（`acks`）也會自動隱藏。
 
 錄取後切換成 `\submissionfalse`，並把 ACM rights 確認信中的 `\setcopyright`、`\acmBooktitle`、`\acmISBN`、`\acmDOI` 換成正確內容。PPoPP 2027 起全面 Open Access，授權為 CC-BY 或 CC-BY-NC-ND 二選一（範本預設 CC-BY，用 `\setcctype{by-nc-nd}` 切換）。
 
