@@ -1,14 +1,14 @@
 [
  {
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
-  "workloads": "/Users/daniel/Projects/parallelize-git-blame/results/eval/workloads_sqlite.json"
+  "repo": ".bench-workloads-eval/sqlite.git",
+  "workloads": "results/eval/workloads_sqlite.json"
  },
  {
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
-  "workloads": "/Users/daniel/Projects/parallelize-git-blame/results/eval/workloads_llvm-project.json"
+  "repo": ".bench-workloads-eval/llvm-project.git",
+  "workloads": "results/eval/workloads_llvm-project.json"
  },
  {
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
-  "workloads": "/Users/daniel/Projects/parallelize-git-blame/results/eval/workloads_linux.json"
+  "repo": ".bench-workloads-eval/linux.git",
+  "workloads": "results/eval/workloads_linux.json"
  }
 ]

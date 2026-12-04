@@ -1,7 +1,7 @@
 [
  {
   "name": "sqlite:src/sqliteInt.h",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/sqliteInt.h",
   "kind": "hot",
@@ -11,7 +11,7 @@
  },
  {
   "name": "sqlite:src/select.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/select.c",
   "kind": "hot",
@@ -21,7 +21,7 @@
  },
  {
   "name": "sqlite:src/expr.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/expr.c",
   "kind": "hot",
@@ -31,7 +31,7 @@
  },
  {
   "name": "sqlite:src/where.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/where.c",
   "kind": "hot",
@@ -41,7 +41,7 @@
  },
  {
   "name": "sqlite:src/vdbe.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "path": "src/vdbe.c",
   "kind": "hot",

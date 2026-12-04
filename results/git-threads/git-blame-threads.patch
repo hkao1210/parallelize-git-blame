@@ -661,7 +661,7 @@ index a3c49d1..bb287f8 100644
 +		porigin->prefetched = origin->prefetched;
  		origin->file.ptr = NULL;
 +		origin->prefetched = 0;
-+	} else if (porigin->prefetched && origin->file.ptr) {
++	} else if (porigin->prefetched && origin->file.ptr && !origin->prefetched) {
 +		/* stock git would have stolen origin's file instead of reading this one */
 +		porigin->prefetched = 0;
  	}

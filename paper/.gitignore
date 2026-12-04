@@ -7,4 +7,5 @@
 *.out
 *.synctex.gz
 *.toc
+*.cut
 main.pdf

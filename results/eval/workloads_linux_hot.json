@@ -1,7 +1,7 @@
 [
  {
   "name": "linux:kernel/bpf/verifier.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "repo": ".bench-workloads-eval/linux.git",
   "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
   "path": "kernel/bpf/verifier.c",
   "kind": "hot",
@@ -11,7 +11,7 @@
  },
  {
   "name": "linux:sound/hda/codecs/realtek/alc269.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "repo": ".bench-workloads-eval/linux.git",
   "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
   "path": "sound/hda/codecs/realtek/alc269.c",
   "kind": "hot",
@@ -21,7 +21,7 @@
  },
  {
   "name": "linux:kernel/sched/ext/ext.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "repo": ".bench-workloads-eval/linux.git",
   "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
   "path": "kernel/sched/ext/ext.c",
   "kind": "hot",
@@ -31,7 +31,7 @@
  },
  {
   "name": "linux:fs/smb/server/smb2pdu.c",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "repo": ".bench-workloads-eval/linux.git",
   "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
   "path": "fs/smb/server/smb2pdu.c",
   "kind": "hot",
@@ -41,7 +41,7 @@
  },
  {
   "name": "linux:include/linux/bpf_verifier.h",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "repo": ".bench-workloads-eval/linux.git",
   "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
   "path": "include/linux/bpf_verifier.h",
   "kind": "hot",

@@ -2,7 +2,7 @@
  "sqlite": {
   "url": "https://github.com/sqlite/sqlite.git",
   "condition": "small tree, large core files changed very often",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/sqlite.git",
+  "repo": ".bench-workloads-eval/sqlite.git",
   "revision": "7177fbb7561f2181af0dd41475da7144fd3b66ba",
   "commits": 33452,
   "merges": 2437,
@@ -15,7 +15,7 @@
  "llvm-project": {
   "url": "https://github.com/llvm/llvm-project.git",
   "condition": "linear history, very large tree, very sparse changes per file",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/llvm-project.git",
+  "repo": ".bench-workloads-eval/llvm-project.git",
   "revision": "6b87a4304ff47b0787d8d9fab10317471c7bda61",
   "commits": 611491,
   "merges": 5,
@@ -28,7 +28,7 @@
  "linux": {
   "url": "https://github.com/torvalds/linux.git",
   "condition": "merge-heavy history, large tree, sparse changes per file",
-  "repo": "/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/linux.git",
+  "repo": ".bench-workloads-eval/linux.git",
   "revision": "19cc08c1a6a650f8e54c0461ff198be6448f425d",
   "commits": 1509209,
   "merges": 113948,

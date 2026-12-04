@@ -70,7 +70,7 @@ This paper makes the following contributions:
     histories (Linux, llvm-project, and SQLite), each in three commit-graph
     states (\S\ref{sec:eval}). With Bloom filters, \sys{} makes blame of
     frequently changed files $1.30$--$1.92\times$ faster, on top of what
-    the filters gain on their own. Linux's \texttt{verifier.c} drops from
+    the commit-graph and its filters gain. Linux's \texttt{verifier.c} drops from
     1.41\,s to 0.59\,s and llvm-project's \texttt{X86ISelLowering.cpp}
     from 19.5\,s to 10.1\,s.
   \item \textbf{Evidence of exact output}: byte-for-byte comparison with

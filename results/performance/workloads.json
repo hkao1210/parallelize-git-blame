@@ -288,7 +288,7 @@
   {
     "name": "persistent",
     "kind": "generated",
-    "repo": "/Users/howardkao/.t3/projects/parallelize-git-blame/.bench-workloads/persistent",
+    "repo": ".bench-workloads/persistent",
     "revision": "aa88eaf04f641769fc2affdb764c8d9513cb2f60",
     "path": "file.txt",
     "source": "bench/prepare.py",
@@ -400,7 +400,7 @@
   {
     "name": "recent_rewrite",
     "kind": "generated",
-    "repo": "/Users/howardkao/.t3/projects/parallelize-git-blame/.bench-workloads/recent_rewrite",
+    "repo": ".bench-workloads/recent_rewrite",
     "revision": "0a963725954b33a007d43c562c67c29fa7283c6f",
     "path": "file.txt",
     "source": "bench/prepare.py",
