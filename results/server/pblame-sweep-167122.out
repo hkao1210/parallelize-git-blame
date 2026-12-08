@@ -1,0 +1,126 @@
+== 2026-12-08 08:02:39 node futaba, CPUs 0-3,72-75, load 1.49 1.45 1.05
+== jobs on this node
+167122 1031 8 pblame-sweep
+== 2026-12-08 08:02:39 commit-graph state plain set
+sqlite:src/sqliteInt.h                   stock                median    1849.5 ms   1.00x  rss   297.6 MB (1.00x)
+sqlite:src/sqliteInt.h                   threads=1            median    1850.5 ms   1.00x  rss   299.5 MB (1.01x)
+sqlite:src/sqliteInt.h                   threads=2:1          median    2038.0 ms   0.91x  rss   304.0 MB (1.02x) depth 16 hit 1566 waited 1254 missed 43 dead 1690
+sqlite:src/sqliteInt.h                   threads=2            median    1886.4 ms   0.98x  rss   305.2 MB (1.03x) depth 16 hit 2266 waited 568 missed 30 dead 1690
+sqlite:src/sqliteInt.h                   threads=4            median    1894.5 ms   0.98x  rss   305.1 MB (1.03x) depth 16 hit 2368 waited 478 missed 18 dead 1690
+sqlite:src/sqliteInt.h                   threads=7            median    1903.9 ms   0.97x  rss   309.7 MB (1.04x) depth 16 hit 2431 waited 416 missed 17 dead 1690
+sqlite:src/sqliteInt.h                   threads=8            median    1905.7 ms   0.97x  rss   310.3 MB (1.04x) depth 16 hit 2443 waited 404 missed 17 dead 1690
+sqlite:src/select.c                      stock                median    1242.4 ms   1.00x  rss   248.9 MB (1.00x)
+sqlite:src/select.c                      threads=1            median    1242.1 ms   1.00x  rss   250.6 MB (1.01x)
+sqlite:src/select.c                      threads=2:1          median    1127.8 ms   1.10x  rss   257.3 MB (1.03x) depth 16 hit 721 waited 947 missed 133 dead 677
+sqlite:src/select.c                      threads=2            median     990.1 ms   1.25x  rss   257.0 MB (1.03x) depth 16 hit 1068 waited 612 missed 121 dead 677
+sqlite:src/select.c                      threads=4            median     978.3 ms   1.27x  rss   259.2 MB (1.04x) depth 16 hit 1256 waited 429 missed 116 dead 677
+sqlite:src/select.c                      threads=7            median     993.1 ms   1.25x  rss   262.5 MB (1.05x) depth 16 hit 1188 waited 497 missed 115 dead 677
+sqlite:src/select.c                      threads=8            median     991.4 ms   1.25x  rss   264.2 MB (1.06x) depth 16 hit 1201 waited 485 missed 115 dead 677
+sqlite:src/expr.c                        stock                median     784.7 ms   1.00x  rss   232.1 MB (1.00x)
+sqlite:src/expr.c                        threads=1            median     784.1 ms   1.00x  rss   232.2 MB (1.00x)
+sqlite:src/expr.c                        threads=2:1          median     687.8 ms   1.14x  rss   237.7 MB (1.02x) depth 16 hit 723 waited 798 missed 85 dead 682
+sqlite:src/expr.c                        threads=2            median     595.3 ms   1.32x  rss   239.5 MB (1.03x) depth 16 hit 1050 waited 485 missed 70 dead 682
+sqlite:src/expr.c                        threads=4            median     592.3 ms   1.32x  rss   241.8 MB (1.04x) depth 16 hit 1152 waited 391 missed 63 dead 682
+sqlite:src/expr.c                        threads=7            median     602.6 ms   1.30x  rss   244.4 MB (1.05x) depth 16 hit 1172 waited 374 missed 59 dead 682
+sqlite:src/expr.c                        threads=8            median     604.1 ms   1.30x  rss   244.9 MB (1.06x) depth 16 hit 1160 waited 385 missed 59 dead 682
+sqlite:src/where.c                       stock                median    1305.8 ms   1.00x  rss   267.2 MB (1.00x)
+sqlite:src/where.c                       threads=1            median    1304.4 ms   1.00x  rss   268.4 MB (1.00x)
+sqlite:src/where.c                       threads=2:1          median    1190.3 ms   1.10x  rss   278.6 MB (1.04x) depth 16 hit 879 waited 1016 missed 31 dead 932
+sqlite:src/where.c                       threads=2            median    1009.2 ms   1.29x  rss   279.4 MB (1.05x) depth 16 hit 1311 waited 593 missed 22 dead 932
+sqlite:src/where.c                       threads=4            median     977.2 ms   1.34x  rss   283.9 MB (1.06x) depth 16 hit 1482 waited 435 missed 9 dead 932
+sqlite:src/where.c                       threads=7            median    1000.6 ms   1.30x  rss   286.0 MB (1.07x) depth 16 hit 1595 waited 324 missed 7 dead 932
+sqlite:src/where.c                       threads=8            median     998.7 ms   1.31x  rss   286.3 MB (1.07x) depth 16 hit 1558 waited 361 missed 7 dead 932
+sqlite:src/vdbe.c                        stock                median    1606.5 ms   1.00x  rss   267.4 MB (1.00x)
+sqlite:src/vdbe.c                        threads=1            median    1605.3 ms   1.00x  rss   268.6 MB (1.00x)
+sqlite:src/vdbe.c                        threads=2:1          median    1458.2 ms   1.10x  rss   278.2 MB (1.04x) depth 16 hit 740 waited 1572 missed 54 dead 1034
+sqlite:src/vdbe.c                        threads=2            median    1196.6 ms   1.34x  rss   277.5 MB (1.04x) depth 16 hit 1374 waited 956 missed 37 dead 1034
+sqlite:src/vdbe.c                        threads=4            median    1151.0 ms   1.40x  rss   282.5 MB (1.06x) depth 16 hit 1613 waited 735 missed 19 dead 1034
+sqlite:src/vdbe.c                        threads=7            median    1188.9 ms   1.35x  rss   284.2 MB (1.06x) depth 16 hit 1723 waited 627 missed 17 dead 1034
+sqlite:src/vdbe.c                        threads=8            median    1188.6 ms   1.35x  rss   285.3 MB (1.07x) depth 16 hit 1730 waited 620 missed 17 dead 1034
+sqlite:ext/jni/src/org/sqlite/jni/capi/T stock                median      24.6 ms   1.00x  rss    45.2 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=1            median      24.3 ms   1.01x  rss    45.0 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=2:1          median      25.9 ms   0.95x  rss    46.2 MB (1.02x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=2            median      26.2 ms   0.94x  rss    46.2 MB (1.02x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4            median      26.5 ms   0.93x  rss    46.1 MB (1.02x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=7            median      26.0 ms   0.94x  rss    46.3 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=8            median      26.5 ms   0.93x  rss    46.1 MB (1.02x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                stock                median     240.9 ms   1.00x  rss   162.5 MB (1.00x)
+sqlite:src/test_loadext.c                threads=1            median     237.9 ms   1.01x  rss   162.5 MB (1.00x)
+sqlite:src/test_loadext.c                threads=2:1          median     248.8 ms   0.97x  rss   167.0 MB (1.03x) depth 16 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=2            median     249.3 ms   0.97x  rss   166.9 MB (1.03x) depth 16 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=4            median     249.5 ms   0.97x  rss   166.9 MB (1.03x) depth 16 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=7            median     247.0 ms   0.98x  rss   166.9 MB (1.03x) depth 16 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=8            median     248.6 ms   0.97x  rss   167.0 MB (1.03x) depth 16 hit 5 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    stock                median      15.5 ms   1.00x  rss    28.6 MB (1.00x)
+sqlite:tool/winmain.c                    threads=1            median      15.3 ms   1.01x  rss    28.6 MB (1.00x)
+sqlite:tool/winmain.c                    threads=2:1          median      16.1 ms   0.96x  rss    29.8 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=2            median      16.1 ms   0.96x  rss    29.7 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=4            median      16.3 ms   0.95x  rss    28.9 MB (1.01x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=7            median      15.5 ms   1.00x  rss    29.8 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=8            median      15.7 ms   0.99x  rss    29.8 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/fts3/fts3_tokenize_vtab.c     stock                median      74.8 ms   1.00x  rss    94.8 MB (1.00x)
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=1            median      72.8 ms   1.03x  rss    94.4 MB (1.00x)
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=2:1          median      79.3 ms   0.94x  rss    98.0 MB (1.03x) depth 16 hit 11 waited 3 missed 0 dead 15
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=2            median      78.8 ms   0.95x  rss    98.1 MB (1.03x) depth 16 hit 9 waited 4 missed 0 dead 15
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4            median      80.5 ms   0.93x  rss    98.0 MB (1.03x) depth 16 hit 8 waited 3 missed 0 dead 15
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=7            median      79.7 ms   0.94x  rss    98.0 MB (1.03x) depth 16 hit 7 waited 5 missed 0 dead 15
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=8            median      79.9 ms   0.94x  rss    98.1 MB (1.03x) depth 16 hit 8 waited 6 missed 0 dead 15
+sqlite:ext/rtree/test_rtreedoc.c         stock                median      34.2 ms   1.00x  rss    62.3 MB (1.00x)
+sqlite:ext/rtree/test_rtreedoc.c         threads=1            median      33.6 ms   1.02x  rss    61.4 MB (0.99x)
+sqlite:ext/rtree/test_rtreedoc.c         threads=2:1          median      36.6 ms   0.93x  rss    62.6 MB (1.00x) depth 16 hit 4 waited 1 missed 1 dead 1
+sqlite:ext/rtree/test_rtreedoc.c         threads=2            median      36.7 ms   0.93x  rss    63.2 MB (1.01x) depth 16 hit 3 waited 2 missed 0 dead 1
+sqlite:ext/rtree/test_rtreedoc.c         threads=4            median      37.7 ms   0.91x  rss    62.6 MB (1.00x) depth 16 hit 3 waited 3 missed 0 dead 1
+sqlite:ext/rtree/test_rtreedoc.c         threads=7            median      37.4 ms   0.91x  rss    63.4 MB (1.02x) depth 16 hit 2 waited 4 missed 0 dead 1
+sqlite:ext/rtree/test_rtreedoc.c         threads=8            median      37.4 ms   0.91x  rss    63.2 MB (1.01x) depth 16 hit 4 waited 2 missed 0 dead 1
+sqlite:ext/jni/src/org/sqlite/jni/capi/A stock                median      23.8 ms   1.00x  rss    45.0 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=1            median      23.9 ms   1.00x  rss    43.9 MB (0.97x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=2:1          median      25.6 ms   0.93x  rss    46.1 MB (1.02x) depth 16 hit 3 waited 0 missed 0 dead 16
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=2            median      25.6 ms   0.93x  rss    46.1 MB (1.02x) depth 16 hit 3 waited 0 missed 0 dead 16
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4            median      25.6 ms   0.93x  rss    46.1 MB (1.02x) depth 16 hit 4 waited 0 missed 0 dead 16
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=7            median      25.6 ms   0.93x  rss    46.0 MB (1.02x) depth 16 hit 4 waited 0 missed 0 dead 16
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=8            median      25.4 ms   0.94x  rss    46.2 MB (1.02x) depth 16 hit 4 waited 0 missed 0 dead 16
+sqlite:tool/lempar.c                     stock                median     159.8 ms   1.00x  rss   103.8 MB (1.00x)
+sqlite:tool/lempar.c                     threads=1            median     156.0 ms   1.02x  rss   103.9 MB (1.00x)
+sqlite:tool/lempar.c                     threads=2:1          median     167.9 ms   0.95x  rss   107.7 MB (1.04x) depth 16 hit 101 waited 27 missed 2 dead 7
+sqlite:tool/lempar.c                     threads=2            median     167.0 ms   0.96x  rss   107.6 MB (1.04x) depth 16 hit 119 waited 11 missed 0 dead 7
+sqlite:tool/lempar.c                     threads=4            median     167.4 ms   0.95x  rss   107.6 MB (1.04x) depth 16 hit 116 waited 14 missed 0 dead 7
+sqlite:tool/lempar.c                     threads=7            median     167.1 ms   0.96x  rss   107.6 MB (1.04x) depth 16 hit 111 waited 19 missed 0 dead 7
+sqlite:tool/lempar.c                     threads=8            median     168.7 ms   0.95x  rss   107.6 MB (1.04x) depth 16 hit 110 waited 20 missed 0 dead 7
+sqlite:src/vtab.c                        stock                median     368.3 ms   1.00x  rss   208.1 MB (1.00x)
+sqlite:src/vtab.c                        threads=1            median     365.8 ms   1.01x  rss   208.1 MB (1.00x)
+sqlite:src/vtab.c                        threads=2:1          median     374.9 ms   0.98x  rss   211.2 MB (1.02x) depth 16 hit 265 waited 2 missed 1 dead 205
+sqlite:src/vtab.c                        threads=2            median     375.2 ms   0.98x  rss   211.1 MB (1.01x) depth 16 hit 265 waited 3 missed 0 dead 205
+sqlite:src/vtab.c                        threads=4            median     377.6 ms   0.98x  rss   212.2 MB (1.02x) depth 16 hit 265 waited 3 missed 0 dead 205
+sqlite:src/vtab.c                        threads=7            median     375.8 ms   0.98x  rss   211.4 MB (1.02x) depth 16 hit 265 waited 3 missed 0 dead 205
+sqlite:src/vtab.c                        threads=8            median     377.7 ms   0.98x  rss   211.4 MB (1.02x) depth 16 hit 263 waited 5 missed 0 dead 205
+sqlite:test/sessionfuzz.c                stock                median     249.9 ms   1.00x  rss   168.7 MB (1.00x)
+sqlite:test/sessionfuzz.c                threads=1            median     255.0 ms   0.98x  rss   168.8 MB (1.00x)
+sqlite:test/sessionfuzz.c                threads=2:1          median     264.8 ms   0.94x  rss   171.1 MB (1.01x) depth 16 hit 6 waited 2 missed 0 dead 16
+sqlite:test/sessionfuzz.c                threads=2            median     258.3 ms   0.97x  rss   170.9 MB (1.01x) depth 16 hit 7 waited 1 missed 0 dead 16
+sqlite:test/sessionfuzz.c                threads=4            median     259.1 ms   0.96x  rss   170.8 MB (1.01x) depth 16 hit 7 waited 1 missed 0 dead 16
+sqlite:test/sessionfuzz.c                threads=7            median     262.3 ms   0.95x  rss   170.9 MB (1.01x) depth 16 hit 7 waited 1 missed 0 dead 16
+sqlite:test/sessionfuzz.c                threads=8            median     258.7 ms   0.97x  rss   170.9 MB (1.01x) depth 16 hit 6 waited 2 missed 0 dead 16
+sqlite:src/os_win.c                      stock                median     463.8 ms   1.00x  rss   211.2 MB (1.00x)
+sqlite:src/os_win.c                      threads=1            median     462.7 ms   1.00x  rss   211.3 MB (1.00x)
+sqlite:src/os_win.c                      threads=2:1          median     439.2 ms   1.06x  rss   216.9 MB (1.03x) depth 16 hit 313 waited 273 missed 9 dead 442
+sqlite:src/os_win.c                      threads=2            median     407.0 ms   1.14x  rss   217.1 MB (1.03x) depth 16 hit 438 waited 154 missed 3 dead 442
+sqlite:src/os_win.c                      threads=4            median     406.4 ms   1.14x  rss   216.9 MB (1.03x) depth 16 hit 445 waited 147 missed 3 dead 442
+sqlite:src/os_win.c                      threads=7            median     410.2 ms   1.13x  rss   219.2 MB (1.04x) depth 16 hit 458 waited 134 missed 3 dead 442
+sqlite:src/os_win.c                      threads=8            median     414.6 ms   1.12x  rss   221.4 MB (1.05x) depth 16 hit 455 waited 137 missed 3 dead 442
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp stock                median      75.8 ms   1.00x  rss    73.5 MB (1.00x)
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=1            median      75.1 ms   1.01x  rss    73.5 MB (1.00x)
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=2:1          median      77.8 ms   0.97x  rss    74.6 MB (1.01x) depth 16 hit 113 waited 26 missed 1 dead 101
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=2            median      76.0 ms   1.00x  rss    75.7 MB (1.03x) depth 16 hit 119 waited 20 missed 1 dead 101
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4            median      76.5 ms   0.99x  rss    75.8 MB (1.03x) depth 16 hit 116 waited 23 missed 1 dead 101
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=7            median      77.6 ms   0.98x  rss    76.8 MB (1.05x) depth 16 hit 117 waited 22 missed 1 dead 101
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=8            median      77.2 ms   0.98x  rss    77.1 MB (1.05x) depth 16 hit 118 waited 21 missed 1 dead 101
+sqlite:src/vdbeaux.c                     stock                median     906.7 ms   1.00x  rss   242.5 MB (1.00x)
+sqlite:src/vdbeaux.c                     threads=1            median     906.4 ms   1.00x  rss   241.1 MB (0.99x)
+sqlite:src/vdbeaux.c                     threads=2:1          median     885.5 ms   1.02x  rss   245.5 MB (1.01x) depth 16 hit 918 waited 538 missed 23 dead 868
+sqlite:src/vdbeaux.c                     threads=2            median     825.6 ms   1.10x  rss   244.5 MB (1.01x) depth 16 hit 1216 waited 253 missed 10 dead 868
+sqlite:src/vdbeaux.c                     threads=4            median     822.0 ms   1.10x  rss   248.9 MB (1.03x) depth 16 hit 1258 waited 214 missed 7 dead 868
+sqlite:src/vdbeaux.c                     threads=7            median     836.7 ms   1.08x  rss   250.0 MB (1.03x) depth 16 hit 1298 waited 177 missed 4 dead 868
+sqlite:src/vdbeaux.c                     threads=8            median     835.5 ms   1.09x  rss   251.8 MB (1.04x) depth 16 hit 1320 waited 154 missed 4 dead 868
+== 2026-12-08 08:10:46 done, load 1.40 1.41 1.20
+== jobs on this node
+167122 1031 8 pblame-sweep

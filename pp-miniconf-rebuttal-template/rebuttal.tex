@@ -1,0 +1,139 @@
+%% ======================================================================
+%%  NTU-PP-MiniConf 2026 — Author Rebuttal Template (ONE page)
+%%  Same format as the paper: acmart + sigplan + 10pt, two-column.
+%%
+%%  RULES (violations may be ignored by reviewers/ACs or desk-rejected):
+%%    * Exactly ONE page in total, including figures, tables and references.
+%%    * Do NOT change the format: no \vspace, \small/\footnotesize for body
+%%      text, margin/spacing/font changes, or \baselinestretch tricks.
+%%      Caption >= 9pt; text inside figures/tables >= 8pt.
+%%    * Keep it anonymous (no names, affiliations, or identifying links).
+%%    * No external links to new material (code, videos, extra results).
+%%    * You may add new results, figures or tables that respond to the
+%%      reviewers, but do not add new contributions unrelated to the reviews.
+%% ======================================================================
+\documentclass[sigplan,10pt,anonymous]{acmart}
+\settopmatter{printfolios=false,printccs=false,printacmref=false}
+\setcopyright{none}
+\acmConference[NTU-PP-MiniConf '26]{NTU Parallel Programming MiniConf}{December 2026}{Taipei, Taiwan}
+\acmYear{2026}\acmISBN{}\acmDOI{}
+\renewcommand\footnotetextcopyrightpermission[1]{} % no copyright box
+
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+
+%% ---- Fill in your paper number and title ----
+\newcommand{\papernum}{37}
+\newcommand{\papertitle}{Pblame: Speeding Up Git Blame with Speculative Lookahead}
+
+\begin{document}
+\title{Rebuttal for Paper \#\papernum: \papertitle}
+\author{Anonymous Authors}
+\maketitle
+
+%% Use the reviewer IDs shown on OpenReview (e.g., Reviewer poT9).
+%% Tip: quote each concern briefly, then answer it.
+
+\begin{figure}[t]
+  \includegraphics[width=\columnwidth]{hardware}
+  \caption{Worker scaling, SQLite's five hot files, default depth:
+    geometric-mean speedup over stock Git in the same commit-graph state.
+    Solid: Apple M4 (paper's Figure~4). Dashed: Xeon 8352V, four physical
+    cores.}
+  \label{fig:hardware}
+\end{figure}
+
+\section*{Reviewer 5TvX}
+\textbf{W1/Q1: Files with large $p$.}
+We chose hot files by change count before any timing: $p$ comes from
+profiling, so choosing by it would select on the outcome. Over the 30
+profiled hot-file conditions, speedup follows $p$ closely (Spearman
+$\rho=0.95$): all 12 with $p\ge0.5$ reach $1.47$--$2.40\times$, the 7 with
+$p<0.1$ only $0.86$--$1.03\times$.
+
+\textbf{W2/Q2: Homogeneous cores.}
+We repeated the SQLite worker sweep on a Xeon Platinum 8352V server with
+identical cores (four physical cores per job), with the paper's source,
+patch, flags, workloads and output checks
+(Figure~\ref{fig:hardware}). In every state it saturates like the M4:
+two to four workers add at most 5\%, eight add nothing. The plateau comes
+from the serial main thread, not from efficiency cores. The Xeon's
+speedups are lower (by 10--22\% at four workers). Profiling stock blame on
+both machines shows why with Bloom filters: reading file versions
+(decompression, serial) is $3.8\times$ slower on the Xeon but xdiff only
+$2.0\times$, so $p$ falls from 61\% to 51\% and the bound $1/(1-p)$ from
+$2.53$ to $2.05\times$ ($-19$\%, measured $-22$\%). Without a commit-graph
+$p$ barely changes (43\% vs.\ 41\%); there the lookahead itself costs more
+on the Xeon (67\% vs.\ 60\% of stock time).
+
+\textbf{W3/Q3: Eager baseline.}
+Eager is the same binary with no depth cap: the first lookahead step walks
+the whole history and queues every diff, so liveness never prunes, and
+workers diff while it walks. With four workers, the
+default beats eager on hot files in all nine conditions, by 3--65\%
+(Table~\ref{tab:eager}); so does $D{=}1024$, which is thus no stand-in. On
+llvm-project eager is slower than stock: it walks up to $\sim$265k commits,
+though blame stops long before the root. It needs
+$2.0$--$4.0\times$ stock Git's memory (default: $1.1$--$1.2\times$). On
+random files it never wins: within 2\% of the default on SQLite and
+llvm-project, 7--15\% slower on Linux. All 153 outputs were byte-identical.
+
+\begin{table}[t]
+  \caption{Hot files, four workers: speedup over stock Git (geometric mean)
+    at the default depth / with eager diffing.}
+  \label{tab:eager}
+  \begin{tabular}{lccc}
+    \toprule
+    Repository & No graph & Graph & Bloom \\
+    \midrule
+    Linux        & 1.40 / 1.02 & 1.46 / 1.25 & 1.77 / 1.57 \\
+    llvm-project & 1.06 / 0.75 & 1.07 / 0.81 & 1.29 / 0.78 \\
+    SQLite       & 1.40 / 1.32 & 1.43 / 1.39 & 1.95 / 1.66 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Q4: Cold cache.} All runs were warm. Cold reads add I/O only to the
+main thread, so we expect lower $p$ and speedup. We did not measure this.
+
+\textbf{Q5: Memory.} Versions loaded by the lookahead are freed when their
+origin dies; finished diffs are kept as small hunk lists. At the default
+depth, peak memory was at most 1.5\,GB ($1.10\times$ stock); eager reached 8.1\,GB ($7.2\times$) on the same file.
+
+\textbf{Q6: Other implementations.} Pblame must match Git's output byte for
+byte, so we compared only against stock Git.
+
+\section*{Reviewer LKfH}
+\textbf{W1/Q1/Q2: Main thread and the \texttt{verifier.c} gap.}
+With Bloom filters and four workers, \texttt{verifier.c} takes 588\,ms;
+stock takes 1,406\,ms, 344\,ms of it outside xdiff, hence the $4.08\times$
+bound. The lookahead walk alone takes 351\,ms of the main thread, the rest
+of the main loop about 237\,ms. The bound ignores speculation's own cost:
+Linux's merges send the lookahead down branches blame never visits, so
+47\% of the 65,260 origins it expands die and 21\% of the 2,746 diffs it
+queues go unused.
+
+\textbf{W2: Depth in commits.} The depth bounds the main thread's cost,
+which is per commit expanded (a full tree diff without Bloom filters), not
+per diff. A diff budget would leave the walk unbounded; eager (5TvX W3/Q3)
+shows the cost on llvm-project, where \texttt{ReleaseNotes.md} gets one diff
+per $\sim$67 commits.
+
+\textbf{Q3: Waiting.} The main thread waits only for a diff a worker is
+computing; a still-queued diff it runs itself. It cannot skip ahead, since
+the next step depends on that diff. Waits are rare with Bloom filters
+(0.8--3.2\% of needed diffs on hot files) but reach 11--45\% without a
+commit-graph. Using that time for more lookahead might help; we have not
+tried it.
+
+\textbf{W3, W4/Q4.} See 5TvX W3/Q3 and W2/Q2.
+
+%% TODO: Reviewers oenv and xcYq. The page is full: any answer here needs
+%% the same space cut above.
+%% \section*{Reviewer oenv}
+%% \section*{Reviewer xcYq}
+
+%% If you cite papers, keep the references short and within the ONE page.
+%% \bibliographystyle{ACM-Reference-Format}
+%% \bibliography{references}
+\end{document}
