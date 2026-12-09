@@ -43,52 +43,46 @@
   \label{fig:hardware}
 \end{figure}
 
-%\noindent The final version adds Table~\ref{tab:eager} (fixing \S2.3),
-%Figure~\ref{fig:hardware} and the time breakdown below.
+\noindent Final version adds Table~\ref{tab:eager} (fixing \S2.3), Fig.~\ref{fig:hardware}, and \texttt{verifier.c} breakdown.
 
 \section*{Reviewer 5TvX}
 \textbf{W1/Q1: Files with large $p$.}
-We identified hot files based on change count before any timing, as that's what a
-developer sees. As $p$ predicts the speedup, this would favor
-files that gain. Over 15 hot files in two states,
-speedup follows $p$ closely (Spearman $\rho=0.95$): all 12 with $p\ge0.5$
-reach $1.47$--$2.40\times$, the 7 with $p<0.1$ only $0.86$--$1.03\times$.
+We chose hot files by change count before timing, as a developer sees; choosing
+by $p$ selects on a gain predictor, whereas change count exposed losers like
+\texttt{bpf\_verifier.h}. Across 15 hot files in two states, speedup tracks $p$
+($\rho{=}0.95$): all 12 with $p\ge0.5$ reach $1.47$--$2.40\times$, the 7 with
+$p<0.1$ only $0.86$--$1.03\times$.
 
 \textbf{W2/Q2: Homogeneous cores.}
-We repeated the SQLite worker sweep on a Xeon Platinum 8352V server with
-identical cores (four physical cores per job), with the paper's source,
-patch, flags, workloads and output checks
-(Figure~\ref{fig:hardware}). In every state it saturates like the M4:
-two to four workers add at most 5\%, and seven or eight (more than its four
+We repeated the SQLite worker sweep on a Xeon 8352V (4 physical cores/job)
+with the paper's source, patch, options, workloads, and output checks
+(Fig.~\ref{fig:hardware}). In every state it plateaus like the M4: on the Xeon,
+two to four workers add at most 5\%, and seven or eight (beyond its four
 cores) add nothing. The plateau comes from the serial main thread, not from
-efficiency cores: with four workers only 1.4--2.2 CPUs are busy. The Xeon's
-speedups are lower (by 10--22\% at four workers). Profiling stock blame on
-both machines shows why with Bloom filters: reading file versions
-(decompression, serial) is $3.8\times$ slower on the Xeon but xdiff only
-$2.0\times$, so $p$ falls from 61\% to 51\% and the bound $1/(1-p)$ from
-$2.53$ to $2.05\times$ ($-19$\%, measured $-22$\%). Without a commit-graph
-$p$ barely changes (42\% vs.\ 41\%); there the lookahead itself costs more
-on the Xeon (67\% vs.\ 60\% of stock time).
+efficiency cores: with four workers only 1.4--2.2 CPUs are busy. Xeon speedups
+are 10--22\% lower at four workers. Profiling stock blame with Bloom filters
+shows why: file-version reads (decompression, serial) are $3.8\times$ slower on
+Xeon vs.\ $2.0\times$ for xdiff, dropping $p$ from 61\% to 51\% and
+$1/(1{-}p)$ from $2.53$ to $2.05\times$ ($-19$\%, measured $-22$\%); without a
+commit-graph, $p$ is 42\% vs.\ 41\% and lookahead takes 67\% vs.\ 60\% of stock time.
 
 \textbf{W3/Q3: Eager baseline.}
-Eager is the same binary with no depth cap: the first lookahead step walks
-the whole history and queues every diff, so liveness cannot prune the walk,
-and workers diff while it walks. With four workers, the
-default beats eager on hot files in all nine conditions, by 3--64\%
-(Table~\ref{tab:eager}); so does $D{=}1024$, which is thus no stand-in. On
+Eager uses the same binary without a depth cap: step 1 walks the history and
+queues all diffs so liveness cannot prune, while workers diff. With four
+workers, the default beats eager on hot files in all nine conditions by
+3--64\% (Table~\ref{tab:eager}); so does $D{=}1024$, which is thus no stand-in. On
 llvm-project eager is slower than stock: it walks 464k commits for a file where blame needs 265k, 
 and loads all 10k versions of another up front. It needs $2.0$--$4.0\times$ stock
-Git's memory on average (default: $1.1$--$1.2\times$). On random files it gains nothing: within 2\% of the
-default on SQLite and llvm-project, 7--15\% slower on Linux. All 459 outputs
-were byte identical.
+Git's memory on average (default: $1.1$--$1.2\times$). On random files eager gains nothing: within 2\% of
+default on SQLite and llvm-project, 7--15\% slower on Linux; all 459 outputs
+matched byte-for-byte.
 
 \begin{table}[t]
-  \caption{Hot files, four workers: speedup over stock Git (geometric mean)
-    at the default depth / with eager diffing.}
+  \caption{Hot files, four workers: default / eager speedup over stock Git (geometric mean, new run).}
   \label{tab:eager}
   \begin{tabular}{lccc}
     \toprule
-    Repository & No graph & Graph & Bloom \\
+    Repository & None & Plain & Bloom \\
     \midrule
     Linux        & 1.40 / 1.02 & 1.46 / 1.25 & 1.77 / 1.57 \\
     llvm-project & 1.06 / 0.75 & 1.07 / 0.81 & 1.29 / 0.78 \\
@@ -100,32 +94,30 @@ were byte identical.
 \textbf{Q4: Cold cache.} All runs were warm. Cold reads add I/O only to the
 main thread, which should lower $p$ and speedup.
 
-\textbf{Q5: Memory.} The lookahead keeps every origin it visits and 
-the hunk list of each diff until blame complete (\S3.5), so these grow with history. File
-versions, which account for most of the memory usage, are freed when used or when their origin
-dies, so it is bounded by $D$. At the default depth, peak memory usage was at 1.5\,GB
-($1.10\times$ stock) of the laptop's 16\,GB, while eager reached 7.9\,GB
-($7.2\times$).
+\textbf{Q5: Memory.} Lookahead keeps touched origins and diff hunk lists until
+blame ends (\S3.5), so they grow with history; file versions are freed on use
+or origin death, bounded by $D$. At default depth, peak memory was at most
+1.5\,GB ($1.10\times$ stock on that file) on the 16\,GB laptop, far from
+swapping; eager reached 7.9\,GB ($7.2\times$) and stalled.
 
-\textbf{Q6: Other implementations.} We only compared to stock Git, as we required Pblame 
-to match Git's output exactly. 
+\textbf{Q6: Other implementations.} We did not time libgit2, JGit, or gitoxide:
+their diff heuristics/options differ, and all walk serially so lookahead
+applies to them.
 
 \section*{Reviewer LKfH}
 \textbf{W1/Q1/Q2: Main thread and the \texttt{verifier.c} gap.}
-With Bloom filters, the lookahead accounts for 39--88\% of hot file runtime.
-\texttt{verifier.c} takes 588\,ms: 351\,ms in the lookahead, including
-\texttt{find\_origin} and version reads (217\,ms in stock), and 237\,ms in
-the remainder of the main loop. The $4.08\times$ bound assumes 344\,ms of stock time
-outside xdiff. We attribute the 244\,ms gap to: 
-100\,ms expanding origins that die (47\% of 65,260), about 70\,ms waiting
-on diffs (8 workers cut the run to 521\,ms), and about 75\,ms of
-queueing and replay.
+With Bloom filters, lookahead takes 39--88\% of hot-file runtime.
+\texttt{verifier.c} takes 588\,ms: 351\,ms in lookahead (including
+\texttt{find\_origin}, commit parsing, and reads; 217\,ms in stock) and
+237\,ms in the remaining loop, vs.\ 344\,ms non-xdiff stock time
+($4.08\times$ bound). We estimate the 244\,ms gap as $\approx$100\,ms on dead
+origins (47\% of 65,260), $\approx$70\,ms waiting on diffs (8 workers:
+521\,ms), and $\approx$75\,ms queueing/replay.
 
-\textbf{W2: Depth in commits.} Neither unit is sufficient on its own. We count
-commits because each lookahead step incurs main-thread overhead, regardless of diff or not.
-E.g. \texttt{bpf\_verifier.h} needs about 100 steps per diff and runs at
-$0.52\times$ at $D{=}1024$ without a commit graph. A per file depth is
-future work (\S6).
+\textbf{W2: Depth in commits.} Neither unit suffices alone. We count commits
+because each lookahead step costs main-thread time even without a diff;
+e.g., \texttt{bpf\_verifier.h} (about 100 steps per diff) runs at $0.52\times$
+at $D{=}1024$ without a commit-graph. A per-file depth is future work (\S6).
 
 \textbf{Q3: Waiting.} Not for speed, but to keep lookahead independent of worker timing (\S3.4), 
 so the walk is deterministic. Waits are rare with Bloom filters (0.8--3.2\% of needed diffs) but reach
