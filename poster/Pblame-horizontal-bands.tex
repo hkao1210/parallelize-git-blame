@@ -1,0 +1,114 @@
+% Build with tectonic Pblame-horizontal-bands.tex
+\documentclass[12pt]{article}
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=0mm]{geometry}
+\usepackage{libertine,tikz,qrcode}
+\usetikzlibrary{arrows.meta}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}\hyphenpenalty=10000\relax
+\definecolor{ink}{HTML}{10263B}
+\definecolor{graytext}{HTML}{40566B}
+\definecolor{sea}{HTML}{006A61}
+\definecolor{mint}{HTML}{A1F4D3}
+\definecolor{wash}{HTML}{E4F5EE}
+\definecolor{rust}{HTML}{AB401C}
+\definecolor{blue}{HTML}{3054AE}
+\definecolor{ruleline}{HTML}{BFCDD4}
+\newcommand{\puttext}[6]{\node[anchor=north west,text width=#3mm,text=#5,font=\linespread{1.18}\fontsize{#4}{#4}\selectfont,align=left] at (#1,#2) {#6};}
+\newcommand{\labelat}[5]{\node[text=#4,font=\fontsize{#3}{#3}\selectfont\bfseries] at (#1,#2) {#5};}
+\newcommand{\tagline}[3]{\puttext{#1}{#2}{540}{21}{sea}{\textbf{#3}}}
+\newcommand{\startposter}[1]{\begin{document}\noindent
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
+\fill[white] (0,0) rectangle (594,841);
+\tagline{24}{19}{NTU-PP-MiniConf 2026 \quad / \quad Paper 37 \quad / \quad Parallel programming}
+\puttext{23}{36}{550}{57}{ink}{\textbf{#1}}
+\puttext{24}{67}{550}{23}{graytext}{\textbf{Patrick Lin \quad Howard Kao \quad Daniel Zhang} \qquad CSIE, National Taiwan University}
+\draw[ink,line width=2pt] (24,87)--(570,87);}
+\newcommand{\finishposter}{
+\fill[ink] (0,735) rectangle (594,841);
+\puttext{24}{751}{460}{23}{mint}{\textbf{How we measured speedup \quad / \quad Apple M4 \quad / \quad Git v2.54.0}}
+\puttext{24}{771}{460}{23}{white}{We tested five frequently edited files and twelve random files stratified by size per repository. For each file, we divided stock Git's median time by Pblame's with warm caches and matching commit-graph settings. We report geometric means per group.}
+\puttext{24}{810}{455}{19}{mint}{\textbf{github.com/hkao1210/parallelize-git-blame}}
+\fill[white] (501,750) rectangle (569,818);
+\node at (535,784) {\qrcode[height=55mm]{https://github.com/hkao1210/parallelize-git-blame}};
+\end{tikzpicture}\end{document}}
+
+% Poster copy
+\newcommand{\beginpage}{\startposter{Pblame: Git blame with speculative lookahead}}
+\newcommand{\statA}{19.5 s → 10.1 s}
+\newcommand{\statB}{1.30--1.92×}
+\newcommand{\captionA}{LLVM's X86ISelLowering.cpp, stock Git to Pblame (median).}
+\newcommand{\captionB}{Speedup on frequently edited files in Linux, LLVM and SQLite.}
+\newcommand{\setuptext}{Both builds used Bloom filters. Pblame used four workers and looked ahead 256 commits.}
+\newcommand{\methodtitle}{How Git applies diffs in order}
+\newcommand{\methodtext}{Git blame traces each line to the commit that last changed it. Each diff tells Git which lines to trace next. Pblame looks ahead and queues pairs of file versions that workers can compare independently.}
+\newcommand{\methodnote}{Worker 2 finishes B first. Git stores B and applies it after A, preserving the original order.}
+\newcommand{\depthtitle}{How far ahead should Git look?}
+\newcommand{\depthtext}{Bloom filters let Git skip commits faster, so workers need a longer head start. Pblame looks ahead 256 commits with filters and 16 without. On Linux, looking too far ahead can waste work on unused merge branches.}
+\newcommand{\depthnote}{Across nine combinations of repository and commit-graph settings, the best depth for frequently edited files beat the worst by \textbf{11--49\%} with four workers. Going from four to eight workers at fixed depth added \textbf{at most 6\%} with Bloom filters.}
+\newcommand{\resulttitle}{Which files benefit?}
+\newcommand{\resulttext}{Frequently changed files gained the most on average. Random files ran at 0.96--1.09× stock speed. The gains depend on how much time Git spends comparing file versions.}
+\newcommand{\resultnote}{On Linux's bpf\_verifier.h, diffs took just 6\% of stock Git's time. Looking ahead cost more than it saved, and speed fell to \textbf{0.86×} stock speed.}
+\newcommand{\verifytext}{\textbf{Correctness}\quad Pblame matched stock Git's output byte for byte in 1,537 benchmark configurations.}
+\newcommand{\block}[5]{\puttext{#1}{#2}{#3}{#4}{ink}{#5}}
+\newcommand{\heading}[4]{\puttext{#1}{#2}{#3}{32}{sea}{\textbf{#4}}}
+\newcommand{\figureat}[4]{\begin{scope}[shift={(#1,#2)},scale=#3,transform shape]#4\end{scope}}
+% Nominal figure size 260 x 112 mm. Time runs left to right.
+\newcommand{\timeline}{
+\foreach \y/\name in {16/Main,47/Worker 1,78/Worker 2}{
+\block{0}{\y-4}{43}{21}{\textbf{\name}}
+\draw[ruleline,line width=2pt] (39,\y)--(259,\y);}
+\foreach \a/\b/\y/\name/\col in {39/94/16/Queue A+B/ink,98/162/16/Walk history/ink,166/210/16/Apply A/blue,214/259/16/Apply B/sea,68/160/47/Compare A/blue,91/148/78/Compare B/sea}{
+\fill[\col,rounded corners=1.6mm] (\a,\y-10) rectangle (\b,\y+10);
+\labelat{{(\a+\b)/2}}{\y}{20}{white}{\name}}
+\draw[blue,line width=2pt,-{Stealth[length=3mm]}] (160,47)--(188,47)--(188,27);
+\draw[sea,line width=2pt,dashed,-{Stealth[length=3mm]}] (148,78)--(236,78)--(236,27);
+\labelat{191}{69}{19}{sea}{B waits}
+\draw[ink,line width=2pt,-{Stealth[length=3mm]}] (39,102)--(258,102);
+\labelat{11}{102}{20}{ink}{Time}}
+% Linux hot-file geometric means from results/eval/figures/depth.csv
+\newcommand{\depthplot}{
+\labelat{129}{5}{20}{ink}{Linux frequent edits · Speedup by depth (commits)}
+\foreach \y/\v in {91/1.0,61/1.4,31/1.8}{
+\draw[ruleline,line width=1.4pt] (24,\y)--(181,\y);
+\labelat{10}{\y}{18}{graytext}{\v×}}
+\foreach \x/\v in {30/8,66/16,102/64,138/256,174/{1,024}}{\labelat{\x}{103}{19}{ink}{\v}}
+\draw[sea,line width=3pt] (30,60.49)--(66,51.45)--(102,37.02)--(138,36.72)--(174,42.09);
+\draw[rust,line width=3pt] (30,66.33)--(66,62.81)--(102,63.42)--(138,79.41)--(174,87.74);
+\foreach \x/\a/\b in {30/60.49/66.33,66/51.45/62.81,102/37.02/63.42,138/36.72/79.41,174/42.09/87.74}{
+\fill[sea] (\x,\a) circle[radius=2.3mm];
+\fill[rust] (\x-2,\b-2) rectangle (\x+2,\b+2);}
+\labelat{138}{24}{20}{sea}{1.72×}
+\labelat{66}{74}{20}{rust}{1.38×}
+\labelat{138}{89}{19}{rust}{1.15×}
+\puttext{185}{38}{76}{19}{sea}{\textbf{Bloom filters}}
+\puttext{185}{83}{76}{19}{rust}{\textbf{No commit-graph}}}
+% Default-depth Bloom results from results/eval/figures/conditions.csv
+\newcommand{\resultsplot}{
+\labelat{130}{6}{21}{ink}{Speedup over stock Git with Bloom filters}
+\labelat{115}{27}{20}{sea}{Frequent edits}
+\labelat{220}{27}{20}{blue}{Random files}
+\foreach \y/\repo/\a/\b in {46/SQLite/1.92/1.09,71/Linux/1.72/0.96,96/LLVM/1.30/0.96}{
+\block{0}{\y-4}{45}{22}{\textbf{\repo}}
+\fill[sea] (57,\y-5) rectangle (57+36*\a,\y+5);
+\fill[blue] (178,\y-5) rectangle (178+36*\b,\y+5);
+\labelat{149}{\y}{22}{sea}{\a×}
+\labelat{245}{\y}{22}{blue}{\b×}}}
+
+% A1 layout
+\beginpage
+\foreach \x/\stat/\cap in {24/\statA/\captionA,307/\statB/\captionB}{
+\puttext{\x}{103}{264}{52}{sea}{\textbf{\stat}}
+\block{\x}{130}{260}{26}{\cap}}
+\block{24}{163}{546}{22}{\setuptext}
+\fill[wash] (0,190) rectangle (594,348);
+\fill[blue!5] (0,511) rectangle (594,670);
+\foreach \y/\titletext/\bodycopy/\notecontent/\chart in {
+202/\methodtitle/\methodtext/\methodnote/\timeline,
+362/\depthtitle/\depthtext/\depthnote/\depthplot,
+524/\resulttitle/\resulttext/\resultnote/\resultsplot}{
+\heading{24}{\y}{267}{\titletext}
+\block{24}{\y+24}{256}{27}{\bodycopy}
+\block{24}{\y+82}{256}{24}{\notecontent}
+\figureat{296}{\y+10}{1.05}{\chart}}
+\puttext{24}{697}{546}{24}{sea}{\verifytext}
+\finishposter
