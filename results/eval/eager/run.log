@@ -1,0 +1,1300 @@
+2026-12-08 16:05:20 on AC: starting python3 -m bench.run_eager
+2026-12-08 16:05:20 sqlite none: commit-graph state set
+2026-12-08 16:05:20 sqlite none: commit-graph state set
+2026-12-08 16:05:20 sqlite none hot src/sqliteInt.h: start
+2026-12-08 16:05:20 sqlite none hot src/sqliteInt.h: start
+sqlite:src/sqliteInt.h                   stock                median     843.3 ms   1.00x  rss   299.0 MB (1.00x)
+sqlite:src/sqliteInt.h                   threads=4            median     676.3 ms   1.25x  rss   313.7 MB (1.05x) depth 16 hit 2686 waited 161 missed 17 dead 1690
+sqlite:src/sqliteInt.h                   threads=4 depth=1024 median     687.1 ms   1.23x  rss   372.8 MB (1.25x) depth 1024 hit 2864 waited 0 missed 0 dead 2977
+sqlite:src/sqliteInt.h                   threads=4 depth=1000000000 median     757.8 ms   1.11x  rss  1150.6 MB (3.85x) depth 1000000000 hit 2864 waited 0 missed 0 dead 2987
+2026-12-08 16:05:44 sqlite none hot src/sqliteInt.h: done
+2026-12-08 16:05:44 sqlite none hot src/sqliteInt.h: done
+2026-12-08 16:05:44 sqlite none hot src/select.c: start
+2026-12-08 16:05:44 sqlite none hot src/select.c: start
+sqlite:src/select.c                      stock                median     667.5 ms   1.00x  rss   245.9 MB (1.00x)
+sqlite:src/select.c                      threads=4            median     472.9 ms   1.41x  rss   260.2 MB (1.06x) depth 16 hit 1376 waited 309 missed 116 dead 677
+sqlite:src/select.c                      threads=4 depth=1024 median     441.4 ms   1.51x  rss   335.2 MB (1.36x) depth 1024 hit 1801 waited 0 missed 0 dead 1410
+sqlite:src/select.c                      threads=4 depth=1000000000 median     481.7 ms   1.39x  rss   902.4 MB (3.67x) depth 1000000000 hit 1801 waited 0 missed 0 dead 1415
+2026-12-08 16:06:01 sqlite none hot src/select.c: done
+2026-12-08 16:06:01 sqlite none hot src/select.c: done
+2026-12-08 16:06:01 sqlite none hot src/expr.c: start
+2026-12-08 16:06:01 sqlite none hot src/expr.c: start
+sqlite:src/expr.c                        stock                median     466.0 ms   1.00x  rss   228.5 MB (1.00x)
+sqlite:src/expr.c                        threads=4            median     340.2 ms   1.37x  rss   240.7 MB (1.05x) depth 16 hit 1322 waited 224 missed 61 dead 682
+sqlite:src/expr.c                        threads=4 depth=1024 median     326.8 ms   1.43x  rss   297.2 MB (1.30x) depth 1024 hit 1607 waited 0 missed 0 dead 1106
+sqlite:src/expr.c                        threads=4 depth=1000000000 median     352.6 ms   1.32x  rss   695.8 MB (3.05x) depth 1000000000 hit 1607 waited 0 missed 0 dead 1106
+2026-12-08 16:06:13 sqlite none hot src/expr.c: done
+2026-12-08 16:06:13 sqlite none hot src/expr.c: done
+2026-12-08 16:06:13 sqlite none hot src/where.c: start
+2026-12-08 16:06:13 sqlite none hot src/where.c: start
+sqlite:src/where.c                       stock                median     735.5 ms   1.00x  rss   253.4 MB (1.00x)
+sqlite:src/where.c                       threads=4            median     507.5 ms   1.45x  rss   268.5 MB (1.06x) depth 16 hit 1723 waited 194 missed 9 dead 932
+sqlite:src/where.c                       threads=4 depth=1024 median     499.7 ms   1.47x  rss   368.0 MB (1.45x) depth 1024 hit 1926 waited 0 missed 0 dead 1485
+sqlite:src/where.c                       threads=4 depth=1000000000 median     550.7 ms   1.34x  rss   899.9 MB (3.55x) depth 1000000000 hit 1926 waited 0 missed 0 dead 1498
+2026-12-08 16:06:31 sqlite none hot src/where.c: done
+2026-12-08 16:06:31 sqlite none hot src/where.c: done
+2026-12-08 16:06:31 sqlite none hot src/vdbe.c: start
+2026-12-08 16:06:31 sqlite none hot src/vdbe.c: start
+sqlite:src/vdbe.c                        stock                median     871.5 ms   1.00x  rss   255.1 MB (1.00x)
+sqlite:src/vdbe.c                        threads=4            median     559.7 ms   1.56x  rss   267.9 MB (1.05x) depth 16 hit 1944 waited 404 missed 19 dead 1034
+sqlite:src/vdbe.c                        threads=4 depth=1024 median     536.1 ms   1.63x  rss   341.1 MB (1.34x) depth 1024 hit 2367 waited 0 missed 0 dead 1909
+sqlite:src/vdbe.c                        threads=4 depth=1000000000 median     594.4 ms   1.47x  rss  1164.3 MB (4.56x) depth 1000000000 hit 2367 waited 0 missed 0 dead 1914
+2026-12-08 16:06:52 sqlite none hot src/vdbe.c: done
+2026-12-08 16:06:52 sqlite none hot src/vdbe.c: done
+2026-12-08 16:06:52 sqlite plain: commit-graph state set
+2026-12-08 16:06:52 sqlite plain: commit-graph state set
+2026-12-08 16:06:52 sqlite plain hot src/sqliteInt.h: start
+2026-12-08 16:06:52 sqlite plain hot src/sqliteInt.h: start
+sqlite:src/sqliteInt.h                   stock                median     772.5 ms   1.00x  rss   299.4 MB (1.00x)
+sqlite:src/sqliteInt.h                   threads=4            median     616.3 ms   1.25x  rss   314.1 MB (1.05x) depth 16 hit 2457 waited 389 missed 18 dead 1690
+sqlite:src/sqliteInt.h                   threads=4 depth=1024 median     599.1 ms   1.29x  rss   373.9 MB (1.25x) depth 1024 hit 2864 waited 0 missed 0 dead 2977
+sqlite:src/sqliteInt.h                   threads=4 depth=1000000000 median     665.5 ms   1.16x  rss  1150.5 MB (3.84x) depth 1000000000 hit 2864 waited 0 missed 0 dead 2987
+2026-12-08 16:07:14 sqlite plain hot src/sqliteInt.h: done
+2026-12-08 16:07:14 sqlite plain hot src/sqliteInt.h: done
+2026-12-08 16:07:14 sqlite plain hot src/select.c: start
+2026-12-08 16:07:14 sqlite plain hot src/select.c: start
+sqlite:src/select.c                      stock                median     595.0 ms   1.00x  rss   245.0 MB (1.00x)
+sqlite:src/select.c                      threads=4            median     415.8 ms   1.43x  rss   258.1 MB (1.05x) depth 16 hit 1192 waited 493 missed 116 dead 677
+sqlite:src/select.c                      threads=4 depth=1024 median     358.9 ms   1.66x  rss   334.2 MB (1.36x) depth 1024 hit 1801 waited 0 missed 0 dead 1410
+sqlite:src/select.c                      threads=4 depth=1000000000 median     396.4 ms   1.50x  rss   902.2 MB (3.68x) depth 1000000000 hit 1801 waited 0 missed 0 dead 1415
+2026-12-08 16:07:28 sqlite plain hot src/select.c: done
+2026-12-08 16:07:28 sqlite plain hot src/select.c: done
+2026-12-08 16:07:28 sqlite plain hot src/expr.c: start
+2026-12-08 16:07:28 sqlite plain hot src/expr.c: start
+sqlite:src/expr.c                        stock                median     403.3 ms   1.00x  rss   229.0 MB (1.00x)
+sqlite:src/expr.c                        threads=4            median     283.0 ms   1.42x  rss   239.0 MB (1.04x) depth 16 hit 1152 waited 392 missed 63 dead 682
+sqlite:src/expr.c                        threads=4 depth=1024 median     259.5 ms   1.55x  rss   296.7 MB (1.30x) depth 1024 hit 1607 waited 0 missed 0 dead 1106
+sqlite:src/expr.c                        threads=4 depth=1000000000 median     306.7 ms   1.31x  rss   693.4 MB (3.03x) depth 1000000000 hit 1607 waited 0 missed 0 dead 1106
+2026-12-08 16:07:39 sqlite plain hot src/expr.c: done
+2026-12-08 16:07:39 sqlite plain hot src/expr.c: done
+2026-12-08 16:07:39 sqlite plain hot src/where.c: start
+2026-12-08 16:07:39 sqlite plain hot src/where.c: start
+sqlite:src/where.c                       stock                median     647.9 ms   1.00x  rss   251.7 MB (1.00x)
+sqlite:src/where.c                       threads=4            median     436.1 ms   1.49x  rss   268.0 MB (1.07x) depth 16 hit 1580 waited 336 missed 10 dead 932
+sqlite:src/where.c                       threads=4 depth=1024 median     416.0 ms   1.56x  rss   368.1 MB (1.46x) depth 1024 hit 1926 waited 0 missed 0 dead 1485
+sqlite:src/where.c                       threads=4 depth=1000000000 median     453.0 ms   1.43x  rss   897.3 MB (3.57x) depth 1000000000 hit 1926 waited 0 missed 0 dead 1498
+2026-12-08 16:07:55 sqlite plain hot src/where.c: done
+2026-12-08 16:07:55 sqlite plain hot src/where.c: done
+2026-12-08 16:07:55 sqlite plain hot src/vdbe.c: start
+2026-12-08 16:07:55 sqlite plain hot src/vdbe.c: start
+sqlite:src/vdbe.c                        stock                median     775.0 ms   1.00x  rss   253.4 MB (1.00x)
+sqlite:src/vdbe.c                        threads=4            median     497.7 ms   1.56x  rss   268.2 MB (1.06x) depth 16 hit 1715 waited 632 missed 20 dead 1034
+sqlite:src/vdbe.c                        threads=4 depth=1024 median     438.5 ms   1.77x  rss   335.5 MB (1.32x) depth 1024 hit 2367 waited 0 missed 0 dead 1909
+sqlite:src/vdbe.c                        threads=4 depth=1000000000 median     485.3 ms   1.60x  rss  1164.2 MB (4.59x) depth 1000000000 hit 2367 waited 0 missed 0 dead 1914
+2026-12-08 16:08:13 sqlite plain hot src/vdbe.c: done
+2026-12-08 16:08:13 sqlite plain hot src/vdbe.c: done
+2026-12-08 16:08:14 sqlite bloom: commit-graph state set
+2026-12-08 16:08:14 sqlite bloom: commit-graph state set
+2026-12-08 16:08:14 sqlite bloom hot src/sqliteInt.h: start
+2026-12-08 16:08:14 sqlite bloom hot src/sqliteInt.h: start
+sqlite:src/sqliteInt.h                   stock                median     647.1 ms   1.00x  rss   287.0 MB (1.00x)
+sqlite:src/sqliteInt.h                   threads=4            median     461.2 ms   1.40x  rss   335.6 MB (1.17x) depth 256 hit 2860 waited 4 missed 0 dead 2954
+sqlite:src/sqliteInt.h                   threads=4 depth=1024 median     464.6 ms   1.39x  rss   375.5 MB (1.31x) depth 1024 hit 2863 waited 1 missed 0 dead 2977
+sqlite:src/sqliteInt.h                   threads=4 depth=1000000000 median     528.2 ms   1.23x  rss  1135.4 MB (3.96x) depth 1000000000 hit 2864 waited 0 missed 0 dead 2987
+2026-12-08 16:08:31 sqlite bloom hot src/sqliteInt.h: done
+2026-12-08 16:08:31 sqlite bloom hot src/sqliteInt.h: done
+2026-12-08 16:08:31 sqlite bloom hot src/select.c: start
+2026-12-08 16:08:31 sqlite bloom hot src/select.c: start
+sqlite:src/select.c                      stock                median     462.9 ms   1.00x  rss   216.6 MB (1.00x)
+sqlite:src/select.c                      threads=4            median     218.4 ms   2.12x  rss   260.7 MB (1.20x) depth 256 hit 1778 waited 23 missed 0 dead 1410
+sqlite:src/select.c                      threads=4 depth=1024 median     218.7 ms   2.12x  rss   304.8 MB (1.41x) depth 1024 hit 1801 waited 0 missed 0 dead 1410
+sqlite:src/select.c                      threads=4 depth=1000000000 median     257.3 ms   1.80x  rss   877.1 MB (4.05x) depth 1000000000 hit 1801 waited 0 missed 0 dead 1415
+2026-12-08 16:08:40 sqlite bloom hot src/select.c: done
+2026-12-08 16:08:40 sqlite bloom hot src/select.c: done
+2026-12-08 16:08:40 sqlite bloom hot src/expr.c: start
+2026-12-08 16:08:40 sqlite bloom hot src/expr.c: start
+sqlite:src/expr.c                        stock                median     294.9 ms   1.00x  rss   210.4 MB (1.00x)
+sqlite:src/expr.c                        threads=4            median     144.2 ms   2.04x  rss   240.8 MB (1.14x) depth 256 hit 1605 waited 2 missed 0 dead 1106
+sqlite:src/expr.c                        threads=4 depth=1024 median     147.1 ms   2.01x  rss   278.3 MB (1.32x) depth 1024 hit 1607 waited 0 missed 0 dead 1106
+sqlite:src/expr.c                        threads=4 depth=1000000000 median     173.3 ms   1.70x  rss   676.1 MB (3.21x) depth 1000000000 hit 1607 waited 0 missed 0 dead 1106
+2026-12-08 16:08:46 sqlite bloom hot src/expr.c: done
+2026-12-08 16:08:46 sqlite bloom hot src/expr.c: done
+2026-12-08 16:08:46 sqlite bloom hot src/where.c: start
+2026-12-08 16:08:46 sqlite bloom hot src/where.c: start
+sqlite:src/where.c                       stock                median     472.0 ms   1.00x  rss   221.3 MB (1.00x)
+sqlite:src/where.c                       threads=4            median     227.3 ms   2.08x  rss   297.3 MB (1.34x) depth 256 hit 1892 waited 34 missed 0 dead 1485
+sqlite:src/where.c                       threads=4 depth=1024 median     230.1 ms   2.05x  rss   358.5 MB (1.62x) depth 1024 hit 1903 waited 23 missed 0 dead 1485
+sqlite:src/where.c                       threads=4 depth=1000000000 median     263.0 ms   1.80x  rss   871.8 MB (3.94x) depth 1000000000 hit 1926 waited 0 missed 0 dead 1498
+2026-12-08 16:08:56 sqlite bloom hot src/where.c: done
+2026-12-08 16:08:56 sqlite bloom hot src/where.c: done
+2026-12-08 16:08:56 sqlite bloom hot src/vdbe.c: start
+2026-12-08 16:08:56 sqlite bloom hot src/vdbe.c: start
+sqlite:src/vdbe.c                        stock                median     609.5 ms   1.00x  rss   232.2 MB (1.00x)
+sqlite:src/vdbe.c                        threads=4            median     274.3 ms   2.22x  rss   291.8 MB (1.26x) depth 256 hit 2307 waited 60 missed 0 dead 1909
+sqlite:src/vdbe.c                        threads=4 depth=1024 median     274.3 ms   2.22x  rss   355.0 MB (1.53x) depth 1024 hit 2318 waited 49 missed 0 dead 1909
+sqlite:src/vdbe.c                        threads=4 depth=1000000000 median     320.9 ms   1.90x  rss  1147.4 MB (4.94x) depth 1000000000 hit 2367 waited 0 missed 0 dead 1914
+2026-12-08 16:09:08 sqlite bloom hot src/vdbe.c: done
+2026-12-08 16:09:08 sqlite bloom hot src/vdbe.c: done
+2026-12-08 16:09:08 linux none: commit-graph state set
+2026-12-08 16:09:08 linux none: commit-graph state set
+2026-12-08 16:09:08 linux none hot kernel/bpf/verifier.c: start
+2026-12-08 16:09:08 linux none hot kernel/bpf/verifier.c: start
+linux:kernel/bpf/verifier.c              stock                median    1806.2 ms   1.00x  rss   813.2 MB (1.00x)
+linux:kernel/bpf/verifier.c              threads=4            median    1210.6 ms   1.49x  rss   877.6 MB (1.08x) depth 16 hit 1656 waited 435 missed 68 dead 4491
+linux:kernel/bpf/verifier.c              threads=4 depth=1024 median    1295.6 ms   1.39x  rss  1320.5 MB (1.62x) depth 1024 hit 2159 waited 0 missed 0 dead 39221
+linux:kernel/bpf/verifier.c              threads=4 depth=1000000000 median    1396.3 ms   1.29x  rss  3035.8 MB (3.73x) depth 1000000000 hit 2159 waited 0 missed 0 dead 39033
+2026-12-08 16:09:52 linux none hot kernel/bpf/verifier.c: done
+2026-12-08 16:09:52 linux none hot kernel/bpf/verifier.c: done
+2026-12-08 16:09:52 linux none hot sound/hda/codecs/realtek/alc269.c: start
+2026-12-08 16:09:52 linux none hot sound/hda/codecs/realtek/alc269.c: start
+linux:sound/hda/codecs/realtek/alc269.c  stock                median    1459.7 ms   1.00x  rss   791.0 MB (1.00x)
+linux:sound/hda/codecs/realtek/alc269.c  threads=4            median     937.4 ms   1.56x  rss   874.5 MB (1.11x) depth 16 hit 2119 waited 367 missed 15 dead 3647
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=1024 median    1435.3 ms   1.02x  rss  1320.2 MB (1.67x) depth 1024 hit 2501 waited 0 missed 0 dead 54114
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=1000000000 median    1580.5 ms   0.92x  rss  3049.1 MB (3.85x) depth 1000000000 hit 2501 waited 0 missed 0 dead 57230
+2026-12-08 16:10:37 linux none hot sound/hda/codecs/realtek/alc269.c: done
+2026-12-08 16:10:37 linux none hot sound/hda/codecs/realtek/alc269.c: done
+2026-12-08 16:10:37 linux none hot kernel/sched/ext/ext.c: start
+2026-12-08 16:10:37 linux none hot kernel/sched/ext/ext.c: start
+linux:kernel/sched/ext/ext.c             stock                median     375.3 ms   1.00x  rss   479.6 MB (1.00x)
+linux:kernel/sched/ext/ext.c             threads=4            median     204.0 ms   1.84x  rss   505.1 MB (1.05x) depth 16 hit 751 waited 76 missed 20 dead 399
+linux:kernel/sched/ext/ext.c             threads=4 depth=1024 median     228.6 ms   1.64x  rss   623.9 MB (1.30x) depth 1024 hit 847 waited 0 missed 0 dead 3796
+linux:kernel/sched/ext/ext.c             threads=4 depth=1000000000 median     228.5 ms   1.64x  rss   740.8 MB (1.54x) depth 1000000000 hit 847 waited 0 missed 0 dead 3796
+2026-12-08 16:10:46 linux none hot kernel/sched/ext/ext.c: done
+2026-12-08 16:10:46 linux none hot kernel/sched/ext/ext.c: done
+2026-12-08 16:10:46 linux none hot fs/smb/server/smb2pdu.c: start
+2026-12-08 16:10:46 linux none hot fs/smb/server/smb2pdu.c: start
+linux:fs/smb/server/smb2pdu.c            stock                median     395.3 ms   1.00x  rss   561.4 MB (1.00x)
+linux:fs/smb/server/smb2pdu.c            threads=4            median     303.4 ms   1.30x  rss   588.3 MB (1.05x) depth 16 hit 629 waited 64 missed 20 dead 1768
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=1024 median     361.3 ms   1.09x  rss   689.4 MB (1.23x) depth 1024 hit 712 waited 0 missed 1 dead 7423
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=1000000000 median     357.1 ms   1.11x  rss   851.3 MB (1.52x) depth 1000000000 hit 712 waited 0 missed 1 dead 7423
+2026-12-08 16:10:57 linux none hot fs/smb/server/smb2pdu.c: done
+2026-12-08 16:10:57 linux none hot fs/smb/server/smb2pdu.c: done
+2026-12-08 16:10:57 linux none hot include/linux/bpf_verifier.h: start
+2026-12-08 16:10:57 linux none hot include/linux/bpf_verifier.h: start
+linux:include/linux/bpf_verifier.h       stock                median     475.6 ms   1.00x  rss   748.1 MB (1.00x)
+linux:include/linux/bpf_verifier.h       threads=4            median     500.6 ms   0.95x  rss   768.2 MB (1.03x) depth 16 hit 393 waited 13 missed 0 dead 2022
+linux:include/linux/bpf_verifier.h       threads=4 depth=1024 median     902.0 ms   0.53x  rss   979.8 MB (1.31x) depth 1024 hit 406 waited 0 missed 0 dead 28778
+linux:include/linux/bpf_verifier.h       threads=4 depth=1000000000 median     925.0 ms   0.51x  rss  1011.4 MB (1.35x) depth 1000000000 hit 406 waited 0 missed 0 dead 28923
+2026-12-08 16:11:20 linux none hot include/linux/bpf_verifier.h: done
+2026-12-08 16:11:20 linux none hot include/linux/bpf_verifier.h: done
+2026-12-08 16:11:35 linux plain: commit-graph state set
+2026-12-08 16:11:35 linux plain: commit-graph state set
+2026-12-08 16:11:35 linux plain hot kernel/bpf/verifier.c: start
+2026-12-08 16:11:35 linux plain hot kernel/bpf/verifier.c: start
+linux:kernel/bpf/verifier.c              stock                median    1557.5 ms   1.00x  rss   810.9 MB (1.00x)
+linux:kernel/bpf/verifier.c              threads=4            median    1028.8 ms   1.51x  rss   869.9 MB (1.07x) depth 16 hit 1544 waited 547 missed 68 dead 4491
+linux:kernel/bpf/verifier.c              threads=4 depth=1024 median     818.4 ms   1.90x  rss  1234.2 MB (1.52x) depth 1024 hit 2159 waited 0 missed 0 dead 39221
+linux:kernel/bpf/verifier.c              threads=4 depth=1000000000 median     924.1 ms   1.69x  rss  2943.9 MB (3.63x) depth 1000000000 hit 2159 waited 0 missed 0 dead 39033
+2026-12-08 16:12:11 linux plain hot kernel/bpf/verifier.c: done
+2026-12-08 16:12:11 linux plain hot kernel/bpf/verifier.c: done
+2026-12-08 16:12:11 linux plain hot sound/hda/codecs/realtek/alc269.c: start
+2026-12-08 16:12:11 linux plain hot sound/hda/codecs/realtek/alc269.c: start
+linux:sound/hda/codecs/realtek/alc269.c  stock                median    1225.9 ms   1.00x  rss   796.5 MB (1.00x)
+linux:sound/hda/codecs/realtek/alc269.c  threads=4            median     754.3 ms   1.63x  rss   865.4 MB (1.09x) depth 16 hit 1944 waited 542 missed 15 dead 3647
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=1024 median     909.7 ms   1.35x  rss  1184.8 MB (1.49x) depth 1024 hit 2501 waited 0 missed 0 dead 54114
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=1000000000 median    1005.8 ms   1.22x  rss  2911.2 MB (3.65x) depth 1000000000 hit 2501 waited 0 missed 0 dead 57230
+2026-12-08 16:12:43 linux plain hot sound/hda/codecs/realtek/alc269.c: done
+2026-12-08 16:12:43 linux plain hot sound/hda/codecs/realtek/alc269.c: done
+2026-12-08 16:12:43 linux plain hot kernel/sched/ext/ext.c: start
+2026-12-08 16:12:43 linux plain hot kernel/sched/ext/ext.c: start
+linux:kernel/sched/ext/ext.c             stock                median     348.6 ms   1.00x  rss   523.5 MB (1.00x)
+linux:kernel/sched/ext/ext.c             threads=4            median     182.4 ms   1.91x  rss   551.0 MB (1.05x) depth 16 hit 707 waited 120 missed 20 dead 399
+linux:kernel/sched/ext/ext.c             threads=4 depth=1024 median     176.8 ms   1.97x  rss   670.9 MB (1.28x) depth 1024 hit 840 waited 7 missed 0 dead 3796
+linux:kernel/sched/ext/ext.c             threads=4 depth=1000000000 median     177.6 ms   1.96x  rss   788.8 MB (1.51x) depth 1000000000 hit 846 waited 1 missed 0 dead 3796
+2026-12-08 16:12:50 linux plain hot kernel/sched/ext/ext.c: done
+2026-12-08 16:12:50 linux plain hot kernel/sched/ext/ext.c: done
+2026-12-08 16:12:50 linux plain hot fs/smb/server/smb2pdu.c: start
+2026-12-08 16:12:50 linux plain hot fs/smb/server/smb2pdu.c: start
+linux:fs/smb/server/smb2pdu.c            stock                median     334.5 ms   1.00x  rss   605.7 MB (1.00x)
+linux:fs/smb/server/smb2pdu.c            threads=4            median     231.4 ms   1.45x  rss   629.1 MB (1.04x) depth 16 hit 579 waited 114 missed 20 dead 1768
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=1024 median     247.0 ms   1.35x  rss   719.1 MB (1.19x) depth 1024 hit 711 waited 1 missed 1 dead 7423
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=1000000000 median     245.7 ms   1.36x  rss   881.5 MB (1.46x) depth 1000000000 hit 712 waited 0 missed 1 dead 7423
+2026-12-08 16:12:59 linux plain hot fs/smb/server/smb2pdu.c: done
+2026-12-08 16:12:59 linux plain hot fs/smb/server/smb2pdu.c: done
+2026-12-08 16:12:59 linux plain hot include/linux/bpf_verifier.h: start
+2026-12-08 16:12:59 linux plain hot include/linux/bpf_verifier.h: start
+linux:include/linux/bpf_verifier.h       stock                median     328.7 ms   1.00x  rss   767.0 MB (1.00x)
+linux:include/linux/bpf_verifier.h       threads=4            median     342.0 ms   0.96x  rss   783.1 MB (1.02x) depth 16 hit 394 waited 10 missed 1 dead 2022
+linux:include/linux/bpf_verifier.h       threads=4 depth=1024 median     578.5 ms   0.57x  rss   917.5 MB (1.20x) depth 1024 hit 406 waited 0 missed 0 dead 28778
+linux:include/linux/bpf_verifier.h       threads=4 depth=1000000000 median     581.7 ms   0.57x  rss   949.6 MB (1.24x) depth 1000000000 hit 406 waited 0 missed 0 dead 28923
+2026-12-08 16:13:14 linux plain hot include/linux/bpf_verifier.h: done
+2026-12-08 16:13:14 linux plain hot include/linux/bpf_verifier.h: done
+2026-12-08 16:14:52 linux bloom: commit-graph state set
+2026-12-08 16:14:52 linux bloom: commit-graph state set
+2026-12-08 16:14:52 linux bloom hot kernel/bpf/verifier.c: start
+2026-12-08 16:14:52 linux bloom hot kernel/bpf/verifier.c: start
+linux:kernel/bpf/verifier.c              stock                median    1409.9 ms   1.00x  rss   724.3 MB (1.00x)
+linux:kernel/bpf/verifier.c              threads=4            median     567.5 ms   2.48x  rss   903.5 MB (1.25x) depth 256 hit 2071 waited 80 missed 7 dead 30457
+linux:kernel/bpf/verifier.c              threads=4 depth=1024 median     568.8 ms   2.48x  rss  1064.0 MB (1.47x) depth 1024 hit 2134 waited 21 missed 4 dead 39221
+linux:kernel/bpf/verifier.c              threads=4 depth=1000000000 median     685.0 ms   2.06x  rss  2766.3 MB (3.82x) depth 1000000000 hit 2159 waited 0 missed 0 dead 39033
+2026-12-08 16:15:19 linux bloom hot kernel/bpf/verifier.c: done
+2026-12-08 16:15:19 linux bloom hot kernel/bpf/verifier.c: done
+2026-12-08 16:15:19 linux bloom hot sound/hda/codecs/realtek/alc269.c: start
+2026-12-08 16:15:19 linux bloom hot sound/hda/codecs/realtek/alc269.c: start
+linux:sound/hda/codecs/realtek/alc269.c  stock                median    1104.9 ms   1.00x  rss   782.4 MB (1.00x)
+linux:sound/hda/codecs/realtek/alc269.c  threads=4            median     606.5 ms   1.82x  rss   988.4 MB (1.26x) depth 256 hit 2398 waited 101 missed 2 dead 30971
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=1024 median     641.7 ms   1.72x  rss  1160.0 MB (1.48x) depth 1024 hit 2497 waited 2 missed 2 dead 54114
+linux:sound/hda/codecs/realtek/alc269.c  threads=4 depth=1000000000 median     746.1 ms   1.48x  rss  2833.0 MB (3.62x) depth 1000000000 hit 2501 waited 0 missed 0 dead 57230
+2026-12-08 16:15:45 linux bloom hot sound/hda/codecs/realtek/alc269.c: done
+2026-12-08 16:15:45 linux bloom hot sound/hda/codecs/realtek/alc269.c: done
+2026-12-08 16:15:45 linux bloom hot kernel/sched/ext/ext.c: start
+2026-12-08 16:15:45 linux bloom hot kernel/sched/ext/ext.c: start
+linux:kernel/sched/ext/ext.c             stock                median     330.6 ms   1.00x  rss   493.7 MB (1.00x)
+linux:kernel/sched/ext/ext.c             threads=4            median     137.6 ms   2.40x  rss   573.3 MB (1.16x) depth 256 hit 830 waited 16 missed 1 dead 3187
+linux:kernel/sched/ext/ext.c             threads=4 depth=1024 median     134.5 ms   2.46x  rss   613.0 MB (1.24x) depth 1024 hit 845 waited 2 missed 0 dead 3796
+linux:kernel/sched/ext/ext.c             threads=4 depth=1000000000 median     139.6 ms   2.37x  rss   730.5 MB (1.48x) depth 1000000000 hit 839 waited 8 missed 0 dead 3796
+2026-12-08 16:15:52 linux bloom hot kernel/sched/ext/ext.c: done
+2026-12-08 16:15:52 linux bloom hot kernel/sched/ext/ext.c: done
+2026-12-08 16:15:52 linux bloom hot fs/smb/server/smb2pdu.c: start
+2026-12-08 16:15:52 linux bloom hot fs/smb/server/smb2pdu.c: start
+linux:fs/smb/server/smb2pdu.c            stock                median     268.1 ms   1.00x  rss   515.9 MB (1.00x)
+linux:fs/smb/server/smb2pdu.c            threads=4            median     139.9 ms   1.92x  rss   572.5 MB (1.11x) depth 256 hit 709 waited 3 missed 1 dead 7116
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=1024 median     141.1 ms   1.90x  rss   600.7 MB (1.16x) depth 1024 hit 710 waited 2 missed 1 dead 7423
+linux:fs/smb/server/smb2pdu.c            threads=4 depth=1000000000 median     149.2 ms   1.80x  rss   767.3 MB (1.49x) depth 1000000000 hit 710 waited 2 missed 1 dead 7423
+2026-12-08 16:15:58 linux bloom hot fs/smb/server/smb2pdu.c: done
+2026-12-08 16:15:58 linux bloom hot fs/smb/server/smb2pdu.c: done
+2026-12-08 16:15:58 linux bloom hot include/linux/bpf_verifier.h: start
+2026-12-08 16:15:58 linux bloom hot include/linux/bpf_verifier.h: start
+linux:include/linux/bpf_verifier.h       stock                median     175.2 ms   1.00x  rss   665.8 MB (1.00x)
+linux:include/linux/bpf_verifier.h       threads=4            median     209.5 ms   0.84x  rss   749.3 MB (1.13x) depth 256 hit 406 waited 0 missed 0 dead 17596
+linux:include/linux/bpf_verifier.h       threads=4 depth=1024 median     243.4 ms   0.72x  rss   794.3 MB (1.19x) depth 1024 hit 406 waited 0 missed 0 dead 28778
+linux:include/linux/bpf_verifier.h       threads=4 depth=1000000000 median     238.5 ms   0.73x  rss   826.0 MB (1.24x) depth 1000000000 hit 406 waited 0 missed 0 dead 28923
+2026-12-08 16:16:05 linux bloom hot include/linux/bpf_verifier.h: done
+2026-12-08 16:16:05 linux bloom hot include/linux/bpf_verifier.h: done
+2026-12-08 16:16:05 llvm-project none: commit-graph state set
+2026-12-08 16:16:05 llvm-project none: commit-graph state set
+2026-12-08 16:16:05 llvm-project none hot clang/docs/ReleaseNotes.md: start
+2026-12-08 16:16:05 llvm-project none hot clang/docs/ReleaseNotes.md: start
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/Users/daniel/Projects/parallelize-git-blame/bench/git_blame_threads.py", line 149, in <module>
+    main()
+  File "/Users/daniel/Projects/parallelize-git-blame/bench/git_blame_threads.py", line 103, in main
+    proc = subprocess.run(cmd(*c), capture_output=True, check=True,
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/bin/pblame/git', '-c', 'core.attributesFile=/dev/null', '-C', '.bench-workloads-eval/llvm-project.git', 'blame', '--porcelain', '--threads=4', '6b87a4304ff47b0787d8d9fab10317471c7bda61', '--', 'clang/docs/ReleaseNotes.md']' died with <Signals.SIGSEGV: 11>.
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/Users/daniel/Projects/parallelize-git-blame/bench/run_eager.py", line 106, in <module>
+    main()
+  File "/Users/daniel/Projects/parallelize-git-blame/bench/run_eager.py", line 103, in main
+    summary(args) if args.summary else run(args)
+  File "/Users/daniel/Projects/parallelize-git-blame/bench/run_eager.py", line 61, in run
+    subprocess.run([sys.executable, '-m', 'bench.git_blame_threads', f.name, stock, patched,
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.10/bin/python3', '-m', 'bench.git_blame_threads', '/var/folders/2d/4ff2g8sn4xg2s_p72v_bmt880000gn/T/tmp5v5l23rx.json', '/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/bin/stock/git', '/Users/daniel/Projects/parallelize-git-blame/.bench-workloads-eval/bin/pblame/git', 'results/eval/eager/llvm-project_none/00.json.tmp', '--label', 'none', '--threads', '4', '--depths', 'default,1024,1000000000', '--repeats', '7', '--min-repeats', '3', '--budget', '30']' returned non-zero exit status 1.
+2026-12-08 16:16:21 finished with exit 1
+2026-12-08 16:17:35 on AC: starting python3 -m bench.run_eager
+2026-12-08 16:17:36 llvm-project none: commit-graph state set
+2026-12-08 16:17:36 llvm-project none: commit-graph state set
+2026-12-08 16:17:36 llvm-project none hot clang/docs/ReleaseNotes.md: start
+2026-12-08 16:17:36 llvm-project none hot clang/docs/ReleaseNotes.md: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median    2573.4 ms   1.00x  rss   836.6 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median    2489.2 ms   1.03x  rss   892.7 MB (1.07x) depth 16 hit 3975 waited 2 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1024 median    2533.4 ms   1.02x  rss   906.1 MB (1.08x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1000000000 median    4070.4 ms   0.63x  rss  1475.7 MB (1.76x) depth 1000000000 hit 3994 waited 0 missed 0 dead 199537
+2026-12-08 16:19:09 llvm-project none hot clang/docs/ReleaseNotes.md: done
+2026-12-08 16:19:09 llvm-project none hot clang/docs/ReleaseNotes.md: done
+2026-12-08 16:19:09 llvm-project none hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: start
+2026-12-08 16:19:09 llvm-project none hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: start
+llvm-project:llvm/lib/Transforms/Vectori stock                median    9059.3 ms   1.00x  rss  1181.3 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    8422.4 ms   1.08x  rss  1314.5 MB (1.11x) depth 16 hit 1057 waited 1993 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1024 median    7517.6 ms   1.21x  rss  1425.0 MB (1.21x) depth 1024 hit 3050 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1000000000 median    7262.5 ms   1.25x  rss  5404.9 MB (4.58x) depth 1000000000 hit 3050 waited 0 missed 0 dead 0
+2026-12-08 16:21:20 llvm-project none hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: done
+2026-12-08 16:21:20 llvm-project none hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: done
+2026-12-08 16:21:20 llvm-project none hot libc/config/linux/x86_64/entrypoints.txt: start
+2026-12-08 16:21:20 llvm-project none hot libc/config/linux/x86_64/entrypoints.txt: start
+llvm-project:libc/config/linux/x86_64/en stock                median    2340.3 ms   1.00x  rss   738.9 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=4            median    2369.2 ms   0.99x  rss   796.8 MB (1.08x) depth 16 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1024 median    2351.2 ms   1.00x  rss   801.7 MB (1.08x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1000000000 median    2331.3 ms   1.00x  rss   863.9 MB (1.17x) depth 1000000000 hit 913 waited 0 missed 0 dead 0
+2026-12-08 16:22:35 llvm-project none hot libc/config/linux/x86_64/entrypoints.txt: done
+2026-12-08 16:22:35 llvm-project none hot libc/config/linux/x86_64/entrypoints.txt: done
+2026-12-08 16:22:35 llvm-project none hot llvm/lib/Target/X86/X86ISelLowering.cpp: start
+2026-12-08 16:22:35 llvm-project none hot llvm/lib/Target/X86/X86ISelLowering.cpp: start
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   27564.9 ms   1.00x  rss  1392.1 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   22312.1 ms   1.24x  rss  1528.9 MB (1.10x) depth 16 hit 3526 waited 6583 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1024 median   16837.8 ms   1.64x  rss  1822.8 MB (1.31x) depth 1024 hit 10111 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1000000000 median   90357.3 ms   0.31x  rss  6759.7 MB (4.86x) depth 1000000000 hit 10111 waited 0 missed 0 dead 0
+2026-12-08 16:33:34 llvm-project none hot llvm/lib/Target/X86/X86ISelLowering.cpp: done
+2026-12-08 16:33:34 llvm-project none hot llvm/lib/Target/X86/X86ISelLowering.cpp: done
+2026-12-08 16:33:34 llvm-project none hot libc/config/linux/aarch64/entrypoints.txt: start
+2026-12-08 16:33:34 llvm-project none hot libc/config/linux/aarch64/entrypoints.txt: start
+llvm-project:libc/config/linux/aarch64/e stock                median    2310.5 ms   1.00x  rss   737.5 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=4            median    2347.2 ms   0.98x  rss   798.4 MB (1.08x) depth 16 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1024 median    2291.1 ms   1.01x  rss   801.9 MB (1.09x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1000000000 median    2319.7 ms   1.00x  rss   844.1 MB (1.14x) depth 1000000000 hit 687 waited 0 missed 0 dead 0
+2026-12-08 16:34:49 llvm-project none hot libc/config/linux/aarch64/entrypoints.txt: done
+2026-12-08 16:34:49 llvm-project none hot libc/config/linux/aarch64/entrypoints.txt: done
+2026-12-08 16:34:52 llvm-project plain: commit-graph state set
+2026-12-08 16:34:52 llvm-project plain: commit-graph state set
+2026-12-08 16:34:52 llvm-project plain hot clang/docs/ReleaseNotes.md: start
+2026-12-08 16:34:52 llvm-project plain hot clang/docs/ReleaseNotes.md: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median    1221.9 ms   1.00x  rss   715.8 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median    1171.5 ms   1.04x  rss   764.4 MB (1.07x) depth 16 hit 3855 waited 134 missed 0 dead 17
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1024 median    1174.4 ms   1.04x  rss   776.4 MB (1.08x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1000000000 median    1847.5 ms   0.66x  rss  1297.1 MB (1.81x) depth 1000000000 hit 3994 waited 0 missed 0 dead 199537
+2026-12-08 16:35:36 llvm-project plain hot clang/docs/ReleaseNotes.md: done
+2026-12-08 16:35:36 llvm-project plain hot clang/docs/ReleaseNotes.md: done
+2026-12-08 16:35:36 llvm-project plain hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: start
+2026-12-08 16:35:36 llvm-project plain hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: start
+llvm-project:llvm/lib/Transforms/Vectori stock                median    6884.7 ms   1.00x  rss  1020.6 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    6251.7 ms   1.10x  rss  1140.7 MB (1.12x) depth 16 hit 776 waited 2274 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1024 median    5305.7 ms   1.30x  rss  1272.9 MB (1.25x) depth 1024 hit 3050 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1000000000 median    5063.2 ms   1.36x  rss  5333.3 MB (5.23x) depth 1000000000 hit 3050 waited 0 missed 0 dead 0
+2026-12-08 16:37:35 llvm-project plain hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: done
+2026-12-08 16:37:35 llvm-project plain hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: done
+2026-12-08 16:37:35 llvm-project plain hot libc/config/linux/x86_64/entrypoints.txt: start
+2026-12-08 16:37:35 llvm-project plain hot libc/config/linux/x86_64/entrypoints.txt: start
+llvm-project:libc/config/linux/x86_64/en stock                median    1084.7 ms   1.00x  rss   625.2 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=4            median    1077.4 ms   1.01x  rss   682.4 MB (1.09x) depth 16 hit 894 waited 19 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1024 median    1070.4 ms   1.01x  rss   687.5 MB (1.10x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1000000000 median    1069.5 ms   1.01x  rss   750.0 MB (1.20x) depth 1000000000 hit 913 waited 0 missed 0 dead 0
+2026-12-08 16:38:10 llvm-project plain hot libc/config/linux/x86_64/entrypoints.txt: done
+2026-12-08 16:38:10 llvm-project plain hot libc/config/linux/x86_64/entrypoints.txt: done
+2026-12-08 16:38:10 llvm-project plain hot llvm/lib/Target/X86/X86ISelLowering.cpp: start
+2026-12-08 16:38:10 llvm-project plain hot llvm/lib/Target/X86/X86ISelLowering.cpp: start
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   24008.1 ms   1.00x  rss  1245.4 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   20272.8 ms   1.18x  rss  1349.2 MB (1.08x) depth 16 hit 3262 waited 6846 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1024 median   14137.6 ms   1.70x  rss  1679.1 MB (1.35x) depth 1024 hit 10111 waited 0 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1000000000 median   64117.2 ms   0.37x  rss  7794.1 MB (6.26x) depth 1000000000 hit 10111 waited 0 missed 0 dead 0
+2026-12-08 16:47:13 llvm-project plain hot llvm/lib/Target/X86/X86ISelLowering.cpp: done
+2026-12-08 16:47:13 llvm-project plain hot llvm/lib/Target/X86/X86ISelLowering.cpp: done
+2026-12-08 16:47:13 llvm-project plain hot libc/config/linux/aarch64/entrypoints.txt: start
+2026-12-08 16:47:13 llvm-project plain hot libc/config/linux/aarch64/entrypoints.txt: start
+llvm-project:libc/config/linux/aarch64/e stock                median    1067.5 ms   1.00x  rss   619.9 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=4            median    1058.3 ms   1.01x  rss   681.6 MB (1.10x) depth 16 hit 673 waited 14 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1024 median    1062.6 ms   1.00x  rss   683.7 MB (1.10x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1000000000 median    1058.6 ms   1.01x  rss   727.9 MB (1.17x) depth 1000000000 hit 687 waited 0 missed 0 dead 0
+2026-12-08 16:47:47 llvm-project plain hot libc/config/linux/aarch64/entrypoints.txt: done
+2026-12-08 16:47:47 llvm-project plain hot libc/config/linux/aarch64/entrypoints.txt: done
+2026-12-08 16:48:28 llvm-project bloom: commit-graph state set
+2026-12-08 16:48:28 llvm-project bloom: commit-graph state set
+2026-12-08 16:48:28 llvm-project bloom hot clang/docs/ReleaseNotes.md: start
+2026-12-08 16:48:28 llvm-project bloom hot clang/docs/ReleaseNotes.md: start
+llvm-project:clang/docs/ReleaseNotes.md  stock                median     478.7 ms   1.00x  rss   602.0 MB (1.00x)
+llvm-project:clang/docs/ReleaseNotes.md  threads=4            median     438.2 ms   1.09x  rss   657.2 MB (1.09x) depth 256 hit 3993 waited 1 missed 0 dead 257
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1024 median     443.3 ms   1.08x  rss   663.8 MB (1.10x) depth 1024 hit 3994 waited 0 missed 0 dead 1025
+llvm-project:clang/docs/ReleaseNotes.md  threads=4 depth=1000000000 median     632.0 ms   0.76x  rss  1054.1 MB (1.75x) depth 1000000000 hit 3994 waited 0 missed 0 dead 199537
+2026-12-08 16:48:44 llvm-project bloom hot clang/docs/ReleaseNotes.md: done
+2026-12-08 16:48:44 llvm-project bloom hot clang/docs/ReleaseNotes.md: done
+2026-12-08 16:48:44 llvm-project bloom hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: start
+2026-12-08 16:48:44 llvm-project bloom hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: start
+llvm-project:llvm/lib/Transforms/Vectori stock                median    4091.6 ms   1.00x  rss   889.0 MB (1.00x)
+llvm-project:llvm/lib/Transforms/Vectori threads=4            median    2542.4 ms   1.61x  rss  1056.7 MB (1.19x) depth 256 hit 2998 waited 52 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1024 median    2496.5 ms   1.64x  rss  1131.4 MB (1.27x) depth 1024 hit 3047 waited 3 missed 0 dead 0
+llvm-project:llvm/lib/Transforms/Vectori threads=4 depth=1000000000 median    2832.9 ms   1.44x  rss  4844.2 MB (5.45x) depth 1000000000 hit 3050 waited 0 missed 0 dead 0
+2026-12-08 16:54:04 llvm-project bloom hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: done
+2026-12-08 16:54:04 llvm-project bloom hot llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp: done
+2026-12-08 16:54:04 llvm-project bloom hot libc/config/linux/x86_64/entrypoints.txt: start
+2026-12-08 16:54:04 llvm-project bloom hot libc/config/linux/x86_64/entrypoints.txt: start
+llvm-project:libc/config/linux/x86_64/en stock                median     349.6 ms   1.00x  rss   467.8 MB (1.00x)
+llvm-project:libc/config/linux/x86_64/en threads=4            median     336.9 ms   1.04x  rss   522.9 MB (1.12x) depth 256 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1024 median     338.8 ms   1.03x  rss   525.5 MB (1.12x) depth 1024 hit 913 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/x86_64/en threads=4 depth=1000000000 median     349.1 ms   1.00x  rss   585.7 MB (1.25x) depth 1000000000 hit 913 waited 0 missed 0 dead 0
+2026-12-08 16:54:15 llvm-project bloom hot libc/config/linux/x86_64/entrypoints.txt: done
+2026-12-08 16:54:15 llvm-project bloom hot libc/config/linux/x86_64/entrypoints.txt: done
+2026-12-08 16:54:15 llvm-project bloom hot llvm/lib/Target/X86/X86ISelLowering.cpp: start
+2026-12-08 16:54:15 llvm-project bloom hot llvm/lib/Target/X86/X86ISelLowering.cpp: start
+llvm-project:llvm/lib/Target/X86/X86ISel stock                median   19518.6 ms   1.00x  rss  1121.3 MB (1.00x)
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4            median   10111.1 ms   1.93x  rss  1346.3 MB (1.20x) depth 256 hit 9709 waited 402 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1024 median    9786.0 ms   1.99x  rss  1511.3 MB (1.35x) depth 1024 hit 10085 waited 26 missed 0 dead 0
+llvm-project:llvm/lib/Target/X86/X86ISel threads=4 depth=1000000000 median   71588.5 ms   0.27x  rss  8055.8 MB (7.18x) depth 1000000000 hit 10111 waited 0 missed 0 dead 0
+2026-12-08 17:01:07 llvm-project bloom hot llvm/lib/Target/X86/X86ISelLowering.cpp: done
+2026-12-08 17:01:07 llvm-project bloom hot llvm/lib/Target/X86/X86ISelLowering.cpp: done
+2026-12-08 17:01:07 llvm-project bloom hot libc/config/linux/aarch64/entrypoints.txt: start
+2026-12-08 17:01:07 llvm-project bloom hot libc/config/linux/aarch64/entrypoints.txt: start
+llvm-project:libc/config/linux/aarch64/e stock                median     322.4 ms   1.00x  rss   443.5 MB (1.00x)
+llvm-project:libc/config/linux/aarch64/e threads=4            median     322.5 ms   1.00x  rss   503.0 MB (1.13x) depth 256 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1024 median     321.7 ms   1.00x  rss   505.4 MB (1.14x) depth 1024 hit 687 waited 0 missed 0 dead 0
+llvm-project:libc/config/linux/aarch64/e threads=4 depth=1000000000 median     324.8 ms   0.99x  rss   547.6 MB (1.23x) depth 1000000000 hit 687 waited 0 missed 0 dead 0
+2026-12-08 17:01:18 llvm-project bloom hot libc/config/linux/aarch64/entrypoints.txt: done
+2026-12-08 17:01:18 llvm-project bloom hot libc/config/linux/aarch64/entrypoints.txt: done
+2026-12-08 17:01:18 all done
+2026-12-08 17:01:18 all done
+2026-12-08 17:01:22 finished with exit 0
+2026-12-08 17:01:40 on AC: starting python3 -m bench.run_eager
+2026-12-08 17:01:40 sqlite none: commit-graph state set
+2026-12-08 17:01:40 sqlite none: commit-graph state set
+2026-12-08 17:01:40 sqlite none random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: start
+2026-12-08 17:01:40 sqlite none random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: start
+sqlite:ext/jni/src/org/sqlite/jni/capi/T stock                median      35.4 ms   1.00x  rss    34.5 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4            median      35.8 ms   0.99x  rss    35.6 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4 depth=1024 median      36.0 ms   0.98x  rss    35.6 MB (1.03x) depth 1024 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4 depth=1000000000 median      35.3 ms   1.00x  rss    35.6 MB (1.03x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:01:41 sqlite none random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: done
+2026-12-08 17:01:41 sqlite none random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: done
+2026-12-08 17:01:41 sqlite none random src/test_loadext.c: start
+2026-12-08 17:01:41 sqlite none random src/test_loadext.c: start
+sqlite:src/test_loadext.c                stock                median     234.8 ms   1.00x  rss   141.2 MB (1.00x)
+sqlite:src/test_loadext.c                threads=4            median     233.0 ms   1.01x  rss   145.6 MB (1.03x) depth 16 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=4 depth=1024 median     234.5 ms   1.00x  rss   145.5 MB (1.03x) depth 1024 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=4 depth=1000000000 median     232.7 ms   1.01x  rss   145.8 MB (1.03x) depth 1000000000 hit 5 waited 0 missed 0 dead 0
+2026-12-08 17:01:49 sqlite none random src/test_loadext.c: done
+2026-12-08 17:01:49 sqlite none random src/test_loadext.c: done
+2026-12-08 17:01:49 sqlite none random tool/winmain.c: start
+2026-12-08 17:01:49 sqlite none random tool/winmain.c: start
+sqlite:tool/winmain.c                    stock                median      17.6 ms   1.00x  rss    28.8 MB (1.00x)
+sqlite:tool/winmain.c                    threads=4            median      18.4 ms   0.95x  rss    29.2 MB (1.01x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=4 depth=1024 median      17.8 ms   0.99x  rss    29.2 MB (1.01x) depth 1024 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=4 depth=1000000000 median      17.8 ms   0.98x  rss    29.2 MB (1.01x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:01:49 sqlite none random tool/winmain.c: done
+2026-12-08 17:01:49 sqlite none random tool/winmain.c: done
+2026-12-08 17:01:49 sqlite none random ext/fts3/fts3_tokenize_vtab.c: start
+2026-12-08 17:01:49 sqlite none random ext/fts3/fts3_tokenize_vtab.c: start
+sqlite:ext/fts3/fts3_tokenize_vtab.c     stock                median      98.5 ms   1.00x  rss    70.5 MB (1.00x)
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4            median      99.7 ms   0.99x  rss    73.4 MB (1.04x) depth 16 hit 13 waited 1 missed 0 dead 15
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4 depth=1024 median      99.4 ms   0.99x  rss    73.4 MB (1.04x) depth 1024 hit 14 waited 0 missed 0 dead 14
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4 depth=1000000000 median      98.8 ms   1.00x  rss    73.9 MB (1.05x) depth 1000000000 hit 14 waited 0 missed 0 dead 14
+2026-12-08 17:01:53 sqlite none random ext/fts3/fts3_tokenize_vtab.c: done
+2026-12-08 17:01:53 sqlite none random ext/fts3/fts3_tokenize_vtab.c: done
+2026-12-08 17:01:53 sqlite none random ext/rtree/test_rtreedoc.c: start
+2026-12-08 17:01:53 sqlite none random ext/rtree/test_rtreedoc.c: start
+sqlite:ext/rtree/test_rtreedoc.c         stock                median      48.6 ms   1.00x  rss    42.7 MB (1.00x)
+sqlite:ext/rtree/test_rtreedoc.c         threads=4            median      48.9 ms   1.00x  rss    44.0 MB (1.03x) depth 16 hit 5 waited 1 missed 0 dead 1
+sqlite:ext/rtree/test_rtreedoc.c         threads=4 depth=1024 median      48.3 ms   1.01x  rss    44.1 MB (1.03x) depth 1024 hit 6 waited 0 missed 0 dead 0
+sqlite:ext/rtree/test_rtreedoc.c         threads=4 depth=1000000000 median      48.7 ms   1.00x  rss    44.2 MB (1.04x) depth 1000000000 hit 6 waited 0 missed 0 dead 0
+2026-12-08 17:01:54 sqlite none random ext/rtree/test_rtreedoc.c: done
+2026-12-08 17:01:54 sqlite none random ext/rtree/test_rtreedoc.c: done
+2026-12-08 17:01:54 sqlite none random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: start
+2026-12-08 17:01:54 sqlite none random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: start
+sqlite:ext/jni/src/org/sqlite/jni/capi/A stock                median      34.1 ms   1.00x  rss    34.2 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4            median      35.1 ms   0.97x  rss    35.4 MB (1.03x) depth 16 hit 4 waited 0 missed 0 dead 16
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4 depth=1024 median      35.9 ms   0.95x  rss    35.4 MB (1.04x) depth 1024 hit 4 waited 0 missed 0 dead 66
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4 depth=1000000000 median      35.1 ms   0.97x  rss    35.5 MB (1.04x) depth 1000000000 hit 4 waited 0 missed 0 dead 66
+2026-12-08 17:01:55 sqlite none random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: done
+2026-12-08 17:01:55 sqlite none random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: done
+2026-12-08 17:01:55 sqlite none random tool/lempar.c: start
+2026-12-08 17:01:55 sqlite none random tool/lempar.c: start
+sqlite:tool/lempar.c                     stock                median     179.8 ms   1.00x  rss    96.3 MB (1.00x)
+sqlite:tool/lempar.c                     threads=4            median     177.1 ms   1.02x  rss   101.9 MB (1.06x) depth 16 hit 130 waited 0 missed 0 dead 7
+sqlite:tool/lempar.c                     threads=4 depth=1024 median     177.7 ms   1.01x  rss   104.4 MB (1.08x) depth 1024 hit 130 waited 0 missed 0 dead 86
+sqlite:tool/lempar.c                     threads=4 depth=1000000000 median     177.7 ms   1.01x  rss   110.1 MB (1.14x) depth 1000000000 hit 130 waited 0 missed 0 dead 86
+2026-12-08 17:02:01 sqlite none random tool/lempar.c: done
+2026-12-08 17:02:01 sqlite none random tool/lempar.c: done
+2026-12-08 17:02:01 sqlite none random src/vtab.c: start
+2026-12-08 17:02:01 sqlite none random src/vtab.c: start
+sqlite:src/vtab.c                        stock                median     288.4 ms   1.00x  rss   181.2 MB (1.00x)
+sqlite:src/vtab.c                        threads=4            median     290.0 ms   0.99x  rss   186.9 MB (1.03x) depth 16 hit 267 waited 1 missed 0 dead 205
+sqlite:src/vtab.c                        threads=4 depth=1024 median     291.1 ms   0.99x  rss   193.6 MB (1.07x) depth 1024 hit 268 waited 0 missed 0 dead 724
+sqlite:src/vtab.c                        threads=4 depth=1000000000 median     289.2 ms   1.00x  rss   207.8 MB (1.15x) depth 1000000000 hit 268 waited 0 missed 0 dead 724
+2026-12-08 17:02:11 sqlite none random src/vtab.c: done
+2026-12-08 17:02:11 sqlite none random src/vtab.c: done
+2026-12-08 17:02:11 sqlite none random test/sessionfuzz.c: start
+2026-12-08 17:02:11 sqlite none random test/sessionfuzz.c: start
+sqlite:test/sessionfuzz.c                stock                median     196.7 ms   1.00x  rss   159.9 MB (1.00x)
+sqlite:test/sessionfuzz.c                threads=4            median     195.8 ms   1.00x  rss   162.1 MB (1.01x) depth 16 hit 7 waited 1 missed 0 dead 16
+sqlite:test/sessionfuzz.c                threads=4 depth=1024 median     199.2 ms   0.99x  rss   162.3 MB (1.01x) depth 1024 hit 8 waited 0 missed 0 dead 29
+sqlite:test/sessionfuzz.c                threads=4 depth=1000000000 median     199.2 ms   0.99x  rss   162.9 MB (1.02x) depth 1000000000 hit 8 waited 0 missed 0 dead 29
+2026-12-08 17:02:17 sqlite none random test/sessionfuzz.c: done
+2026-12-08 17:02:17 sqlite none random test/sessionfuzz.c: done
+2026-12-08 17:02:17 sqlite none random src/os_win.c: start
+2026-12-08 17:02:17 sqlite none random src/os_win.c: start
+sqlite:src/os_win.c                      stock                median     329.7 ms   1.00x  rss   198.8 MB (1.00x)
+sqlite:src/os_win.c                      threads=4            median     281.0 ms   1.17x  rss   207.7 MB (1.04x) depth 16 hit 495 waited 97 missed 3 dead 442
+sqlite:src/os_win.c                      threads=4 depth=1024 median     275.4 ms   1.20x  rss   234.7 MB (1.18x) depth 1024 hit 595 waited 0 missed 0 dead 927
+sqlite:src/os_win.c                      threads=4 depth=1000000000 median     278.5 ms   1.18x  rss   338.7 MB (1.70x) depth 1000000000 hit 595 waited 0 missed 0 dead 927
+2026-12-08 17:02:27 sqlite none random src/os_win.c: done
+2026-12-08 17:02:27 sqlite none random src/os_win.c: done
+2026-12-08 17:02:27 sqlite none random ext/wasm/api/sqlite3-api-oo1.c-pp.js: start
+2026-12-08 17:02:27 sqlite none random ext/wasm/api/sqlite3-api-oo1.c-pp.js: start
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp stock                median      64.3 ms   1.00x  rss    55.4 MB (1.00x)
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4            median      60.0 ms   1.07x  rss    57.7 MB (1.04x) depth 16 hit 130 waited 9 missed 1 dead 101
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4 depth=1024 median      61.4 ms   1.05x  rss    68.2 MB (1.23x) depth 1024 hit 140 waited 0 missed 0 dead 420
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4 depth=1000000000 median      62.0 ms   1.04x  rss    70.4 MB (1.27x) depth 1000000000 hit 140 waited 0 missed 0 dead 420
+2026-12-08 17:02:29 sqlite none random ext/wasm/api/sqlite3-api-oo1.c-pp.js: done
+2026-12-08 17:02:29 sqlite none random ext/wasm/api/sqlite3-api-oo1.c-pp.js: done
+2026-12-08 17:02:29 sqlite none random src/vdbeaux.c: start
+2026-12-08 17:02:29 sqlite none random src/vdbeaux.c: start
+sqlite:src/vdbeaux.c                     stock                median     501.4 ms   1.00x  rss   244.8 MB (1.00x)
+sqlite:src/vdbeaux.c                     threads=4            median     421.4 ms   1.19x  rss   255.5 MB (1.04x) depth 16 hit 1431 waited 43 missed 5 dead 868
+sqlite:src/vdbeaux.c                     threads=4 depth=1024 median     436.3 ms   1.15x  rss   276.2 MB (1.13x) depth 1024 hit 1479 waited 0 missed 0 dead 1935
+sqlite:src/vdbeaux.c                     threads=4 depth=1000000000 median     454.9 ms   1.10x  rss   541.7 MB (2.21x) depth 1000000000 hit 1479 waited 0 missed 0 dead 1960
+2026-12-08 17:02:43 sqlite none random src/vdbeaux.c: done
+2026-12-08 17:02:43 sqlite none random src/vdbeaux.c: done
+2026-12-08 17:02:44 sqlite plain: commit-graph state set
+2026-12-08 17:02:44 sqlite plain: commit-graph state set
+2026-12-08 17:02:44 sqlite plain random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: start
+2026-12-08 17:02:44 sqlite plain random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: start
+sqlite:ext/jni/src/org/sqlite/jni/capi/T stock                median      20.2 ms   1.00x  rss    33.9 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4            median      20.4 ms   0.99x  rss    34.9 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4 depth=1024 median      20.1 ms   1.00x  rss    35.0 MB (1.03x) depth 1024 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4 depth=1000000000 median      20.7 ms   0.98x  rss    35.0 MB (1.03x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:02:44 sqlite plain random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: done
+2026-12-08 17:02:44 sqlite plain random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: done
+2026-12-08 17:02:44 sqlite plain random src/test_loadext.c: start
+2026-12-08 17:02:44 sqlite plain random src/test_loadext.c: start
+sqlite:src/test_loadext.c                stock                median     158.9 ms   1.00x  rss   135.0 MB (1.00x)
+sqlite:src/test_loadext.c                threads=4            median     162.3 ms   0.98x  rss   139.3 MB (1.03x) depth 16 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=4 depth=1024 median     160.0 ms   0.99x  rss   139.3 MB (1.03x) depth 1024 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=4 depth=1000000000 median     160.0 ms   0.99x  rss   139.6 MB (1.03x) depth 1000000000 hit 5 waited 0 missed 0 dead 0
+2026-12-08 17:02:49 sqlite plain random src/test_loadext.c: done
+2026-12-08 17:02:49 sqlite plain random src/test_loadext.c: done
+2026-12-08 17:02:49 sqlite plain random tool/winmain.c: start
+2026-12-08 17:02:49 sqlite plain random tool/winmain.c: start
+sqlite:tool/winmain.c                    stock                median      11.5 ms   1.00x  rss    29.3 MB (1.00x)
+sqlite:tool/winmain.c                    threads=4            median      11.6 ms   1.00x  rss    29.6 MB (1.01x) depth 16 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=4 depth=1024 median      11.4 ms   1.01x  rss    29.7 MB (1.01x) depth 1024 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=4 depth=1000000000 median      11.5 ms   1.01x  rss    29.7 MB (1.01x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:02:50 sqlite plain random tool/winmain.c: done
+2026-12-08 17:02:50 sqlite plain random tool/winmain.c: done
+2026-12-08 17:02:50 sqlite plain random ext/fts3/fts3_tokenize_vtab.c: start
+2026-12-08 17:02:50 sqlite plain random ext/fts3/fts3_tokenize_vtab.c: start
+sqlite:ext/fts3/fts3_tokenize_vtab.c     stock                median      46.2 ms   1.00x  rss    66.3 MB (1.00x)
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4            median      47.5 ms   0.97x  rss    69.1 MB (1.04x) depth 16 hit 13 waited 1 missed 0 dead 15
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4 depth=1024 median      47.2 ms   0.98x  rss    69.2 MB (1.04x) depth 1024 hit 14 waited 0 missed 0 dead 14
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4 depth=1000000000 median      47.3 ms   0.98x  rss    69.6 MB (1.05x) depth 1000000000 hit 14 waited 0 missed 0 dead 14
+2026-12-08 17:02:51 sqlite plain random ext/fts3/fts3_tokenize_vtab.c: done
+2026-12-08 17:02:51 sqlite plain random ext/fts3/fts3_tokenize_vtab.c: done
+2026-12-08 17:02:51 sqlite plain random ext/rtree/test_rtreedoc.c: start
+2026-12-08 17:02:51 sqlite plain random ext/rtree/test_rtreedoc.c: start
+sqlite:ext/rtree/test_rtreedoc.c         stock                median      24.4 ms   1.00x  rss    41.2 MB (1.00x)
+sqlite:ext/rtree/test_rtreedoc.c         threads=4            median      24.9 ms   0.98x  rss    42.6 MB (1.03x) depth 16 hit 5 waited 1 missed 0 dead 1
+sqlite:ext/rtree/test_rtreedoc.c         threads=4 depth=1024 median      24.9 ms   0.98x  rss    42.6 MB (1.03x) depth 1024 hit 6 waited 0 missed 0 dead 0
+sqlite:ext/rtree/test_rtreedoc.c         threads=4 depth=1000000000 median      25.1 ms   0.98x  rss    42.7 MB (1.04x) depth 1000000000 hit 6 waited 0 missed 0 dead 0
+2026-12-08 17:02:52 sqlite plain random ext/rtree/test_rtreedoc.c: done
+2026-12-08 17:02:52 sqlite plain random ext/rtree/test_rtreedoc.c: done
+2026-12-08 17:02:52 sqlite plain random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: start
+2026-12-08 17:02:52 sqlite plain random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: start
+sqlite:ext/jni/src/org/sqlite/jni/capi/A stock                median      18.7 ms   1.00x  rss    33.7 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4            median      18.9 ms   0.99x  rss    34.7 MB (1.03x) depth 16 hit 4 waited 0 missed 0 dead 16
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4 depth=1024 median      18.9 ms   0.99x  rss    34.8 MB (1.03x) depth 1024 hit 4 waited 0 missed 0 dead 66
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4 depth=1000000000 median      18.9 ms   0.99x  rss    34.8 MB (1.03x) depth 1000000000 hit 4 waited 0 missed 0 dead 66
+2026-12-08 17:02:53 sqlite plain random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: done
+2026-12-08 17:02:53 sqlite plain random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: done
+2026-12-08 17:02:53 sqlite plain random tool/lempar.c: start
+2026-12-08 17:02:53 sqlite plain random tool/lempar.c: start
+sqlite:tool/lempar.c                     stock                median      92.4 ms   1.00x  rss    90.1 MB (1.00x)
+sqlite:tool/lempar.c                     threads=4            median      91.8 ms   1.01x  rss    95.6 MB (1.06x) depth 16 hit 121 waited 9 missed 0 dead 7
+sqlite:tool/lempar.c                     threads=4 depth=1024 median      91.6 ms   1.01x  rss    98.1 MB (1.09x) depth 1024 hit 130 waited 0 missed 0 dead 86
+sqlite:tool/lempar.c                     threads=4 depth=1000000000 median      90.5 ms   1.02x  rss   103.9 MB (1.15x) depth 1000000000 hit 130 waited 0 missed 0 dead 86
+2026-12-08 17:02:56 sqlite plain random tool/lempar.c: done
+2026-12-08 17:02:56 sqlite plain random tool/lempar.c: done
+2026-12-08 17:02:56 sqlite plain random src/vtab.c: start
+2026-12-08 17:02:56 sqlite plain random src/vtab.c: start
+sqlite:src/vtab.c                        stock                median     209.2 ms   1.00x  rss   176.7 MB (1.00x)
+sqlite:src/vtab.c                        threads=4            median     204.6 ms   1.02x  rss   182.4 MB (1.03x) depth 16 hit 267 waited 1 missed 0 dead 205
+sqlite:src/vtab.c                        threads=4 depth=1024 median     209.0 ms   1.00x  rss   188.7 MB (1.07x) depth 1024 hit 268 waited 0 missed 0 dead 724
+sqlite:src/vtab.c                        threads=4 depth=1000000000 median     210.4 ms   0.99x  rss   203.2 MB (1.15x) depth 1000000000 hit 268 waited 0 missed 0 dead 724
+2026-12-08 17:03:02 sqlite plain random src/vtab.c: done
+2026-12-08 17:03:02 sqlite plain random src/vtab.c: done
+2026-12-08 17:03:02 sqlite plain random test/sessionfuzz.c: start
+2026-12-08 17:03:02 sqlite plain random test/sessionfuzz.c: start
+sqlite:test/sessionfuzz.c                stock                median     160.0 ms   1.00x  rss   157.4 MB (1.00x)
+sqlite:test/sessionfuzz.c                threads=4            median     158.2 ms   1.01x  rss   159.5 MB (1.01x) depth 16 hit 7 waited 1 missed 0 dead 16
+sqlite:test/sessionfuzz.c                threads=4 depth=1024 median     158.5 ms   1.01x  rss   159.7 MB (1.01x) depth 1024 hit 8 waited 0 missed 0 dead 29
+sqlite:test/sessionfuzz.c                threads=4 depth=1000000000 median     158.9 ms   1.01x  rss   160.2 MB (1.02x) depth 1000000000 hit 8 waited 0 missed 0 dead 29
+2026-12-08 17:03:08 sqlite plain random test/sessionfuzz.c: done
+2026-12-08 17:03:08 sqlite plain random test/sessionfuzz.c: done
+2026-12-08 17:03:08 sqlite plain random src/os_win.c: start
+2026-12-08 17:03:08 sqlite plain random src/os_win.c: start
+sqlite:src/os_win.c                      stock                median     250.5 ms   1.00x  rss   194.6 MB (1.00x)
+sqlite:src/os_win.c                      threads=4            median     204.8 ms   1.22x  rss   203.4 MB (1.05x) depth 16 hit 441 waited 151 missed 3 dead 442
+sqlite:src/os_win.c                      threads=4 depth=1024 median     190.3 ms   1.32x  rss   230.2 MB (1.18x) depth 1024 hit 595 waited 0 missed 0 dead 927
+sqlite:src/os_win.c                      threads=4 depth=1000000000 median     195.4 ms   1.28x  rss   334.3 MB (1.72x) depth 1000000000 hit 595 waited 0 missed 0 dead 927
+2026-12-08 17:03:14 sqlite plain random src/os_win.c: done
+2026-12-08 17:03:14 sqlite plain random src/os_win.c: done
+2026-12-08 17:03:14 sqlite plain random ext/wasm/api/sqlite3-api-oo1.c-pp.js: start
+2026-12-08 17:03:14 sqlite plain random ext/wasm/api/sqlite3-api-oo1.c-pp.js: start
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp stock                median      43.3 ms   1.00x  rss    55.0 MB (1.00x)
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4            median      40.7 ms   1.06x  rss    57.3 MB (1.04x) depth 16 hit 119 waited 19 missed 1 dead 101
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4 depth=1024 median      39.8 ms   1.09x  rss    67.8 MB (1.23x) depth 1024 hit 140 waited 0 missed 0 dead 420
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4 depth=1000000000 median      39.9 ms   1.09x  rss    69.9 MB (1.27x) depth 1000000000 hit 140 waited 0 missed 0 dead 420
+2026-12-08 17:03:16 sqlite plain random ext/wasm/api/sqlite3-api-oo1.c-pp.js: done
+2026-12-08 17:03:16 sqlite plain random ext/wasm/api/sqlite3-api-oo1.c-pp.js: done
+2026-12-08 17:03:16 sqlite plain random src/vdbeaux.c: start
+2026-12-08 17:03:16 sqlite plain random src/vdbeaux.c: start
+sqlite:src/vdbeaux.c                     stock                median     427.3 ms   1.00x  rss   242.8 MB (1.00x)
+sqlite:src/vdbeaux.c                     threads=4            median     350.9 ms   1.22x  rss   253.5 MB (1.04x) depth 16 hit 1368 waited 104 missed 7 dead 868
+sqlite:src/vdbeaux.c                     threads=4 depth=1024 median     354.5 ms   1.21x  rss   274.5 MB (1.13x) depth 1024 hit 1479 waited 0 missed 0 dead 1935
+sqlite:src/vdbeaux.c                     threads=4 depth=1000000000 median     373.5 ms   1.14x  rss   540.5 MB (2.23x) depth 1000000000 hit 1479 waited 0 missed 0 dead 1960
+2026-12-08 17:03:28 sqlite plain random src/vdbeaux.c: done
+2026-12-08 17:03:28 sqlite plain random src/vdbeaux.c: done
+2026-12-08 17:03:29 sqlite bloom: commit-graph state set
+2026-12-08 17:03:29 sqlite bloom: commit-graph state set
+2026-12-08 17:03:29 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: start
+2026-12-08 17:03:29 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: start
+sqlite:ext/jni/src/org/sqlite/jni/capi/T stock                median       6.8 ms   1.00x  rss    16.3 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4            median       7.4 ms   0.92x  rss    17.2 MB (1.06x) depth 256 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4 depth=1024 median       8.0 ms   0.85x  rss    17.3 MB (1.06x) depth 1024 hit 1 waited 0 missed 0 dead 0
+sqlite:ext/jni/src/org/sqlite/jni/capi/T threads=4 depth=1000000000 median       7.1 ms   0.95x  rss    17.3 MB (1.07x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:03:29 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: done
+2026-12-08 17:03:29 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/TableColumnMetadata.java: done
+2026-12-08 17:03:29 sqlite bloom random src/test_loadext.c: start
+2026-12-08 17:03:29 sqlite bloom random src/test_loadext.c: start
+sqlite:src/test_loadext.c                stock                median      12.9 ms   1.00x  rss    21.9 MB (1.00x)
+sqlite:src/test_loadext.c                threads=4            median      14.3 ms   0.90x  rss    26.2 MB (1.20x) depth 256 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=4 depth=1024 median      14.6 ms   0.89x  rss    26.3 MB (1.20x) depth 1024 hit 5 waited 0 missed 0 dead 0
+sqlite:src/test_loadext.c                threads=4 depth=1000000000 median      14.1 ms   0.92x  rss    26.6 MB (1.21x) depth 1000000000 hit 5 waited 0 missed 0 dead 0
+2026-12-08 17:03:30 sqlite bloom random src/test_loadext.c: done
+2026-12-08 17:03:30 sqlite bloom random src/test_loadext.c: done
+2026-12-08 17:03:30 sqlite bloom random tool/winmain.c: start
+2026-12-08 17:03:30 sqlite bloom random tool/winmain.c: start
+sqlite:tool/winmain.c                    stock                median       6.9 ms   1.00x  rss    20.3 MB (1.00x)
+sqlite:tool/winmain.c                    threads=4            median       7.1 ms   0.97x  rss    20.6 MB (1.01x) depth 256 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=4 depth=1024 median       6.9 ms   0.99x  rss    20.6 MB (1.02x) depth 1024 hit 1 waited 0 missed 0 dead 0
+sqlite:tool/winmain.c                    threads=4 depth=1000000000 median       7.1 ms   0.97x  rss    20.7 MB (1.02x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:03:30 sqlite bloom random tool/winmain.c: done
+2026-12-08 17:03:30 sqlite bloom random tool/winmain.c: done
+2026-12-08 17:03:30 sqlite bloom random ext/fts3/fts3_tokenize_vtab.c: start
+2026-12-08 17:03:30 sqlite bloom random ext/fts3/fts3_tokenize_vtab.c: start
+sqlite:ext/fts3/fts3_tokenize_vtab.c     stock                median      15.7 ms   1.00x  rss    39.3 MB (1.00x)
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4            median      16.7 ms   0.94x  rss    42.2 MB (1.08x) depth 256 hit 14 waited 0 missed 0 dead 14
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4 depth=1024 median      17.0 ms   0.92x  rss    42.2 MB (1.07x) depth 1024 hit 14 waited 0 missed 0 dead 14
+sqlite:ext/fts3/fts3_tokenize_vtab.c     threads=4 depth=1000000000 median      17.1 ms   0.92x  rss    42.7 MB (1.09x) depth 1000000000 hit 14 waited 0 missed 0 dead 14
+2026-12-08 17:03:31 sqlite bloom random ext/fts3/fts3_tokenize_vtab.c: done
+2026-12-08 17:03:31 sqlite bloom random ext/fts3/fts3_tokenize_vtab.c: done
+2026-12-08 17:03:31 sqlite bloom random ext/rtree/test_rtreedoc.c: start
+2026-12-08 17:03:31 sqlite bloom random ext/rtree/test_rtreedoc.c: start
+sqlite:ext/rtree/test_rtreedoc.c         stock                median      16.1 ms   1.00x  rss    37.7 MB (1.00x)
+sqlite:ext/rtree/test_rtreedoc.c         threads=4            median      16.6 ms   0.97x  rss    39.0 MB (1.04x) depth 256 hit 6 waited 0 missed 0 dead 0
+sqlite:ext/rtree/test_rtreedoc.c         threads=4 depth=1024 median      16.7 ms   0.96x  rss    39.0 MB (1.04x) depth 1024 hit 6 waited 0 missed 0 dead 0
+sqlite:ext/rtree/test_rtreedoc.c         threads=4 depth=1000000000 median      16.7 ms   0.96x  rss    39.2 MB (1.04x) depth 1000000000 hit 6 waited 0 missed 0 dead 0
+2026-12-08 17:03:31 sqlite bloom random ext/rtree/test_rtreedoc.c: done
+2026-12-08 17:03:31 sqlite bloom random ext/rtree/test_rtreedoc.c: done
+2026-12-08 17:03:31 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: start
+2026-12-08 17:03:31 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: start
+sqlite:ext/jni/src/org/sqlite/jni/capi/A stock                median       6.7 ms   1.00x  rss    17.6 MB (1.00x)
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4            median       7.1 ms   0.95x  rss    18.6 MB (1.06x) depth 256 hit 4 waited 0 missed 0 dead 66
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4 depth=1024 median       7.1 ms   0.95x  rss    18.6 MB (1.06x) depth 1024 hit 4 waited 0 missed 0 dead 66
+sqlite:ext/jni/src/org/sqlite/jni/capi/A threads=4 depth=1000000000 median       7.1 ms   0.96x  rss    18.7 MB (1.06x) depth 1000000000 hit 4 waited 0 missed 0 dead 66
+2026-12-08 17:03:31 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: done
+2026-12-08 17:03:31 sqlite bloom random ext/jni/src/org/sqlite/jni/capi/AggregateFunction.java: done
+2026-12-08 17:03:31 sqlite bloom random tool/lempar.c: start
+2026-12-08 17:03:31 sqlite bloom random tool/lempar.c: start
+sqlite:tool/lempar.c                     stock                median      27.8 ms   1.00x  rss    47.2 MB (1.00x)
+sqlite:tool/lempar.c                     threads=4            median      25.9 ms   1.07x  rss    53.2 MB (1.13x) depth 256 hit 130 waited 0 missed 0 dead 86
+sqlite:tool/lempar.c                     threads=4 depth=1024 median      26.7 ms   1.04x  rss    55.2 MB (1.17x) depth 1024 hit 130 waited 0 missed 0 dead 86
+sqlite:tool/lempar.c                     threads=4 depth=1000000000 median      27.1 ms   1.02x  rss    60.8 MB (1.29x) depth 1000000000 hit 130 waited 0 missed 0 dead 86
+2026-12-08 17:03:32 sqlite bloom random tool/lempar.c: done
+2026-12-08 17:03:32 sqlite bloom random tool/lempar.c: done
+2026-12-08 17:03:32 sqlite bloom random src/vtab.c: start
+2026-12-08 17:03:32 sqlite bloom random src/vtab.c: start
+sqlite:src/vtab.c                        stock                median      54.9 ms   1.00x  rss    99.5 MB (1.00x)
+sqlite:src/vtab.c                        threads=4            median      50.9 ms   1.08x  rss   106.3 MB (1.07x) depth 256 hit 268 waited 0 missed 0 dead 724
+sqlite:src/vtab.c                        threads=4 depth=1024 median      50.4 ms   1.09x  rss   109.1 MB (1.10x) depth 1024 hit 268 waited 0 missed 0 dead 724
+sqlite:src/vtab.c                        threads=4 depth=1000000000 median      51.8 ms   1.06x  rss   123.7 MB (1.24x) depth 1000000000 hit 268 waited 0 missed 0 dead 724
+2026-12-08 17:03:34 sqlite bloom random src/vtab.c: done
+2026-12-08 17:03:34 sqlite bloom random src/vtab.c: done
+2026-12-08 17:03:34 sqlite bloom random test/sessionfuzz.c: start
+2026-12-08 17:03:34 sqlite bloom random test/sessionfuzz.c: start
+sqlite:test/sessionfuzz.c                stock                median      11.8 ms   1.00x  rss    26.3 MB (1.00x)
+sqlite:test/sessionfuzz.c                threads=4            median      12.4 ms   0.95x  rss    28.5 MB (1.09x) depth 256 hit 7 waited 1 missed 0 dead 29
+sqlite:test/sessionfuzz.c                threads=4 depth=1024 median      12.3 ms   0.96x  rss    28.5 MB (1.08x) depth 1024 hit 8 waited 0 missed 0 dead 29
+sqlite:test/sessionfuzz.c                threads=4 depth=1000000000 median      12.4 ms   0.95x  rss    29.3 MB (1.12x) depth 1000000000 hit 8 waited 0 missed 0 dead 29
+2026-12-08 17:03:34 sqlite bloom random test/sessionfuzz.c: done
+2026-12-08 17:03:34 sqlite bloom random test/sessionfuzz.c: done
+2026-12-08 17:03:34 sqlite bloom random src/os_win.c: start
+2026-12-08 17:03:34 sqlite bloom random src/os_win.c: start
+sqlite:src/os_win.c                      stock                median     136.4 ms   1.00x  rss   140.6 MB (1.00x)
+sqlite:src/os_win.c                      threads=4            median      78.0 ms   1.75x  rss   154.0 MB (1.10x) depth 256 hit 591 waited 4 missed 0 dead 926
+sqlite:src/os_win.c                      threads=4 depth=1024 median      77.7 ms   1.75x  rss   174.2 MB (1.24x) depth 1024 hit 595 waited 0 missed 0 dead 927
+sqlite:src/os_win.c                      threads=4 depth=1000000000 median      83.2 ms   1.64x  rss   284.5 MB (2.02x) depth 1000000000 hit 595 waited 0 missed 0 dead 927
+2026-12-08 17:03:37 sqlite bloom random src/os_win.c: done
+2026-12-08 17:03:37 sqlite bloom random src/os_win.c: done
+2026-12-08 17:03:37 sqlite bloom random ext/wasm/api/sqlite3-api-oo1.c-pp.js: start
+2026-12-08 17:03:37 sqlite bloom random ext/wasm/api/sqlite3-api-oo1.c-pp.js: start
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp stock                median      27.3 ms   1.00x  rss    38.8 MB (1.00x)
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4            median      22.6 ms   1.21x  rss    44.8 MB (1.16x) depth 256 hit 138 waited 2 missed 0 dead 419
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4 depth=1024 median      23.0 ms   1.19x  rss    51.3 MB (1.32x) depth 1024 hit 140 waited 0 missed 0 dead 420
+sqlite:ext/wasm/api/sqlite3-api-oo1.c-pp threads=4 depth=1000000000 median      23.1 ms   1.18x  rss    53.4 MB (1.38x) depth 1000000000 hit 140 waited 0 missed 0 dead 420
+2026-12-08 17:03:38 sqlite bloom random ext/wasm/api/sqlite3-api-oo1.c-pp.js: done
+2026-12-08 17:03:38 sqlite bloom random ext/wasm/api/sqlite3-api-oo1.c-pp.js: done
+2026-12-08 17:03:38 sqlite bloom random src/vdbeaux.c: start
+2026-12-08 17:03:38 sqlite bloom random src/vdbeaux.c: start
+sqlite:src/vdbeaux.c                     stock                median     272.2 ms   1.00x  rss   214.6 MB (1.00x)
+sqlite:src/vdbeaux.c                     threads=4            median     185.6 ms   1.47x  rss   235.2 MB (1.10x) depth 256 hit 1477 waited 2 missed 0 dead 1935
+sqlite:src/vdbeaux.c                     threads=4 depth=1024 median     185.0 ms   1.47x  rss   246.9 MB (1.15x) depth 1024 hit 1479 waited 0 missed 0 dead 1935
+sqlite:src/vdbeaux.c                     threads=4 depth=1000000000 median     205.0 ms   1.33x  rss   515.5 MB (2.40x) depth 1000000000 hit 1479 waited 0 missed 0 dead 1960
+2026-12-08 17:03:45 sqlite bloom random src/vdbeaux.c: done
+2026-12-08 17:03:45 sqlite bloom random src/vdbeaux.c: done
+2026-12-08 17:03:45 linux none: commit-graph state set
+2026-12-08 17:03:45 linux none: commit-graph state set
+2026-12-08 17:03:45 linux none random drivers/cpuidle/dt_idle_genpd.c: start
+2026-12-08 17:03:45 linux none random drivers/cpuidle/dt_idle_genpd.c: start
+linux:drivers/cpuidle/dt_idle_genpd.c    stock                median     215.5 ms   1.00x  rss   522.0 MB (1.00x)
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4            median     218.5 ms   0.99x  rss   525.5 MB (1.01x) depth 16 hit 6 waited 0 missed 0 dead 71
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4 depth=1024 median     221.4 ms   0.97x  rss   530.5 MB (1.02x) depth 1024 hit 6 waited 0 missed 0 dead 373
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4 depth=1000000000 median     223.3 ms   0.97x  rss   530.7 MB (1.02x) depth 1000000000 hit 6 waited 0 missed 0 dead 373
+2026-12-08 17:03:54 linux none random drivers/cpuidle/dt_idle_genpd.c: done
+2026-12-08 17:03:54 linux none random drivers/cpuidle/dt_idle_genpd.c: done
+2026-12-08 17:03:54 linux none random tools/testing/selftests/proc/proc-self-isnt-kthread.c: start
+2026-12-08 17:03:54 linux none random tools/testing/selftests/proc/proc-self-isnt-kthread.c: start
+linux:tools/testing/selftests/proc/proc- stock                median     122.8 ms   1.00x  rss   390.9 MB (1.00x)
+linux:tools/testing/selftests/proc/proc- threads=4            median     121.4 ms   1.01x  rss   392.5 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+linux:tools/testing/selftests/proc/proc- threads=4 depth=1024 median     122.6 ms   1.00x  rss   392.6 MB (1.00x) depth 1024 hit 0 waited 0 missed 0 dead 0
+linux:tools/testing/selftests/proc/proc- threads=4 depth=1000000000 median     122.0 ms   1.01x  rss   392.7 MB (1.00x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:03:58 linux none random tools/testing/selftests/proc/proc-self-isnt-kthread.c: done
+2026-12-08 17:03:58 linux none random tools/testing/selftests/proc/proc-self-isnt-kthread.c: done
+2026-12-08 17:03:58 linux none random arch/powerpc/include/asm/highmem.h: start
+2026-12-08 17:03:58 linux none random arch/powerpc/include/asm/highmem.h: start
+linux:arch/powerpc/include/asm/highmem.h stock                median     729.8 ms   1.00x  rss   936.5 MB (1.00x)
+linux:arch/powerpc/include/asm/highmem.h threads=4            median     730.1 ms   1.00x  rss   948.8 MB (1.01x) depth 16 hit 28 waited 0 missed 0 dead 154
+linux:arch/powerpc/include/asm/highmem.h threads=4 depth=1024 median     756.3 ms   0.96x  rss   962.5 MB (1.03x) depth 1024 hit 28 waited 0 missed 0 dead 2185
+linux:arch/powerpc/include/asm/highmem.h threads=4 depth=1000000000 median     747.0 ms   0.98x  rss   963.1 MB (1.03x) depth 1000000000 hit 28 waited 0 missed 0 dead 2185
+2026-12-08 17:04:23 linux none random arch/powerpc/include/asm/highmem.h: done
+2026-12-08 17:04:23 linux none random arch/powerpc/include/asm/highmem.h: done
+2026-12-08 17:04:23 linux none random drivers/infiniband/ulp/ipoib/ipoib_fs.c: start
+2026-12-08 17:04:23 linux none random drivers/infiniband/ulp/ipoib/ipoib_fs.c: start
+linux:drivers/infiniband/ulp/ipoib/ipoib stock                median    1004.2 ms   1.00x  rss  1103.0 MB (1.00x)
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4            median    1016.3 ms   0.99x  rss  1119.3 MB (1.01x) depth 16 hit 22 waited 0 missed 0 dead 191
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4 depth=1024 median    1055.5 ms   0.95x  rss  1144.0 MB (1.04x) depth 1024 hit 22 waited 0 missed 0 dead 3310
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4 depth=1000000000 median    1048.1 ms   0.96x  rss  1145.9 MB (1.04x) depth 1000000000 hit 22 waited 0 missed 0 dead 3506
+2026-12-08 17:04:57 linux none random drivers/infiniband/ulp/ipoib/ipoib_fs.c: done
+2026-12-08 17:04:57 linux none random drivers/infiniband/ulp/ipoib/ipoib_fs.c: done
+2026-12-08 17:04:57 linux none random drivers/clk/sophgo/clk-sg2042-pll.c: start
+2026-12-08 17:04:57 linux none random drivers/clk/sophgo/clk-sg2042-pll.c: start
+linux:drivers/clk/sophgo/clk-sg2042-pll. stock                median     112.2 ms   1.00x  rss   383.5 MB (1.00x)
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4            median     114.3 ms   0.98x  rss   386.9 MB (1.01x) depth 16 hit 6 waited 0 missed 0 dead 91
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4 depth=1024 median     131.9 ms   0.85x  rss   417.3 MB (1.09x) depth 1024 hit 6 waited 0 missed 0 dead 1365
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4 depth=1000000000 median     132.3 ms   0.85x  rss   417.5 MB (1.09x) depth 1000000000 hit 6 waited 0 missed 0 dead 1365
+2026-12-08 17:05:01 linux none random drivers/clk/sophgo/clk-sg2042-pll.c: done
+2026-12-08 17:05:01 linux none random drivers/clk/sophgo/clk-sg2042-pll.c: done
+2026-12-08 17:05:01 linux none random fs/ntfs/unistr.c: start
+2026-12-08 17:05:01 linux none random fs/ntfs/unistr.c: start
+linux:fs/ntfs/unistr.c                   stock                median      44.2 ms   1.00x  rss   205.2 MB (1.00x)
+linux:fs/ntfs/unistr.c                   threads=4            median      44.6 ms   0.99x  rss   206.3 MB (1.01x) depth 16 hit 2 waited 0 missed 0 dead 17
+linux:fs/ntfs/unistr.c                   threads=4 depth=1024 median      46.8 ms   0.95x  rss   212.9 MB (1.04x) depth 1024 hit 2 waited 0 missed 0 dead 153
+linux:fs/ntfs/unistr.c                   threads=4 depth=1000000000 median      46.6 ms   0.95x  rss   212.9 MB (1.04x) depth 1000000000 hit 2 waited 0 missed 0 dead 153
+2026-12-08 17:05:02 linux none random fs/ntfs/unistr.c: done
+2026-12-08 17:05:02 linux none random fs/ntfs/unistr.c: done
+2026-12-08 17:05:02 linux none random tools/perf/util/s390-cpumsf.c: start
+2026-12-08 17:05:02 linux none random tools/perf/util/s390-cpumsf.c: start
+linux:tools/perf/util/s390-cpumsf.c      stock                median     330.6 ms   1.00x  rss   579.7 MB (1.00x)
+linux:tools/perf/util/s390-cpumsf.c      threads=4            median     330.1 ms   1.00x  rss   585.3 MB (1.01x) depth 16 hit 29 waited 1 missed 0 dead 267
+linux:tools/perf/util/s390-cpumsf.c      threads=4 depth=1024 median     393.5 ms   0.84x  rss   638.4 MB (1.10x) depth 1024 hit 30 waited 0 missed 0 dead 5306
+linux:tools/perf/util/s390-cpumsf.c      threads=4 depth=1000000000 median     402.5 ms   0.82x  rss   644.2 MB (1.11x) depth 1000000000 hit 30 waited 0 missed 0 dead 5657
+2026-12-08 17:05:14 linux none random tools/perf/util/s390-cpumsf.c: done
+2026-12-08 17:05:14 linux none random tools/perf/util/s390-cpumsf.c: done
+2026-12-08 17:05:14 linux none random drivers/nvme/target/admin-cmd.c: start
+2026-12-08 17:05:14 linux none random drivers/nvme/target/admin-cmd.c: start
+linux:drivers/nvme/target/admin-cmd.c    stock                median     402.6 ms   1.00x  rss   682.1 MB (1.00x)
+linux:drivers/nvme/target/admin-cmd.c    threads=4            median     418.6 ms   0.96x  rss   700.8 MB (1.03x) depth 16 hit 182 waited 1 missed 3 dead 1332
+linux:drivers/nvme/target/admin-cmd.c    threads=4 depth=1024 median     589.3 ms   0.68x  rss   829.2 MB (1.22x) depth 1024 hit 186 waited 0 missed 0 dead 12434
+linux:drivers/nvme/target/admin-cmd.c    threads=4 depth=1000000000 median     588.8 ms   0.68x  rss   838.9 MB (1.23x) depth 1000000000 hit 186 waited 0 missed 0 dead 12434
+2026-12-08 17:05:30 linux none random drivers/nvme/target/admin-cmd.c: done
+2026-12-08 17:05:30 linux none random drivers/nvme/target/admin-cmd.c: done
+2026-12-08 17:05:30 linux none random drivers/pinctrl/pinctrl-zynq.c: start
+2026-12-08 17:05:30 linux none random drivers/pinctrl/pinctrl-zynq.c: start
+linux:drivers/pinctrl/pinctrl-zynq.c     stock                median     483.3 ms   1.00x  rss   758.9 MB (1.00x)
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4            median     486.0 ms   0.99x  rss   766.9 MB (1.01x) depth 16 hit 28 waited 1 missed 0 dead 273
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4 depth=1024 median     554.3 ms   0.87x  rss   819.8 MB (1.08x) depth 1024 hit 29 waited 0 missed 0 dead 4619
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4 depth=1000000000 median     553.0 ms   0.87x  rss   822.5 MB (1.08x) depth 1000000000 hit 29 waited 0 missed 0 dead 4619
+2026-12-08 17:05:47 linux none random drivers/pinctrl/pinctrl-zynq.c: done
+2026-12-08 17:05:47 linux none random drivers/pinctrl/pinctrl-zynq.c: done
+2026-12-08 17:05:47 linux none random sound/isa/es18xx.c: start
+2026-12-08 17:05:47 linux none random sound/isa/es18xx.c: start
+linux:sound/isa/es18xx.c                 stock                median     794.1 ms   1.00x  rss   843.9 MB (1.00x)
+linux:sound/isa/es18xx.c                 threads=4            median     796.6 ms   1.00x  rss   863.9 MB (1.02x) depth 16 hit 84 waited 0 missed 0 dead 706
+linux:sound/isa/es18xx.c                 threads=4 depth=1024 median     926.1 ms   0.86x  rss   954.7 MB (1.13x) depth 1024 hit 84 waited 0 missed 0 dead 12921
+linux:sound/isa/es18xx.c                 threads=4 depth=1000000000 median     929.8 ms   0.85x  rss   974.7 MB (1.15x) depth 1000000000 hit 84 waited 0 missed 0 dead 13896
+2026-12-08 17:06:15 linux none random sound/isa/es18xx.c: done
+2026-12-08 17:06:15 linux none random sound/isa/es18xx.c: done
+2026-12-08 17:06:15 linux none random drivers/net/ipa/gsi.c: start
+2026-12-08 17:06:15 linux none random drivers/net/ipa/gsi.c: start
+linux:drivers/net/ipa/gsi.c              stock                median     395.3 ms   1.00x  rss   657.5 MB (1.00x)
+linux:drivers/net/ipa/gsi.c              threads=4            median     391.8 ms   1.01x  rss   665.8 MB (1.01x) depth 16 hit 160 waited 0 missed 0 dead 307
+linux:drivers/net/ipa/gsi.c              threads=4 depth=1024 median     475.6 ms   0.83x  rss   731.0 MB (1.11x) depth 1024 hit 160 waited 0 missed 0 dead 5784
+linux:drivers/net/ipa/gsi.c              threads=4 depth=1000000000 median     472.2 ms   0.84x  rss   747.5 MB (1.14x) depth 1000000000 hit 160 waited 0 missed 0 dead 5784
+2026-12-08 17:06:29 linux none random drivers/net/ipa/gsi.c: done
+2026-12-08 17:06:29 linux none random drivers/net/ipa/gsi.c: done
+2026-12-08 17:06:29 linux none random drivers/gpu/drm/i915/display/intel_dp_link_training.c: start
+2026-12-08 17:06:29 linux none random drivers/gpu/drm/i915/display/intel_dp_link_training.c: start
+linux:drivers/gpu/drm/i915/display/intel stock                median     689.8 ms   1.00x  rss   671.0 MB (1.00x)
+linux:drivers/gpu/drm/i915/display/intel threads=4            median     682.5 ms   1.01x  rss   679.7 MB (1.01x) depth 16 hit 201 waited 0 missed 0 dead 233
+linux:drivers/gpu/drm/i915/display/intel threads=4 depth=1024 median     819.4 ms   0.84x  rss   759.7 MB (1.13x) depth 1024 hit 201 waited 0 missed 0 dead 6991
+linux:drivers/gpu/drm/i915/display/intel threads=4 depth=1000000000 median    1369.2 ms   0.50x  rss  1018.9 MB (1.52x) depth 1000000000 hit 201 waited 0 missed 0 dead 36177
+2026-12-08 17:06:58 linux none random drivers/gpu/drm/i915/display/intel_dp_link_training.c: done
+2026-12-08 17:06:58 linux none random drivers/gpu/drm/i915/display/intel_dp_link_training.c: done
+2026-12-08 17:07:11 linux plain: commit-graph state set
+2026-12-08 17:07:11 linux plain: commit-graph state set
+2026-12-08 17:07:11 linux plain random drivers/cpuidle/dt_idle_genpd.c: start
+2026-12-08 17:07:11 linux plain random drivers/cpuidle/dt_idle_genpd.c: start
+linux:drivers/cpuidle/dt_idle_genpd.c    stock                median     138.0 ms   1.00x  rss   554.4 MB (1.00x)
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4            median     140.3 ms   0.98x  rss   557.6 MB (1.01x) depth 16 hit 6 waited 0 missed 0 dead 71
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4 depth=1024 median     145.8 ms   0.95x  rss   561.9 MB (1.01x) depth 1024 hit 6 waited 0 missed 0 dead 373
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4 depth=1000000000 median     143.5 ms   0.96x  rss   562.1 MB (1.01x) depth 1000000000 hit 6 waited 0 missed 0 dead 373
+2026-12-08 17:07:15 linux plain random drivers/cpuidle/dt_idle_genpd.c: done
+2026-12-08 17:07:15 linux plain random drivers/cpuidle/dt_idle_genpd.c: done
+2026-12-08 17:07:15 linux plain random tools/testing/selftests/proc/proc-self-isnt-kthread.c: start
+2026-12-08 17:07:15 linux plain random tools/testing/selftests/proc/proc-self-isnt-kthread.c: start
+linux:tools/testing/selftests/proc/proc- stock                median      83.8 ms   1.00x  rss   423.1 MB (1.00x)
+linux:tools/testing/selftests/proc/proc- threads=4            median      84.2 ms   1.00x  rss   424.8 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+linux:tools/testing/selftests/proc/proc- threads=4 depth=1024 median      83.5 ms   1.00x  rss   424.8 MB (1.00x) depth 1024 hit 0 waited 0 missed 0 dead 0
+linux:tools/testing/selftests/proc/proc- threads=4 depth=1000000000 median      84.8 ms   0.99x  rss   424.9 MB (1.00x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:07:18 linux plain random tools/testing/selftests/proc/proc-self-isnt-kthread.c: done
+2026-12-08 17:07:18 linux plain random tools/testing/selftests/proc/proc-self-isnt-kthread.c: done
+2026-12-08 17:07:18 linux plain random arch/powerpc/include/asm/highmem.h: start
+2026-12-08 17:07:18 linux plain random arch/powerpc/include/asm/highmem.h: start
+linux:arch/powerpc/include/asm/highmem.h stock                median     387.7 ms   1.00x  rss   853.8 MB (1.00x)
+linux:arch/powerpc/include/asm/highmem.h threads=4            median     391.7 ms   0.99x  rss   866.2 MB (1.01x) depth 16 hit 28 waited 0 missed 0 dead 154
+linux:arch/powerpc/include/asm/highmem.h threads=4 depth=1024 median     401.0 ms   0.97x  rss   875.8 MB (1.03x) depth 1024 hit 28 waited 0 missed 0 dead 2185
+linux:arch/powerpc/include/asm/highmem.h threads=4 depth=1000000000 median     402.9 ms   0.96x  rss   876.5 MB (1.03x) depth 1000000000 hit 28 waited 0 missed 0 dead 2185
+2026-12-08 17:07:31 linux plain random arch/powerpc/include/asm/highmem.h: done
+2026-12-08 17:07:31 linux plain random arch/powerpc/include/asm/highmem.h: done
+2026-12-08 17:07:31 linux plain random drivers/infiniband/ulp/ipoib/ipoib_fs.c: start
+2026-12-08 17:07:31 linux plain random drivers/infiniband/ulp/ipoib/ipoib_fs.c: start
+linux:drivers/infiniband/ulp/ipoib/ipoib stock                median     590.4 ms   1.00x  rss  1006.8 MB (1.00x)
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4            median     595.8 ms   0.99x  rss  1022.9 MB (1.02x) depth 16 hit 22 waited 0 missed 0 dead 191
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4 depth=1024 median     618.6 ms   0.95x  rss  1040.3 MB (1.03x) depth 1024 hit 22 waited 0 missed 0 dead 3310
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4 depth=1000000000 median     621.5 ms   0.95x  rss  1042.1 MB (1.04x) depth 1000000000 hit 22 waited 0 missed 0 dead 3506
+2026-12-08 17:07:51 linux plain random drivers/infiniband/ulp/ipoib/ipoib_fs.c: done
+2026-12-08 17:07:51 linux plain random drivers/infiniband/ulp/ipoib/ipoib_fs.c: done
+2026-12-08 17:07:51 linux plain random drivers/clk/sophgo/clk-sg2042-pll.c: start
+2026-12-08 17:07:51 linux plain random drivers/clk/sophgo/clk-sg2042-pll.c: start
+linux:drivers/clk/sophgo/clk-sg2042-pll. stock                median      77.6 ms   1.00x  rss   416.4 MB (1.00x)
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4            median      79.6 ms   0.98x  rss   420.4 MB (1.01x) depth 16 hit 6 waited 0 missed 0 dead 91
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4 depth=1024 median      90.0 ms   0.86x  rss   453.2 MB (1.09x) depth 1024 hit 6 waited 0 missed 0 dead 1365
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4 depth=1000000000 median      90.2 ms   0.86x  rss   453.3 MB (1.09x) depth 1000000000 hit 6 waited 0 missed 0 dead 1365
+2026-12-08 17:07:53 linux plain random drivers/clk/sophgo/clk-sg2042-pll.c: done
+2026-12-08 17:07:53 linux plain random drivers/clk/sophgo/clk-sg2042-pll.c: done
+2026-12-08 17:07:53 linux plain random fs/ntfs/unistr.c: start
+2026-12-08 17:07:53 linux plain random fs/ntfs/unistr.c: start
+linux:fs/ntfs/unistr.c                   stock                median      36.4 ms   1.00x  rss   206.9 MB (1.00x)
+linux:fs/ntfs/unistr.c                   threads=4            median      36.8 ms   0.99x  rss   208.2 MB (1.01x) depth 16 hit 2 waited 0 missed 0 dead 17
+linux:fs/ntfs/unistr.c                   threads=4 depth=1024 median      37.7 ms   0.96x  rss   215.9 MB (1.04x) depth 1024 hit 2 waited 0 missed 0 dead 153
+linux:fs/ntfs/unistr.c                   threads=4 depth=1000000000 median      37.6 ms   0.97x  rss   215.9 MB (1.04x) depth 1000000000 hit 2 waited 0 missed 0 dead 153
+2026-12-08 17:07:55 linux plain random fs/ntfs/unistr.c: done
+2026-12-08 17:07:55 linux plain random fs/ntfs/unistr.c: done
+2026-12-08 17:07:55 linux plain random tools/perf/util/s390-cpumsf.c: start
+2026-12-08 17:07:55 linux plain random tools/perf/util/s390-cpumsf.c: start
+linux:tools/perf/util/s390-cpumsf.c      stock                median     200.1 ms   1.00x  rss   599.2 MB (1.00x)
+linux:tools/perf/util/s390-cpumsf.c      threads=4            median     202.4 ms   0.99x  rss   604.2 MB (1.01x) depth 16 hit 29 waited 1 missed 0 dead 267
+linux:tools/perf/util/s390-cpumsf.c      threads=4 depth=1024 median     234.0 ms   0.86x  rss   642.2 MB (1.07x) depth 1024 hit 30 waited 0 missed 0 dead 5306
+linux:tools/perf/util/s390-cpumsf.c      threads=4 depth=1000000000 median     234.8 ms   0.85x  rss   646.8 MB (1.08x) depth 1000000000 hit 30 waited 0 missed 0 dead 5657
+2026-12-08 17:08:02 linux plain random tools/perf/util/s390-cpumsf.c: done
+2026-12-08 17:08:02 linux plain random tools/perf/util/s390-cpumsf.c: done
+2026-12-08 17:08:02 linux plain random drivers/nvme/target/admin-cmd.c: start
+2026-12-08 17:08:02 linux plain random drivers/nvme/target/admin-cmd.c: start
+linux:drivers/nvme/target/admin-cmd.c    stock                median     266.6 ms   1.00x  rss   700.7 MB (1.00x)
+linux:drivers/nvme/target/admin-cmd.c    threads=4            median     272.3 ms   0.98x  rss   716.3 MB (1.02x) depth 16 hit 182 waited 1 missed 3 dead 1332
+linux:drivers/nvme/target/admin-cmd.c    threads=4 depth=1024 median     373.7 ms   0.71x  rss   807.3 MB (1.15x) depth 1024 hit 186 waited 0 missed 0 dead 12434
+linux:drivers/nvme/target/admin-cmd.c    threads=4 depth=1000000000 median     374.3 ms   0.71x  rss   816.8 MB (1.17x) depth 1000000000 hit 186 waited 0 missed 0 dead 12434
+2026-12-08 17:08:12 linux plain random drivers/nvme/target/admin-cmd.c: done
+2026-12-08 17:08:12 linux plain random drivers/nvme/target/admin-cmd.c: done
+2026-12-08 17:08:12 linux plain random drivers/pinctrl/pinctrl-zynq.c: start
+2026-12-08 17:08:12 linux plain random drivers/pinctrl/pinctrl-zynq.c: start
+linux:drivers/pinctrl/pinctrl-zynq.c     stock                median     312.3 ms   1.00x  rss   749.3 MB (1.00x)
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4            median     311.9 ms   1.00x  rss   756.8 MB (1.01x) depth 16 hit 28 waited 1 missed 0 dead 273
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4 depth=1024 median     357.9 ms   0.87x  rss   794.7 MB (1.06x) depth 1024 hit 29 waited 0 missed 0 dead 4619
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4 depth=1000000000 median     349.6 ms   0.89x  rss   797.4 MB (1.06x) depth 1000000000 hit 29 waited 0 missed 0 dead 4619
+2026-12-08 17:08:23 linux plain random drivers/pinctrl/pinctrl-zynq.c: done
+2026-12-08 17:08:23 linux plain random drivers/pinctrl/pinctrl-zynq.c: done
+2026-12-08 17:08:23 linux plain random sound/isa/es18xx.c: start
+2026-12-08 17:08:23 linux plain random sound/isa/es18xx.c: start
+linux:sound/isa/es18xx.c                 stock                median     440.4 ms   1.00x  rss   766.3 MB (1.00x)
+linux:sound/isa/es18xx.c                 threads=4            median     431.2 ms   1.02x  rss   784.6 MB (1.02x) depth 16 hit 75 waited 9 missed 0 dead 706
+linux:sound/isa/es18xx.c                 threads=4 depth=1024 median     485.1 ms   0.91x  rss   842.9 MB (1.10x) depth 1024 hit 84 waited 0 missed 0 dead 12921
+linux:sound/isa/es18xx.c                 threads=4 depth=1000000000 median     495.6 ms   0.89x  rss   861.2 MB (1.12x) depth 1000000000 hit 84 waited 0 missed 0 dead 13896
+2026-12-08 17:08:38 linux plain random sound/isa/es18xx.c: done
+2026-12-08 17:08:38 linux plain random sound/isa/es18xx.c: done
+2026-12-08 17:08:38 linux plain random drivers/net/ipa/gsi.c: start
+2026-12-08 17:08:38 linux plain random drivers/net/ipa/gsi.c: start
+linux:drivers/net/ipa/gsi.c              stock                median     289.2 ms   1.00x  rss   678.9 MB (1.00x)
+linux:drivers/net/ipa/gsi.c              threads=4            median     274.2 ms   1.05x  rss   686.6 MB (1.01x) depth 16 hit 160 waited 0 missed 0 dead 307
+linux:drivers/net/ipa/gsi.c              threads=4 depth=1024 median     328.0 ms   0.88x  rss   735.2 MB (1.08x) depth 1024 hit 160 waited 0 missed 0 dead 5784
+linux:drivers/net/ipa/gsi.c              threads=4 depth=1000000000 median     330.8 ms   0.87x  rss   752.0 MB (1.11x) depth 1000000000 hit 160 waited 0 missed 0 dead 5784
+2026-12-08 17:08:48 linux plain random drivers/net/ipa/gsi.c: done
+2026-12-08 17:08:48 linux plain random drivers/net/ipa/gsi.c: done
+2026-12-08 17:08:48 linux plain random drivers/gpu/drm/i915/display/intel_dp_link_training.c: start
+2026-12-08 17:08:48 linux plain random drivers/gpu/drm/i915/display/intel_dp_link_training.c: start
+linux:drivers/gpu/drm/i915/display/intel stock                median     592.5 ms   1.00x  rss   725.8 MB (1.00x)
+linux:drivers/gpu/drm/i915/display/intel threads=4            median     599.3 ms   0.99x  rss   733.7 MB (1.01x) depth 16 hit 201 waited 0 missed 0 dead 233
+linux:drivers/gpu/drm/i915/display/intel threads=4 depth=1024 median     676.5 ms   0.88x  rss   792.5 MB (1.09x) depth 1024 hit 201 waited 0 missed 0 dead 6991
+linux:drivers/gpu/drm/i915/display/intel threads=4 depth=1000000000 median    1045.5 ms   0.57x  rss   979.2 MB (1.35x) depth 1000000000 hit 201 waited 0 missed 0 dead 36177
+2026-12-08 17:09:12 linux plain random drivers/gpu/drm/i915/display/intel_dp_link_training.c: done
+2026-12-08 17:09:12 linux plain random drivers/gpu/drm/i915/display/intel_dp_link_training.c: done
+2026-12-08 17:10:39 linux bloom: commit-graph state set
+2026-12-08 17:10:39 linux bloom: commit-graph state set
+2026-12-08 17:10:39 linux bloom random drivers/cpuidle/dt_idle_genpd.c: start
+2026-12-08 17:10:39 linux bloom random drivers/cpuidle/dt_idle_genpd.c: start
+linux:drivers/cpuidle/dt_idle_genpd.c    stock                median      56.7 ms   1.00x  rss   231.8 MB (1.00x)
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4            median      59.4 ms   0.95x  rss   236.1 MB (1.02x) depth 256 hit 6 waited 0 missed 0 dead 301
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4 depth=1024 median      58.4 ms   0.97x  rss   236.2 MB (1.02x) depth 1024 hit 6 waited 0 missed 0 dead 373
+linux:drivers/cpuidle/dt_idle_genpd.c    threads=4 depth=1000000000 median      59.5 ms   0.95x  rss   236.4 MB (1.02x) depth 1000000000 hit 6 waited 0 missed 0 dead 373
+2026-12-08 17:10:41 linux bloom random drivers/cpuidle/dt_idle_genpd.c: done
+2026-12-08 17:10:41 linux bloom random drivers/cpuidle/dt_idle_genpd.c: done
+2026-12-08 17:10:41 linux bloom random tools/testing/selftests/proc/proc-self-isnt-kthread.c: start
+2026-12-08 17:10:41 linux bloom random tools/testing/selftests/proc/proc-self-isnt-kthread.c: start
+linux:tools/testing/selftests/proc/proc- stock                median      45.1 ms   1.00x  rss   183.1 MB (1.00x)
+linux:tools/testing/selftests/proc/proc- threads=4            median      47.3 ms   0.95x  rss   184.8 MB (1.01x) depth 256 hit 0 waited 0 missed 0 dead 0
+linux:tools/testing/selftests/proc/proc- threads=4 depth=1024 median      46.6 ms   0.97x  rss   184.8 MB (1.01x) depth 1024 hit 0 waited 0 missed 0 dead 0
+linux:tools/testing/selftests/proc/proc- threads=4 depth=1000000000 median      45.0 ms   1.00x  rss   184.8 MB (1.01x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:10:43 linux bloom random tools/testing/selftests/proc/proc-self-isnt-kthread.c: done
+2026-12-08 17:10:43 linux bloom random tools/testing/selftests/proc/proc-self-isnt-kthread.c: done
+2026-12-08 17:10:43 linux bloom random arch/powerpc/include/asm/highmem.h: start
+2026-12-08 17:10:43 linux bloom random arch/powerpc/include/asm/highmem.h: start
+linux:arch/powerpc/include/asm/highmem.h stock                median     112.1 ms   1.00x  rss   450.7 MB (1.00x)
+linux:arch/powerpc/include/asm/highmem.h threads=4            median     117.6 ms   0.95x  rss   466.1 MB (1.03x) depth 256 hit 28 waited 0 missed 0 dead 1113
+linux:arch/powerpc/include/asm/highmem.h threads=4 depth=1024 median     120.2 ms   0.93x  rss   467.2 MB (1.04x) depth 1024 hit 28 waited 0 missed 0 dead 2185
+linux:arch/powerpc/include/asm/highmem.h threads=4 depth=1000000000 median     120.1 ms   0.93x  rss   467.9 MB (1.04x) depth 1000000000 hit 28 waited 0 missed 0 dead 2185
+2026-12-08 17:10:47 linux bloom random arch/powerpc/include/asm/highmem.h: done
+2026-12-08 17:10:47 linux bloom random arch/powerpc/include/asm/highmem.h: done
+2026-12-08 17:10:47 linux bloom random drivers/infiniband/ulp/ipoib/ipoib_fs.c: start
+2026-12-08 17:10:47 linux bloom random drivers/infiniband/ulp/ipoib/ipoib_fs.c: start
+linux:drivers/infiniband/ulp/ipoib/ipoib stock                median     151.2 ms   1.00x  rss   554.8 MB (1.00x)
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4            median     159.7 ms   0.95x  rss   577.6 MB (1.04x) depth 256 hit 22 waited 0 missed 0 dead 1909
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4 depth=1024 median     167.3 ms   0.90x  rss   583.3 MB (1.05x) depth 1024 hit 22 waited 0 missed 0 dead 3310
+linux:drivers/infiniband/ulp/ipoib/ipoib threads=4 depth=1000000000 median     162.0 ms   0.93x  rss   585.0 MB (1.05x) depth 1000000000 hit 22 waited 0 missed 0 dead 3506
+2026-12-08 17:10:52 linux bloom random drivers/infiniband/ulp/ipoib/ipoib_fs.c: done
+2026-12-08 17:10:52 linux bloom random drivers/infiniband/ulp/ipoib/ipoib_fs.c: done
+2026-12-08 17:10:52 linux bloom random drivers/clk/sophgo/clk-sg2042-pll.c: start
+2026-12-08 17:10:52 linux bloom random drivers/clk/sophgo/clk-sg2042-pll.c: start
+linux:drivers/clk/sophgo/clk-sg2042-pll. stock                median      48.7 ms   1.00x  rss   179.7 MB (1.00x)
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4            median      49.7 ms   0.98x  rss   192.8 MB (1.07x) depth 256 hit 6 waited 0 missed 0 dead 909
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4 depth=1024 median      51.9 ms   0.94x  rss   195.4 MB (1.09x) depth 1024 hit 6 waited 0 missed 0 dead 1365
+linux:drivers/clk/sophgo/clk-sg2042-pll. threads=4 depth=1000000000 median      52.7 ms   0.93x  rss   195.6 MB (1.09x) depth 1000000000 hit 6 waited 0 missed 0 dead 1365
+2026-12-08 17:10:54 linux bloom random drivers/clk/sophgo/clk-sg2042-pll.c: done
+2026-12-08 17:10:54 linux bloom random drivers/clk/sophgo/clk-sg2042-pll.c: done
+2026-12-08 17:10:54 linux bloom random fs/ntfs/unistr.c: start
+2026-12-08 17:10:54 linux bloom random fs/ntfs/unistr.c: start
+linux:fs/ntfs/unistr.c                   stock                median      31.1 ms   1.00x  rss    94.0 MB (1.00x)
+linux:fs/ntfs/unistr.c                   threads=4            median      31.3 ms   0.99x  rss    99.0 MB (1.05x) depth 256 hit 2 waited 0 missed 0 dead 153
+linux:fs/ntfs/unistr.c                   threads=4 depth=1024 median      31.0 ms   1.00x  rss    99.0 MB (1.05x) depth 1024 hit 2 waited 0 missed 0 dead 153
+linux:fs/ntfs/unistr.c                   threads=4 depth=1000000000 median      30.8 ms   1.01x  rss    99.1 MB (1.05x) depth 1000000000 hit 2 waited 0 missed 0 dead 153
+2026-12-08 17:10:55 linux bloom random fs/ntfs/unistr.c: done
+2026-12-08 17:10:55 linux bloom random fs/ntfs/unistr.c: done
+2026-12-08 17:10:55 linux bloom random tools/perf/util/s390-cpumsf.c: start
+2026-12-08 17:10:55 linux bloom random tools/perf/util/s390-cpumsf.c: start
+linux:tools/perf/util/s390-cpumsf.c      stock                median      67.2 ms   1.00x  rss   291.0 MB (1.00x)
+linux:tools/perf/util/s390-cpumsf.c      threads=4            median      71.9 ms   0.93x  rss   310.7 MB (1.07x) depth 256 hit 30 waited 0 missed 0 dead 2734
+linux:tools/perf/util/s390-cpumsf.c      threads=4 depth=1024 median      74.5 ms   0.90x  rss   320.3 MB (1.10x) depth 1024 hit 30 waited 0 missed 0 dead 5306
+linux:tools/perf/util/s390-cpumsf.c      threads=4 depth=1000000000 median      75.1 ms   0.89x  rss   323.2 MB (1.11x) depth 1000000000 hit 30 waited 0 missed 0 dead 5657
+2026-12-08 17:10:57 linux bloom random tools/perf/util/s390-cpumsf.c: done
+2026-12-08 17:10:57 linux bloom random tools/perf/util/s390-cpumsf.c: done
+2026-12-08 17:10:57 linux bloom random drivers/nvme/target/admin-cmd.c: start
+2026-12-08 17:10:57 linux bloom random drivers/nvme/target/admin-cmd.c: start
+linux:drivers/nvme/target/admin-cmd.c    stock                median     101.9 ms   1.00x  rss   425.2 MB (1.00x)
+linux:drivers/nvme/target/admin-cmd.c    threads=4            median     111.9 ms   0.91x  rss   468.5 MB (1.10x) depth 256 hit 186 waited 0 missed 0 dead 9665
+linux:drivers/nvme/target/admin-cmd.c    threads=4 depth=1024 median     114.5 ms   0.89x  rss   475.6 MB (1.12x) depth 1024 hit 186 waited 0 missed 0 dead 12434
+linux:drivers/nvme/target/admin-cmd.c    threads=4 depth=1000000000 median     116.9 ms   0.87x  rss   484.9 MB (1.14x) depth 1000000000 hit 186 waited 0 missed 0 dead 12434
+2026-12-08 17:11:01 linux bloom random drivers/nvme/target/admin-cmd.c: done
+2026-12-08 17:11:01 linux bloom random drivers/nvme/target/admin-cmd.c: done
+2026-12-08 17:11:01 linux bloom random drivers/pinctrl/pinctrl-zynq.c: start
+2026-12-08 17:11:01 linux bloom random drivers/pinctrl/pinctrl-zynq.c: start
+linux:drivers/pinctrl/pinctrl-zynq.c     stock                median      88.6 ms   1.00x  rss   386.8 MB (1.00x)
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4            median      95.8 ms   0.92x  rss   411.9 MB (1.06x) depth 256 hit 29 waited 0 missed 0 dead 3163
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4 depth=1024 median     100.3 ms   0.88x  rss   419.5 MB (1.08x) depth 1024 hit 29 waited 0 missed 0 dead 4619
+linux:drivers/pinctrl/pinctrl-zynq.c     threads=4 depth=1000000000 median     100.3 ms   0.88x  rss   421.7 MB (1.09x) depth 1000000000 hit 29 waited 0 missed 0 dead 4619
+2026-12-08 17:11:04 linux bloom random drivers/pinctrl/pinctrl-zynq.c: done
+2026-12-08 17:11:04 linux bloom random drivers/pinctrl/pinctrl-zynq.c: done
+2026-12-08 17:11:04 linux bloom random sound/isa/es18xx.c: start
+2026-12-08 17:11:04 linux bloom random sound/isa/es18xx.c: start
+linux:sound/isa/es18xx.c                 stock                median     173.0 ms   1.00x  rss   496.9 MB (1.00x)
+linux:sound/isa/es18xx.c                 threads=4            median     166.3 ms   1.04x  rss   534.0 MB (1.07x) depth 256 hit 83 waited 1 missed 0 dead 7172
+linux:sound/isa/es18xx.c                 threads=4 depth=1024 median     181.1 ms   0.96x  rss   554.8 MB (1.12x) depth 1024 hit 84 waited 0 missed 0 dead 12921
+linux:sound/isa/es18xx.c                 threads=4 depth=1000000000 median     185.5 ms   0.93x  rss   579.8 MB (1.17x) depth 1000000000 hit 84 waited 0 missed 0 dead 13896
+2026-12-08 17:11:10 linux bloom random sound/isa/es18xx.c: done
+2026-12-08 17:11:10 linux bloom random sound/isa/es18xx.c: done
+2026-12-08 17:11:10 linux bloom random drivers/net/ipa/gsi.c: start
+2026-12-08 17:11:10 linux bloom random drivers/net/ipa/gsi.c: start
+linux:drivers/net/ipa/gsi.c              stock                median      96.3 ms   1.00x  rss   384.8 MB (1.00x)
+linux:drivers/net/ipa/gsi.c              threads=4            median      93.9 ms   1.03x  rss   404.3 MB (1.05x) depth 256 hit 160 waited 0 missed 0 dead 2743
+linux:drivers/net/ipa/gsi.c              threads=4 depth=1024 median      98.4 ms   0.98x  rss   414.6 MB (1.08x) depth 1024 hit 160 waited 0 missed 0 dead 5784
+linux:drivers/net/ipa/gsi.c              threads=4 depth=1000000000 median      98.3 ms   0.98x  rss   432.9 MB (1.12x) depth 1000000000 hit 160 waited 0 missed 0 dead 5784
+2026-12-08 17:11:13 linux bloom random drivers/net/ipa/gsi.c: done
+2026-12-08 17:11:13 linux bloom random drivers/net/ipa/gsi.c: done
+2026-12-08 17:11:13 linux bloom random drivers/gpu/drm/i915/display/intel_dp_link_training.c: start
+2026-12-08 17:11:13 linux bloom random drivers/gpu/drm/i915/display/intel_dp_link_training.c: start
+linux:drivers/gpu/drm/i915/display/intel stock                median     118.5 ms   1.00x  rss   497.2 MB (1.00x)
+linux:drivers/gpu/drm/i915/display/intel threads=4            median     116.6 ms   1.02x  rss   526.0 MB (1.06x) depth 256 hit 201 waited 0 missed 0 dead 2556
+linux:drivers/gpu/drm/i915/display/intel threads=4 depth=1024 median     131.0 ms   0.90x  rss   568.0 MB (1.14x) depth 1024 hit 201 waited 0 missed 0 dead 6991
+linux:drivers/gpu/drm/i915/display/intel threads=4 depth=1000000000 median     208.8 ms   0.57x  rss   758.9 MB (1.53x) depth 1000000000 hit 201 waited 0 missed 0 dead 36177
+2026-12-08 17:11:17 linux bloom random drivers/gpu/drm/i915/display/intel_dp_link_training.c: done
+2026-12-08 17:11:17 linux bloom random drivers/gpu/drm/i915/display/intel_dp_link_training.c: done
+2026-12-08 17:11:17 llvm-project none: commit-graph state set
+2026-12-08 17:11:17 llvm-project none: commit-graph state set
+2026-12-08 17:11:17 llvm-project none random clang/test/CodeGen/X86/movrs-builtins.c: start
+2026-12-08 17:11:17 llvm-project none random clang/test/CodeGen/X86/movrs-builtins.c: start
+llvm-project:clang/test/CodeGen/X86/movr stock                median    1033.7 ms   1.00x  rss   554.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median    1046.2 ms   0.99x  rss   572.2 MB (1.03x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1024 median    1040.8 ms   0.99x  rss   572.2 MB (1.03x) depth 1024 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1000000000 median    1035.8 ms   1.00x  rss   573.7 MB (1.03x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:11:52 llvm-project none random clang/test/CodeGen/X86/movrs-builtins.c: done
+2026-12-08 17:11:52 llvm-project none random clang/test/CodeGen/X86/movrs-builtins.c: done
+2026-12-08 17:11:52 llvm-project none random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: start
+2026-12-08 17:11:52 llvm-project none random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: start
+llvm-project:libcxx/test/std/ranges/rang stock                median     360.6 ms   1.00x  rss   324.0 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=4            median     362.6 ms   0.99x  rss   332.9 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1024 median     369.1 ms   0.98x  rss   332.9 MB (1.03x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1000000000 median     360.8 ms   1.00x  rss   333.4 MB (1.03x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:12:04 llvm-project none random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: done
+2026-12-08 17:12:04 llvm-project none random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: done
+2026-12-08 17:12:04 llvm-project none random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: start
+2026-12-08 17:12:04 llvm-project none random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: start
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      48.9 ms   1.00x  rss   206.2 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      49.0 ms   1.00x  rss   207.0 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1024 median      49.3 ms   0.99x  rss   207.1 MB (1.00x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1000000000 median      48.9 ms   1.00x  rss   207.0 MB (1.00x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:12:06 llvm-project none random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: done
+2026-12-08 17:12:06 llvm-project none random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: done
+2026-12-08 17:12:06 llvm-project none random clang/test/Analysis/find-binop-constraints.cpp: start
+2026-12-08 17:12:06 llvm-project none random clang/test/Analysis/find-binop-constraints.cpp: start
+llvm-project:clang/test/Analysis/find-bi stock                median    2123.4 ms   1.00x  rss   766.1 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=4            median    2091.6 ms   1.02x  rss   815.1 MB (1.06x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1024 median    2102.8 ms   1.01x  rss   815.2 MB (1.06x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1000000000 median    2095.6 ms   1.01x  rss   818.6 MB (1.07x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:13:13 llvm-project none random clang/test/Analysis/find-binop-constraints.cpp: done
+2026-12-08 17:13:13 llvm-project none random clang/test/Analysis/find-binop-constraints.cpp: done
+2026-12-08 17:13:13 llvm-project none random libc/src/__support/math/acosf16.h: start
+2026-12-08 17:13:13 llvm-project none random libc/src/__support/math/acosf16.h: start
+llvm-project:libc/src/__support/math/aco stock                median     679.5 ms   1.00x  rss   414.4 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=4            median     680.2 ms   1.00x  rss   427.3 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1024 median     677.8 ms   1.00x  rss   427.3 MB (1.03x) depth 1024 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1000000000 median     673.0 ms   1.01x  rss   428.4 MB (1.03x) depth 1000000000 hit 11 waited 0 missed 0 dead 0
+2026-12-08 17:13:35 llvm-project none random libc/src/__support/math/acosf16.h: done
+2026-12-08 17:13:35 llvm-project none random libc/src/__support/math/acosf16.h: done
+2026-12-08 17:13:35 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: start
+2026-12-08 17:13:35 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: start
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median    1264.4 ms   1.00x  rss   603.4 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median    1277.3 ms   0.99x  rss   632.7 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median    1280.1 ms   0.99x  rss   632.8 MB (1.05x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1000000000 median    1268.2 ms   1.00x  rss   633.2 MB (1.05x) depth 1000000000 hit 4 waited 0 missed 0 dead 0
+2026-12-08 17:14:16 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: done
+2026-12-08 17:14:16 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: done
+2026-12-08 17:14:16 llvm-project none random lldb/source/Breakpoint/BreakpointLocation.cpp: start
+2026-12-08 17:14:16 llvm-project none random lldb/source/Breakpoint/BreakpointLocation.cpp: start
+llvm-project:lldb/source/Breakpoint/Brea stock                median    4350.7 ms   1.00x  rss  1111.9 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median    4397.5 ms   0.99x  rss  1231.7 MB (1.11x) depth 16 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1024 median    4402.9 ms   0.99x  rss  1232.0 MB (1.11x) depth 1024 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1000000000 median    4354.8 ms   1.00x  rss  1245.2 MB (1.12x) depth 1000000000 hit 135 waited 0 missed 0 dead 0
+2026-12-08 17:16:02 llvm-project none random lldb/source/Breakpoint/BreakpointLocation.cpp: done
+2026-12-08 17:16:02 llvm-project none random lldb/source/Breakpoint/BreakpointLocation.cpp: done
+2026-12-08 17:16:02 llvm-project none random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: start
+2026-12-08 17:16:02 llvm-project none random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: start
+llvm-project:mlir/include/mlir/Execution stock                median    2528.6 ms   1.00x  rss   826.1 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=4            median    2750.5 ms   0.92x  rss   885.0 MB (1.07x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1024 median    2593.9 ms   0.97x  rss   885.1 MB (1.07x) depth 1024 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1000000000 median    2530.1 ms   1.00x  rss   889.7 MB (1.08x) depth 1000000000 hit 47 waited 0 missed 0 dead 0
+2026-12-08 17:17:26 llvm-project none random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: done
+2026-12-08 17:17:26 llvm-project none random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: done
+2026-12-08 17:17:26 llvm-project none random libcxx/test/libcxx/time/nodiscard.verify.cpp: start
+2026-12-08 17:17:26 llvm-project none random libcxx/test/libcxx/time/nodiscard.verify.cpp: start
+llvm-project:libcxx/test/libcxx/time/nod stock                median    1323.3 ms   1.00x  rss   589.3 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median    1340.9 ms   0.99x  rss   620.1 MB (1.05x) depth 16 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1024 median    1339.2 ms   0.99x  rss   620.1 MB (1.05x) depth 1024 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1000000000 median    1354.9 ms   0.98x  rss   620.8 MB (1.05x) depth 1000000000 hit 19 waited 0 missed 0 dead 0
+2026-12-08 17:18:09 llvm-project none random libcxx/test/libcxx/time/nodiscard.verify.cpp: done
+2026-12-08 17:18:09 llvm-project none random libcxx/test/libcxx/time/nodiscard.verify.cpp: done
+2026-12-08 17:18:09 llvm-project none random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: start
+2026-12-08 17:18:09 llvm-project none random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: start
+llvm-project:llvm/test/MC/Disassembler/A stock                median    2593.5 ms   1.00x  rss   699.9 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median    2588.3 ms   1.00x  rss   739.7 MB (1.06x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1024 median    2541.4 ms   1.02x  rss   739.8 MB (1.06x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1000000000 median    2366.0 ms   1.10x  rss   743.1 MB (1.06x) depth 1000000000 hit 4 waited 0 missed 0 dead 0
+2026-12-08 17:19:30 llvm-project none random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: done
+2026-12-08 17:19:30 llvm-project none random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: done
+2026-12-08 17:19:30 llvm-project none random llvm/include/llvm/IR/DIBuilder.h: start
+2026-12-08 17:19:30 llvm-project none random llvm/include/llvm/IR/DIBuilder.h: start
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median    5253.1 ms   1.00x  rss  1235.4 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median    5342.7 ms   0.98x  rss  1333.7 MB (1.08x) depth 16 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1024 median    5286.2 ms   0.99x  rss  1334.7 MB (1.08x) depth 1024 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1000000000 median    5296.6 ms   0.99x  rss  1355.3 MB (1.10x) depth 1000000000 hit 362 waited 0 missed 0 dead 0
+2026-12-08 17:21:38 llvm-project none random llvm/include/llvm/IR/DIBuilder.h: done
+2026-12-08 17:21:38 llvm-project none random llvm/include/llvm/IR/DIBuilder.h: done
+2026-12-08 17:21:38 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: start
+2026-12-08 17:21:38 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: start
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median    1757.6 ms   1.00x  rss   710.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median    1782.2 ms   0.99x  rss   751.4 MB (1.06x) depth 16 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median    1770.9 ms   0.99x  rss   751.3 MB (1.06x) depth 1024 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1000000000 median    1762.9 ms   1.00x  rss   753.8 MB (1.06x) depth 1000000000 hit 3 waited 0 missed 0 dead 0
+2026-12-08 17:22:35 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: done
+2026-12-08 17:22:35 llvm-project none random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: done
+2026-12-08 17:22:39 llvm-project plain: commit-graph state set
+2026-12-08 17:22:39 llvm-project plain: commit-graph state set
+2026-12-08 17:22:39 llvm-project plain random clang/test/CodeGen/X86/movrs-builtins.c: start
+2026-12-08 17:22:39 llvm-project plain random clang/test/CodeGen/X86/movrs-builtins.c: start
+llvm-project:clang/test/CodeGen/X86/movr stock                median     516.7 ms   1.00x  rss   503.2 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median     515.4 ms   1.00x  rss   521.0 MB (1.04x) depth 16 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1024 median     519.0 ms   1.00x  rss   521.0 MB (1.04x) depth 1024 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1000000000 median     514.8 ms   1.00x  rss   522.4 MB (1.04x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:22:56 llvm-project plain random clang/test/CodeGen/X86/movrs-builtins.c: done
+2026-12-08 17:22:56 llvm-project plain random clang/test/CodeGen/X86/movrs-builtins.c: done
+2026-12-08 17:22:56 llvm-project plain random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: start
+2026-12-08 17:22:56 llvm-project plain random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: start
+llvm-project:libcxx/test/std/ranges/rang stock                median     160.9 ms   1.00x  rss   324.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=4            median     162.4 ms   0.99x  rss   333.0 MB (1.03x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1024 median     163.7 ms   0.98x  rss   333.0 MB (1.03x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1000000000 median     161.8 ms   0.99x  rss   333.5 MB (1.03x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:23:01 llvm-project plain random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: done
+2026-12-08 17:23:01 llvm-project plain random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: done
+2026-12-08 17:23:01 llvm-project plain random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: start
+2026-12-08 17:23:01 llvm-project plain random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: start
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      32.4 ms   1.00x  rss   210.4 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      32.5 ms   1.00x  rss   211.2 MB (1.00x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1024 median      32.7 ms   0.99x  rss   211.2 MB (1.00x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1000000000 median      32.9 ms   0.99x  rss   211.3 MB (1.00x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:23:02 llvm-project plain random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: done
+2026-12-08 17:23:02 llvm-project plain random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: done
+2026-12-08 17:23:02 llvm-project plain random clang/test/Analysis/find-binop-constraints.cpp: start
+2026-12-08 17:23:02 llvm-project plain random clang/test/Analysis/find-binop-constraints.cpp: start
+llvm-project:clang/test/Analysis/find-bi stock                median     980.5 ms   1.00x  rss   655.0 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=4            median     997.5 ms   0.98x  rss   703.9 MB (1.07x) depth 16 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1024 median    1001.1 ms   0.98x  rss   703.9 MB (1.07x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1000000000 median     978.5 ms   1.00x  rss   707.4 MB (1.08x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:23:34 llvm-project plain random clang/test/Analysis/find-binop-constraints.cpp: done
+2026-12-08 17:23:34 llvm-project plain random clang/test/Analysis/find-binop-constraints.cpp: done
+2026-12-08 17:23:34 llvm-project plain random libc/src/__support/math/acosf16.h: start
+2026-12-08 17:23:34 llvm-project plain random libc/src/__support/math/acosf16.h: start
+llvm-project:libc/src/__support/math/aco stock                median     289.4 ms   1.00x  rss   386.0 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=4            median     294.1 ms   0.98x  rss   398.7 MB (1.03x) depth 16 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1024 median     295.3 ms   0.98x  rss   398.8 MB (1.03x) depth 1024 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1000000000 median     293.0 ms   0.99x  rss   399.8 MB (1.04x) depth 1000000000 hit 11 waited 0 missed 0 dead 0
+2026-12-08 17:23:44 llvm-project plain random libc/src/__support/math/acosf16.h: done
+2026-12-08 17:23:44 llvm-project plain random libc/src/__support/math/acosf16.h: done
+2026-12-08 17:23:44 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: start
+2026-12-08 17:23:44 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: start
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     614.4 ms   1.00x  rss   535.1 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     627.5 ms   0.98x  rss   564.0 MB (1.05x) depth 16 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     629.7 ms   0.98x  rss   564.1 MB (1.05x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1000000000 median     620.0 ms   0.99x  rss   564.8 MB (1.06x) depth 1000000000 hit 4 waited 0 missed 0 dead 0
+2026-12-08 17:24:04 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: done
+2026-12-08 17:24:04 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: done
+2026-12-08 17:24:04 llvm-project plain random lldb/source/Breakpoint/BreakpointLocation.cpp: start
+2026-12-08 17:24:04 llvm-project plain random lldb/source/Breakpoint/BreakpointLocation.cpp: start
+llvm-project:lldb/source/Breakpoint/Brea stock                median    2053.0 ms   1.00x  rss   914.9 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median    2100.2 ms   0.98x  rss  1034.7 MB (1.13x) depth 16 hit 132 waited 3 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1024 median    2081.6 ms   0.99x  rss  1035.1 MB (1.13x) depth 1024 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1000000000 median    2062.8 ms   1.00x  rss  1048.1 MB (1.15x) depth 1000000000 hit 135 waited 0 missed 0 dead 0
+2026-12-08 17:25:11 llvm-project plain random lldb/source/Breakpoint/BreakpointLocation.cpp: done
+2026-12-08 17:25:11 llvm-project plain random lldb/source/Breakpoint/BreakpointLocation.cpp: done
+2026-12-08 17:25:11 llvm-project plain random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: start
+2026-12-08 17:25:11 llvm-project plain random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: start
+llvm-project:mlir/include/mlir/Execution stock                median    1206.4 ms   1.00x  rss   699.6 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=4            median    1226.9 ms   0.98x  rss   758.0 MB (1.08x) depth 16 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1024 median    1229.4 ms   0.98x  rss   758.2 MB (1.08x) depth 1024 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1000000000 median    1221.8 ms   0.99x  rss   762.7 MB (1.09x) depth 1000000000 hit 47 waited 0 missed 0 dead 0
+2026-12-08 17:25:50 llvm-project plain random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: done
+2026-12-08 17:25:50 llvm-project plain random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: done
+2026-12-08 17:25:50 llvm-project plain random libcxx/test/libcxx/time/nodiscard.verify.cpp: start
+2026-12-08 17:25:50 llvm-project plain random libcxx/test/libcxx/time/nodiscard.verify.cpp: start
+llvm-project:libcxx/test/libcxx/time/nod stock                median     585.4 ms   1.00x  rss   507.3 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median     592.6 ms   0.99x  rss   537.8 MB (1.06x) depth 16 hit 18 waited 1 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1024 median     605.4 ms   0.97x  rss   537.8 MB (1.06x) depth 1024 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1000000000 median     591.6 ms   0.99x  rss   538.5 MB (1.06x) depth 1000000000 hit 19 waited 0 missed 0 dead 0
+2026-12-08 17:26:09 llvm-project plain random libcxx/test/libcxx/time/nodiscard.verify.cpp: done
+2026-12-08 17:26:09 llvm-project plain random libcxx/test/libcxx/time/nodiscard.verify.cpp: done
+2026-12-08 17:26:09 llvm-project plain random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: start
+2026-12-08 17:26:09 llvm-project plain random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: start
+llvm-project:llvm/test/MC/Disassembler/A stock                median    1638.0 ms   1.00x  rss   603.2 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median    1578.4 ms   1.04x  rss   643.1 MB (1.07x) depth 16 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1024 median    1571.0 ms   1.04x  rss   643.1 MB (1.07x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1000000000 median    1426.3 ms   1.15x  rss   646.3 MB (1.07x) depth 1000000000 hit 4 waited 0 missed 0 dead 0
+2026-12-08 17:27:00 llvm-project plain random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: done
+2026-12-08 17:27:00 llvm-project plain random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: done
+2026-12-08 17:27:00 llvm-project plain random llvm/include/llvm/IR/DIBuilder.h: start
+2026-12-08 17:27:00 llvm-project plain random llvm/include/llvm/IR/DIBuilder.h: start
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median    3014.5 ms   1.00x  rss  1043.6 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median    2990.3 ms   1.01x  rss  1141.9 MB (1.09x) depth 16 hit 358 waited 4 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1024 median    2998.4 ms   1.01x  rss  1142.7 MB (1.09x) depth 1024 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1000000000 median    2967.4 ms   1.02x  rss  1162.4 MB (1.11x) depth 1000000000 hit 362 waited 0 missed 0 dead 0
+2026-12-08 17:28:36 llvm-project plain random llvm/include/llvm/IR/DIBuilder.h: done
+2026-12-08 17:28:36 llvm-project plain random llvm/include/llvm/IR/DIBuilder.h: done
+2026-12-08 17:28:36 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: start
+2026-12-08 17:28:36 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: start
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     893.9 ms   1.00x  rss   618.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     895.9 ms   1.00x  rss   659.1 MB (1.07x) depth 16 hit 1 waited 2 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     895.7 ms   1.00x  rss   659.1 MB (1.07x) depth 1024 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1000000000 median     891.9 ms   1.00x  rss   661.7 MB (1.07x) depth 1000000000 hit 3 waited 0 missed 0 dead 0
+2026-12-08 17:29:05 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: done
+2026-12-08 17:29:05 llvm-project plain random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: done
+2026-12-08 17:29:46 llvm-project bloom: commit-graph state set
+2026-12-08 17:29:46 llvm-project bloom: commit-graph state set
+2026-12-08 17:29:46 llvm-project bloom random clang/test/CodeGen/X86/movrs-builtins.c: start
+2026-12-08 17:29:46 llvm-project bloom random clang/test/CodeGen/X86/movrs-builtins.c: start
+llvm-project:clang/test/CodeGen/X86/movr stock                median     101.0 ms   1.00x  rss   263.9 MB (1.00x)
+llvm-project:clang/test/CodeGen/X86/movr threads=4            median     112.0 ms   0.90x  rss   281.9 MB (1.07x) depth 256 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1024 median     109.7 ms   0.92x  rss   282.0 MB (1.07x) depth 1024 hit 1 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/X86/movr threads=4 depth=1000000000 median     108.9 ms   0.93x  rss   283.3 MB (1.07x) depth 1000000000 hit 1 waited 0 missed 0 dead 0
+2026-12-08 17:29:50 llvm-project bloom random clang/test/CodeGen/X86/movrs-builtins.c: done
+2026-12-08 17:29:50 llvm-project bloom random clang/test/CodeGen/X86/movrs-builtins.c: done
+2026-12-08 17:29:50 llvm-project bloom random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: start
+2026-12-08 17:29:50 llvm-project bloom random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: start
+llvm-project:libcxx/test/std/ranges/rang stock                median      45.2 ms   1.00x  rss   121.2 MB (1.00x)
+llvm-project:libcxx/test/std/ranges/rang threads=4            median      48.1 ms   0.94x  rss   130.0 MB (1.07x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1024 median      47.9 ms   0.94x  rss   130.0 MB (1.07x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/std/ranges/rang threads=4 depth=1000000000 median      47.9 ms   0.94x  rss   130.5 MB (1.08x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:29:52 llvm-project bloom random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: done
+2026-12-08 17:29:52 llvm-project bloom random libcxx/test/std/ranges/range.adaptors/range.enumerate/iterator/base.pass.cpp: done
+2026-12-08 17:29:52 llvm-project bloom random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: start
+2026-12-08 17:29:52 llvm-project bloom random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: start
+llvm-project:mlir/test/lib/Dialect/Test/ stock                median      18.3 ms   1.00x  rss    68.0 MB (1.00x)
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4            median      18.1 ms   1.01x  rss    68.8 MB (1.01x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1024 median      18.0 ms   1.01x  rss    68.7 MB (1.01x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:mlir/test/lib/Dialect/Test/ threads=4 depth=1000000000 median      18.0 ms   1.01x  rss    68.8 MB (1.01x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:29:52 llvm-project bloom random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: done
+2026-12-08 17:29:52 llvm-project bloom random mlir/test/lib/Dialect/Test/TestOpsInterfaces.h: done
+2026-12-08 17:29:52 llvm-project bloom random clang/test/Analysis/find-binop-constraints.cpp: start
+2026-12-08 17:29:52 llvm-project bloom random clang/test/Analysis/find-binop-constraints.cpp: start
+llvm-project:clang/test/Analysis/find-bi stock                median     306.9 ms   1.00x  rss   527.8 MB (1.00x)
+llvm-project:clang/test/Analysis/find-bi threads=4            median     326.3 ms   0.94x  rss   576.7 MB (1.09x) depth 256 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1024 median     322.0 ms   0.95x  rss   576.8 MB (1.09x) depth 1024 hit 0 waited 0 missed 0 dead 0
+llvm-project:clang/test/Analysis/find-bi threads=4 depth=1000000000 median     323.7 ms   0.95x  rss   580.3 MB (1.10x) depth 1000000000 hit 0 waited 0 missed 0 dead 0
+2026-12-08 17:30:03 llvm-project bloom random clang/test/Analysis/find-binop-constraints.cpp: done
+2026-12-08 17:30:03 llvm-project bloom random clang/test/Analysis/find-binop-constraints.cpp: done
+2026-12-08 17:30:03 llvm-project bloom random libc/src/__support/math/acosf16.h: start
+2026-12-08 17:30:03 llvm-project bloom random libc/src/__support/math/acosf16.h: start
+llvm-project:libc/src/__support/math/aco stock                median      74.3 ms   1.00x  rss   193.2 MB (1.00x)
+llvm-project:libc/src/__support/math/aco threads=4            median      80.0 ms   0.93x  rss   205.9 MB (1.07x) depth 256 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1024 median      83.5 ms   0.89x  rss   205.9 MB (1.07x) depth 1024 hit 11 waited 0 missed 0 dead 0
+llvm-project:libc/src/__support/math/aco threads=4 depth=1000000000 median      88.5 ms   0.84x  rss   207.0 MB (1.07x) depth 1000000000 hit 11 waited 0 missed 0 dead 0
+2026-12-08 17:30:05 llvm-project bloom random libc/src/__support/math/acosf16.h: done
+2026-12-08 17:30:05 llvm-project bloom random libc/src/__support/math/acosf16.h: done
+2026-12-08 17:30:05 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: start
+2026-12-08 17:30:05 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: start
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     150.8 ms   1.00x  rss   347.5 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     156.7 ms   0.96x  rss   376.4 MB (1.08x) depth 256 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     159.8 ms   0.94x  rss   376.5 MB (1.08x) depth 1024 hit 4 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1000000000 median     158.9 ms   0.95x  rss   377.2 MB (1.09x) depth 1000000000 hit 4 waited 0 missed 0 dead 0
+2026-12-08 17:30:10 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: done
+2026-12-08 17:30:10 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/zvfbfmin/non-policy/overloaded/vsseg2e16.c: done
+2026-12-08 17:30:10 llvm-project bloom random lldb/source/Breakpoint/BreakpointLocation.cpp: start
+2026-12-08 17:30:10 llvm-project bloom random lldb/source/Breakpoint/BreakpointLocation.cpp: start
+llvm-project:lldb/source/Breakpoint/Brea stock                median     540.6 ms   1.00x  rss   608.1 MB (1.00x)
+llvm-project:lldb/source/Breakpoint/Brea threads=4            median     590.5 ms   0.92x  rss   723.3 MB (1.19x) depth 256 hit 133 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1024 median     582.2 ms   0.93x  rss   723.3 MB (1.19x) depth 1024 hit 135 waited 0 missed 0 dead 0
+llvm-project:lldb/source/Breakpoint/Brea threads=4 depth=1000000000 median     593.1 ms   0.91x  rss   736.5 MB (1.21x) depth 1000000000 hit 135 waited 0 missed 0 dead 0
+2026-12-08 17:30:29 llvm-project bloom random lldb/source/Breakpoint/BreakpointLocation.cpp: done
+2026-12-08 17:30:29 llvm-project bloom random lldb/source/Breakpoint/BreakpointLocation.cpp: done
+2026-12-08 17:30:29 llvm-project bloom random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: start
+2026-12-08 17:30:29 llvm-project bloom random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: start
+llvm-project:mlir/include/mlir/Execution stock                median     244.5 ms   1.00x  rss   400.3 MB (1.00x)
+llvm-project:mlir/include/mlir/Execution threads=4            median     265.9 ms   0.92x  rss   458.7 MB (1.15x) depth 256 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1024 median     260.5 ms   0.94x  rss   458.8 MB (1.15x) depth 1024 hit 47 waited 0 missed 0 dead 0
+llvm-project:mlir/include/mlir/Execution threads=4 depth=1000000000 median     266.8 ms   0.92x  rss   463.3 MB (1.16x) depth 1000000000 hit 47 waited 0 missed 0 dead 0
+2026-12-08 17:30:38 llvm-project bloom random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: done
+2026-12-08 17:30:38 llvm-project bloom random mlir/include/mlir/ExecutionEngine/CRunnerUtils.h: done
+2026-12-08 17:30:38 llvm-project bloom random libcxx/test/libcxx/time/nodiscard.verify.cpp: start
+2026-12-08 17:30:38 llvm-project bloom random libcxx/test/libcxx/time/nodiscard.verify.cpp: start
+llvm-project:libcxx/test/libcxx/time/nod stock                median     152.9 ms   1.00x  rss   354.7 MB (1.00x)
+llvm-project:libcxx/test/libcxx/time/nod threads=4            median     167.5 ms   0.91x  rss   385.4 MB (1.09x) depth 256 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1024 median     167.3 ms   0.91x  rss   385.5 MB (1.09x) depth 1024 hit 19 waited 0 missed 0 dead 0
+llvm-project:libcxx/test/libcxx/time/nod threads=4 depth=1000000000 median     166.6 ms   0.92x  rss   386.1 MB (1.09x) depth 1000000000 hit 19 waited 0 missed 0 dead 0
+2026-12-08 17:30:43 llvm-project bloom random libcxx/test/libcxx/time/nodiscard.verify.cpp: done
+2026-12-08 17:30:43 llvm-project bloom random libcxx/test/libcxx/time/nodiscard.verify.cpp: done
+2026-12-08 17:30:43 llvm-project bloom random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: start
+2026-12-08 17:30:43 llvm-project bloom random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: start
+llvm-project:llvm/test/MC/Disassembler/A stock                median     570.5 ms   1.00x  rss   331.2 MB (1.00x)
+llvm-project:llvm/test/MC/Disassembler/A threads=4            median     482.0 ms   1.18x  rss   370.8 MB (1.12x) depth 256 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1024 median     481.9 ms   1.18x  rss   370.8 MB (1.12x) depth 1024 hit 3 waited 1 missed 0 dead 0
+llvm-project:llvm/test/MC/Disassembler/A threads=4 depth=1000000000 median     422.9 ms   1.35x  rss   374.1 MB (1.13x) depth 1000000000 hit 4 waited 0 missed 0 dead 0
+2026-12-08 17:30:59 llvm-project bloom random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: done
+2026-12-08 17:30:59 llvm-project bloom random llvm/test/MC/Disassembler/AMDGPU/gfx10_vop2.txt: done
+2026-12-08 17:30:59 llvm-project bloom random llvm/include/llvm/IR/DIBuilder.h: start
+2026-12-08 17:30:59 llvm-project bloom random llvm/include/llvm/IR/DIBuilder.h: start
+llvm-project:llvm/include/llvm/IR/DIBuil stock                median     537.4 ms   1.00x  rss   591.5 MB (1.00x)
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4            median     541.5 ms   0.99x  rss   688.4 MB (1.16x) depth 256 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1024 median     549.0 ms   0.98x  rss   688.8 MB (1.16x) depth 1024 hit 362 waited 0 missed 0 dead 0
+llvm-project:llvm/include/llvm/IR/DIBuil threads=4 depth=1000000000 median     556.0 ms   0.97x  rss   712.8 MB (1.20x) depth 1000000000 hit 362 waited 0 missed 0 dead 0
+2026-12-08 17:31:17 llvm-project bloom random llvm/include/llvm/IR/DIBuilder.h: done
+2026-12-08 17:31:17 llvm-project bloom random llvm/include/llvm/IR/DIBuilder.h: done
+2026-12-08 17:31:17 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: start
+2026-12-08 17:31:17 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: start
+llvm-project:clang/test/CodeGen/RISCV/rv stock                median     198.0 ms   1.00x  rss   374.3 MB (1.00x)
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4            median     211.6 ms   0.94x  rss   415.6 MB (1.11x) depth 256 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1024 median     214.2 ms   0.92x  rss   415.6 MB (1.11x) depth 1024 hit 3 waited 0 missed 0 dead 0
+llvm-project:clang/test/CodeGen/RISCV/rv threads=4 depth=1000000000 median     207.7 ms   0.95x  rss   418.1 MB (1.12x) depth 1000000000 hit 3 waited 0 missed 0 dead 0
+2026-12-08 17:31:23 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: done
+2026-12-08 17:31:23 llvm-project bloom random clang/test/CodeGen/RISCV/rvv-intrinsics-autogenerated/policy/overloaded/vncvt.c: done
+2026-12-08 17:31:23 all done
+2026-12-08 17:31:23 all done
+2026-12-08 17:31:27 finished with exit 0
