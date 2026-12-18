@@ -62,7 +62,7 @@ results and figures are in `results/eval/`.
 | [docs/novelty-review.md](docs/novelty-review.md) | Prior art (including the 2019 proposal to thread blame) |
 | [docs/archive/](docs/archive/README.md) | Earlier phase: a standalone parallel blame engine (Python reference, C11 engine v2/v3). Background only. |
 
-The paper draft is in `paper/` (PPoPP '27 template).
+The paper source is in `paper/` (NTU PP-MiniConf 2026).
 
 ## Repository map
 
@@ -81,18 +81,37 @@ The paper draft is in `paper/` (PPoPP '27 template).
   - `git_blame_profile.py`, `git_blame_amdahl.py`: phase profile of stock blame and Amdahl ceilings.
 - **`native/`, `src/`, `tests/`** and the remaining `bench/` scripts belong to the standalone engine; see [docs/archive/](docs/archive/README.md).
 
+## Hardware and environment
+
+The main experiments used an Apple M4 (4 performance and 6 efficiency cores,
+16 GB RAM), macOS 26.6 and Apple Clang 21.0 with warm caches. The SQLite
+comparison used four physical Intel Xeon 8352V cores (eight logical CPUs)
+and GCC 15.2. Both used Git v2.54.0. See [evaluation details](docs/evaluation.md)
+for pinned repositories and [benchmark dependencies](bench/requirements.txt)
+for the Python analysis tools.
+
 ## Build and run
 
-```sh
-git clone --depth 1 --branch v2.54.0 https://github.com/git/git.git git-src
-cp -R git-src git-par && patch -d git-par -p1 < results/git-threads/git-blame-threads.patch
-for d in git-src git-par; do
-  make -C $d -j10 NO_GETTEXT=1 NO_OPENSSL=1 NO_CURL=1 NO_EXPAT=1 NO_TCLTK=1 \
-    NO_PERL=1 NO_PYTHON=1 CFLAGS="-O2 -g" git
-done
+From the root of a clone, use a POSIX shell with Git, make, patch, a C
+compiler, pthreads and zlib development headers. The build downloads Git
+v2.54.0 and builds both stock Git and the patched binary. The smoke test
+compares their porcelain output on this repository's README at HEAD.
 
-git-par/git -C some-repo blame --threads=4 -- some/file.c
+```sh
+./bench/build_git.sh
+./bench/run_blame.sh
 ```
+
+For another repository, pass a fresh build directory, a repository and a
+tracked path relative to its root. The scripts leave existing builds intact.
+
+```sh
+JOBS=8 ./bench/build_git.sh /tmp/pblame-build
+./bench/run_blame.sh /tmp/pblame-build /path/to/repo path/to/file.c
+```
+
+To see the attribution directly after the default build, run
+`.bench-workloads/build/git-par/git blame --threads=4 HEAD -- README.md`.
 
 Tuning knobs for experiments: `GIT_TEST_BLAME_LOOKAHEAD` (depth),
 `GIT_TEST_BLAME_THREADS` (default thread count, used to run Git's test suite
