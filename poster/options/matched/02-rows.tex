@@ -1,0 +1,18 @@
+\input{content}
+\beginpage
+\foreach \x/\stat/\cap in {24/\statA/\captionA,307/\statB/\captionB}{
+\puttext{\x}{103}{264}{52}{sea}{\textbf{\stat}}
+\block{\x}{130}{260}{26}{\cap}}
+\block{24}{163}{546}{22}{\setuptext}
+\fill[wash] (0,190) rectangle (594,348);
+\fill[blue!5] (0,511) rectangle (594,670);
+\foreach \y/\titletext/\bodycopy/\notecontent/\chart in {
+202/\methodtitle/\methodtext/\methodnote/\timeline,
+362/\depthtitle/\depthtext/\depthnote/\depthplot,
+524/\resulttitle/\resulttext/\resultnote/\resultsplot}{
+\heading{24}{\y}{267}{\titletext}
+\block{24}{\y+24}{256}{27}{\bodycopy}
+\block{24}{\y+87}{256}{24}{\notecontent}
+\figureat{296}{\y+10}{1.05}{\chart}}
+\puttext{24}{697}{546}{24}{sea}{\verifytext}
+\finishposter

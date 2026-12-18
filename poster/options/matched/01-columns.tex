@@ -1,0 +1,23 @@
+\input{content}
+\beginpage
+\fill[ink] (0,98) rectangle (594,205);
+\foreach \x/\stat/\cap in {24/\statA/\captionA,307/\statB/\captionB}{
+\puttext{\x}{110}{264}{53}{mint}{\textbf{\stat}}
+\puttext{\x}{139}{261}{24}{white}{\cap}}
+\puttext{24}{182}{549}{22}{mint}{\setuptext}
+\heading{24}{224}{265}{\methodtitle}
+\block{24}{247}{258}{27}{\methodtext}
+\block{24}{304}{258}{24}{\methodnote}
+\figureat{308}{222}{1}{\timeline}
+\draw[ruleline,line width=2pt] (24,348)--(570,348);
+\draw[ruleline,line width=2pt] (296,365)--(296,663);
+\heading{24}{369}{265}{\depthtitle}
+\heading{308}{369}{264}{\resulttitle}
+\block{24}{394}{258}{27}{\depthtext}
+\block{308}{394}{258}{27}{\resulttext}
+\figureat{24}{464}{1}{\depthplot}
+\figureat{308}{464}{1}{\resultsplot}
+\block{24}{594}{259}{26}{\depthnote}
+\block{308}{594}{259}{26}{\resultnote}
+\verification
+\finishposter

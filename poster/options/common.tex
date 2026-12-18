@@ -1,0 +1,36 @@
+% Build each numbered file with tectonic from this directory.
+\documentclass[12pt]{article}
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=0mm]{geometry}
+\usepackage{libertine,tikz,qrcode}
+\usetikzlibrary{arrows.meta}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}\hyphenpenalty=10000\relax
+\definecolor{ink}{HTML}{10263B}
+\definecolor{graytext}{HTML}{40566B}
+\definecolor{sea}{HTML}{006A61}
+\definecolor{mint}{HTML}{A1F4D3}
+\definecolor{wash}{HTML}{E4F5EE}
+\definecolor{rust}{HTML}{AB401C}
+\definecolor{blue}{HTML}{3054AE}
+\definecolor{ruleline}{HTML}{BFCDD4}
+\newcommand{\puttext}[6]{\node[anchor=north west,text width=#3mm,text=#5,font=\linespread{1.18}\fontsize{#4}{#4}\selectfont,align=left] at (#1,#2) {#6};}
+\newcommand{\labelat}[5]{\node[text=#4,font=\fontsize{#3}{#3}\selectfont\bfseries] at (#1,#2) {#5};}
+\newcommand{\head}[3]{\puttext{#1}{#2}{540}{36}{ink}{\textbf{#3}}}
+\newcommand{\para}[4]{\puttext{#1}{#2}{#3}{29}{ink}{#4}}
+\newcommand{\tagline}[3]{\puttext{#1}{#2}{540}{21}{sea}{\textbf{#3}}}
+\newcommand{\startposter}[1]{\begin{document}\noindent
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
+\fill[white] (0,0) rectangle (594,841);
+\tagline{24}{19}{NTU-PP-MiniConf 2026 \quad / \quad Paper 37 \quad / \quad Parallel programming}
+\puttext{23}{36}{550}{57}{ink}{\textbf{#1}}
+\puttext{24}{67}{550}{23}{graytext}{\textbf{Patrick Lin \quad Howard Kao \quad Daniel Zhang} \qquad CSIE, National Taiwan University}
+\draw[ink,line width=2pt] (24,87)--(570,87);}
+\newcommand{\finishposter}{
+\fill[ink] (0,735) rectangle (594,841);
+\puttext{24}{751}{460}{23}{mint}{\textbf{How we measured speedup \quad / \quad Apple M4 \quad / \quad Git v2.54.0}}
+\puttext{24}{771}{460}{23}{white}{Each repository contributed five frequently changed files and twelve random files stratified by size. We divided stock Git time by Pblame time using warm-cache medians, then took the geometric mean across files in each group.}
+\puttext{24}{810}{455}{19}{mint}{\textbf{github.com/hkao1210/parallelize-git-blame}}
+\fill[white] (501,750) rectangle (569,818);
+\node at (535,784) {\qrcode[height=55mm]{https://github.com/hkao1210/parallelize-git-blame}};
+\end{tikzpicture}\end{document}}
+\newcommand{\checks}{Pblame matched stock Git's output byte for byte in 1,537 benchmark configurations. It also passed 15 Git test scripts and one custom regression test.}

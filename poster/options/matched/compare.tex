@@ -1,0 +1,12 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=630mm,paperheight=325mm,margin=0mm]{geometry}
+\usepackage{libertine,tikz}
+\pagestyle{empty}
+\begin{document}\noindent
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,inner sep=0pt]
+\fill[black!8] (0,0) rectangle (630,325);
+\foreach \x/\file/\name in {10/01-columns/01 \quad Two columns,217/02-rows/02 \quad Horizontal bands,424/03-sidebar/03 \quad Results sidebar}{
+\node[anchor=north west,font=\sffamily\fontsize{30}{32}\selectfont\bfseries] at (\x,12) {\name};
+\node[anchor=north west] at (\x,34) {\includegraphics[width=196mm]{\file.pdf}};}
+\end{tikzpicture}
+\end{document}

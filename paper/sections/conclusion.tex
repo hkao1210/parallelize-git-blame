@@ -1,35 +1,17 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-\sys{} preserves Git's line attribution on the blames it parallelizes. It
-uses the stock walk in partial clones and for external text conversion. With Bloom filters and four workers it blames frequently changed files
-of Linux, llvm-project, and SQLite $1.30$--$1.92\times$ faster than stock Git, and up to $2.40\times$ on one
-file, on top of what the commit-graph and its filters gain. It pays off
-where diffs dominate a blame, on large files with long edit histories, and
-matters most to a waiting user where blame takes seconds, as on
-\texttt{X86ISelLowering.cpp} (19.5\,s to 10.1\,s). Change frequency alone is
-not enough: \texttt{bpf\_verifier.h} changes often
-but has cheap diffs and slows to $0.86\times$. Randomly sampled files cost up to 4\% on average and 10\% at worst, so
-\texttt{-{}-threads} stays opt-in and suits users who blame large, actively
-developed files. Editors that annotate the open file, such as GitLens, are a
-natural further use, which we leave open. Our results suggest a simple rule, which remains to be tested
-on other files and machines: enable it in repositories with Bloom filters for
-files whose blame takes more than about a second; all four such files in our
-set gained $1.6$--$2.4\times$. Shorter blames of frequently changed files can
-gain as much but matter less to a waiting user.
+\sys{} overlaps independent diffs while preserving Git's attribution
+order. Its largest gains come when diffs dominate runtime. On the M4
+with Bloom filters, all four hot files whose stock blame took over a
+second gained $1.6$--$2.4\times$. Frequent edits alone are a poor guide.
+Linux's \texttt{bpf\_verifier.h} slowed to $0.86\times$, and some random
+files also lost time. We therefore keep \texttt{-{}-threads} opt-in.
 
-The parameter to choose is the depth. The lookahead must cover the time one
-diff takes, so faster walks need deeper lookaheads, while lookahead steps on
-branches the walk never visits are pure loss. Two workers give most of the
-gain and more than four add little, because the main thread's own work bounds
-the speedup.
-
-Three directions follow. First, an adaptive depth. The fixed per-state
-default leaves 5--12\% on SQLite and llvm-project without Bloom filters and
-6\% on Linux with a plain commit-graph, yet any deeper lookahead loses on
-Linux without a commit-graph. Measuring at run time how fast the walk moves
-and how long diffs take, and choosing the depth from these, could serve both
-kinds of history, and \sys{} already times its lookahead steps. Second,
-reducing the lookahead's per-step bookkeeping, which is what \sys{} pays on files with little to parallelize. Third, making Git's object store and tree-diff code
-thread-safe, which would let more of the walk leave the main thread, and supporting ignored revisions, which editors such as GitLens pass
-automatically, and move and copy detection.
+A useful window covers the time one diff takes while limiting work on
+branches that receive no lines. Even on near-linear llvm-project, eager diffing
+slows blame below stock Git's speed in all three settings. Two workers capture most of the gain on the M4,
+and on the Xeon doubling from two to four adds at most 5\% on SQLite
+hot files. An adaptive window could use measured step and diff times
+to respond to each file's history. Reducing per-step bookkeeping and
+making object reads thread-safe could further reduce serial work.

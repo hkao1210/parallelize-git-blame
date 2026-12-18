@@ -1,80 +1,40 @@
 \section{Introduction}
 \label{sec:intro}
 
-Git~\cite{git} is the dominant version control system for software
-development: 94\% of the developers who answered the 2022 Stack Overflow
-survey's question on version control use it~\cite{stackoverflow2022survey}.
-Its \texttt{git blame} command reports, for every line of a
-file, the commit that last changed it. Developers use blame to find who
-introduced a bug and why a line exists, often interactively: editor
-extensions such as GitLens~\cite{gitlens} run it on the open file to annotate
-each line. On large files that change often, in large repositories, one blame
-can take tens of seconds (\S\ref{sec:eval}), and all of it runs on one
-core. Even with Git's changed-path Bloom filters, some still take over a second, long enough to
-interrupt a developer's train of thought~\cite{nielsen1993usability}. Batch
-tools that mine repositories already run many blames in
-parallel~\cite{gote2019git2net}, but Git has no way to split a single blame
-across cores, which is what a developer waiting on one needs.
+Developers use \texttt{git blame} to trace a line to the commit
+that introduced it. Editors such as GitLens~\cite{gitlens} annotate
+the open file on demand. Batch tools can distribute independent queries
+across cores~\cite{gote2019git2net}, yet a single query can still take
+tens of seconds on one core (\S\ref{sec:eval}).
 
-Blame is hard to parallelize because its order defines its result. Git walks
-the file's history newest commit first. At each commit it finds the file in
-each parent, diffs the two versions, and passes every unchanged line on to the
-parent. Lines that changed stay with the commit. Which commits the walk
-visits, and which diffs it needs, depend on what earlier steps passed along.
-Even so, on long-lived, often-edited files the walk spends much of its time in
-work that does not depend on that order: computing diffs with xdiff, Git's
-implementation of the Myers algorithm~\cite{myers1986ond}. On git.git's
-\texttt{diff.c}, xdiff takes 39\% of the run time without a commit-graph and
-68\% with changed-path Bloom filters (\S\ref{sec:background}); on files that
-change rarely, its share is much smaller. Each diff is a pure function of two
-file versions.
+Git~\cite{git} walks history backwards, passing unchanged lines to
+parent commits. Each diff determines which lines remain and hence
+which diffs the walk needs next. Once both file versions are known,
+however, workers can compute their diff independently. On git.git's
+\texttt{diff.c}, Git's diff engine, xdiff, accounts for 39\% of runtime
+without a commit-graph and 68\% with changed-path Bloom filters.
 
-This paper presents \sys, a patch to Git that parallelizes blame by
-\emph{speculative lookahead}. At the start of each step of blame's walk, the
-main thread runs a lookahead further down the same history, in the same
-order. It predicts which diffs the walk will need and queues them for worker
-threads. When the walk reaches a diff, it replays the precomputed result in
-order, exactly as the inline diff would have produced it. For eligible blames, the resulting line attribution matches unmodified
-(``stock'') Git byte for byte. Partial clones and external text conversion
+\sys{} exploits this opportunity with a bounded speculative walk.
+The main thread finds and loads file versions, keeping Git's object
+store access serial. Workers compute diffs while Git continues its
+walk and replays results in order. This preserves line attribution
+for eligible queries. Partial clones and external text conversion
 use the stock walk (\S\ref{sec:design-impl}).
 
-The central design question is \emph{how far ahead to look}, the lookahead
-\emph{depth}, counted in commits. A deeper
-lookahead exposes more diffs to the workers, but each lookahead step costs
-time on the main thread. Git's object store is not thread-safe, so \sys{}
-keeps all object reads on the main thread, including the lookahead's, and
-that thread's work is what bounds the speedup. What a step costs depends on
-the repository. With Git's changed-path Bloom
-filters~\cite{bloom1970space,stolee2022history}, which record per commit
-which paths it changed (\S\ref{sec:background}), a step usually costs a
-filter lookup. Without them, it costs a tree diff: comparing the commit's
-directory tree with its parent's. And while the depth is counted in commits,
-only the commits that change the file produce work, so a depth that looks
-generous can produce few diffs. On Linux with Bloom filters,
-raising the depth from 16 to 256 makes \sys{} 13\% faster on
-frequently changed files; without a commit-graph, the same change makes it
-16\% slower, because Linux's merge-heavy history makes the lookahead spend
-expensive steps on branches blame never visits (\S\ref{sec:eval-depth}). With Bloom filters, the walk is faster, so the lookahead must reach further ahead to give each diff time to finish.
+How far ahead should the main thread look? On Linux, increasing depth
+from 16 to 256 commits speeds up frequently changed files by 13\%
+with Bloom filters but slows them by 16\% without a commit-graph.
+Filters make each step cheaper, so the walk can advance further during
+one diff. Without filters, exploring branches that receive no lines
+can consume the entire gain.
 
-This paper makes the following contributions:
-\begin{itemize}
-  \item \textbf{Speculative lookahead for blame in Git}
-    (\S\ref{sec:design}). The lookahead follows the walk's order and parent
-    handling, tracks which branches the walk will never visit, and replays
-    precomputed diffs in order. The patch adds about 600 lines to Git, almost all in
-    \texttt{blame.c}, and is off by default.
-  \item \textbf{An analysis of lookahead depth} (\S\ref{sec:eval}): how depth
-    trades parallel work exposed against wasted main-thread time, why faster walks need deeper lookaheads, and a profile-based ceiling that explains which
-    files gain.
-  \item \textbf{An evaluation on three large repositories} with different
-    histories (Linux, llvm-project, and SQLite), each in three commit-graph
-    states (\S\ref{sec:eval}). With Bloom filters, \sys{} makes blame of
-    frequently changed files $1.30$--$1.92\times$ faster, on top of what
-    the commit-graph and its filters gain. Linux's \texttt{verifier.c} drops from
-    1.41\,s to 0.59\,s, and \texttt{X86ISelLowering.cpp} in llvm-project
-    from 19.5\,s to 10.1\,s.
-  \item \textbf{Evidence of exact output}: byte-for-byte comparison with
-    stock Git under several option sets on all four repositories and in every
-    benchmark configuration, Git's own blame test suite forced
-    multithreaded, and sanitizer builds.
-\end{itemize}
+We describe the speculative walk, branch pruning and ordered replay
+(\S\ref{sec:design}), then test output equivalence and measure how
+depth and worker count interact with history and diff cost
+(\S\ref{sec:eval}). Across Linux, llvm-project and SQLite with Bloom
+filters, four workers speed up frequently changed files by
+$1.30$--$1.92\times$. On llvm-project's \texttt{X86ISelLowering.cpp},
+this cuts the wait from 19.5 to 10.1 seconds. To isolate the value of
+pruning, we also let workers start immediately while the main thread
+queues the entire history. Bounded lookahead beats this eager baseline
+by 3--64\% on frequently changed files across all nine settings.

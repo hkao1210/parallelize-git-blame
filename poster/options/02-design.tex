@@ -1,0 +1,29 @@
+\input{common}
+\startposter{Pblame parallelizes the diffs in Git blame}
+\head{24}{108}{Why does Git need to walk history in order?}
+\para{24}{136}{545}{Git blame finds the last commit to change each line. Each comparison tells Git which lines to trace further. But once Git has two file versions, a worker can compare them independently.}
+\fill[wash] (0,198) rectangle (594,496);
+\tagline{24}{215}{SPECULATIVE LOOKAHEAD \qquad / \qquad Example with two workers}
+\head{24}{238}{Workers can finish out of order}
+\foreach \y/\name in {301/Main thread,358/Worker 1,411/Worker 2}{
+\puttext{24}{\y-5}{90}{28}{ink}{\textbf{\name}}
+\draw[sea!40,line width=2pt] (113,\y)--(565,\y);}
+\foreach \a/\b/\y/\name/\col in {113/215/301/Queue A + B/ink,226/347/301/Walk history/ink,370/452/301/Apply A/blue,470/559/301/Apply B/sea,181/361/358/Compare A/blue,211/307/411/Compare B/sea}{
+\fill[\col,rounded corners=3mm] (\a,\y-15) rectangle (\b,\y+15);
+\labelat{{(\a+\b)/2}}{\y}{26}{white}{\name}}
+\draw[blue,line width=3pt,-{Stealth[length=4mm]}] (361,358)--(402,358)--(402,317);
+\draw[sea,line width=3pt,dashed,-{Stealth[length=4mm]}] (307,411)--(514,411)--(514,317);
+\labelat{410}{399}{23}{sea}{B waits in memory}
+\draw[ink,line width=2pt,-{Stealth[length=5mm]}] (113,444)--(560,444);
+\labelat{63}{444}{24}{ink}{Time}
+\puttext{24}{464}{550}{25}{ink}{\textbf{B finishes first.} Git still applies A first so it can trace the right lines through B.}
+\head{24}{516}{How far ahead?}
+\para{24}{543}{252}{Bloom filters let Git skip commits quickly. Workers need a longer head start, so Pblame looks ahead 256 commits with filters and 16 without.}
+\head{307}{516}{What stays serial?}
+\para{307}{543}{263}{The main thread reads Git objects and assigns lines to commits. For unsupported options such as move or copy detection, Pblame uses stock Git's walk.}
+\draw[ruleline,line width=2pt] (24,612)--(570,612);
+\puttext{24}{630}{260}{51}{sea}{\textbf{1.30--1.92×}}
+\puttext{24}{663}{251}{25}{ink}{Speedup on frequently changed files with four workers. Both builds used Bloom filters. Random files ran at 0.96--1.09× stock speed.}
+\puttext{307}{632}{260}{32}{ink}{\textbf{Did the output change?}}
+\puttext{307}{663}{263}{25}{ink}{\checks}
+\finishposter

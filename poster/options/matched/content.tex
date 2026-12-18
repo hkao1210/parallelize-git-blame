@@ -1,0 +1,64 @@
+\input{../common}
+% All three layouts use this same copy and the same three vector figures.
+\newcommand{\beginpage}{\startposter{Pblame: Git blame with speculative lookahead}}
+\newcommand{\statA}{19.5 s → 10.1 s}
+\newcommand{\statB}{1.30--1.92×}
+\newcommand{\captionA}{Median time for LLVM's X86ISelLowering.cpp, from stock Git to Pblame.}
+\newcommand{\captionB}{Speedup on frequently changed files across Linux, LLVM and SQLite.}
+\newcommand{\setuptext}{For these results, Pblame used four workers and a depth of 256 commits. Both builds used Bloom filters.}
+\newcommand{\methodtitle}{How Git keeps the right order}
+\newcommand{\methodtext}{Git blame traces each line to the commit that last changed it. Each diff tells Git which lines to trace next. Pblame looks ahead and queues pairs of file versions that workers can compare independently.}
+\newcommand{\methodnote}{Worker 2 finishes B first. The main thread saves B until it has applied A, preserving Git's original order.}
+\newcommand{\depthtitle}{How far ahead should Git look?}
+\newcommand{\depthtext}{Bloom filters let Git skip commits faster, so workers need a longer head start. Pblame looks ahead 256 commits with filters and 16 without. On Linux, looking too far ahead can waste work on unused merge branches.}
+\newcommand{\depthnote}{On frequently changed files across nine repository and commit-graph settings, the best tested depth beat the worst by \textbf{11--49\%} with four workers. Going from four to eight workers at fixed depth added \textbf{at most 6\%} with Bloom filters.}
+\newcommand{\resulttitle}{Which files benefit?}
+\newcommand{\resulttext}{Frequently changed files gained the most on average. Random files stayed close to stock speed. The gains depend on how much time Git spends comparing file versions.}
+\newcommand{\resultnote}{On Linux's bpf\_verifier.h, diffs took just 6\% of stock Git's time. Looking ahead cost more than it saved, and speed fell to \textbf{0.86×} stock speed.}
+\newcommand{\verifytext}{\textbf{Correctness}\quad Pblame matched stock Git's output byte for byte in 1,537 benchmark configurations.}
+\newcommand{\block}[5]{\puttext{#1}{#2}{#3}{#4}{ink}{#5}}
+\newcommand{\heading}[4]{\puttext{#1}{#2}{#3}{32}{sea}{\textbf{#4}}}
+\newcommand{\figureat}[4]{\begin{scope}[shift={(#1,#2)},scale=#3,transform shape]#4\end{scope}}
+% Nominal figure size 260 x 112 mm. Time runs left to right.
+\newcommand{\timeline}{
+\foreach \y/\name in {16/Main,47/Worker 1,78/Worker 2}{
+\block{0}{\y-4}{43}{21}{\textbf{\name}}
+\draw[ruleline,line width=2pt] (39,\y)--(259,\y);}
+\foreach \a/\b/\y/\name/\col in {39/94/16/Queue A+B/ink,98/162/16/Walk history/ink,166/210/16/Apply A/blue,214/259/16/Apply B/sea,68/160/47/Compare A/blue,91/148/78/Compare B/sea}{
+\fill[\col,rounded corners=1.6mm] (\a,\y-10) rectangle (\b,\y+10);
+\labelat{{(\a+\b)/2}}{\y}{20}{white}{\name}}
+\draw[blue,line width=2pt,-{Stealth[length=3mm]}] (160,47)--(188,47)--(188,27);
+\draw[sea,line width=2pt,dashed,-{Stealth[length=3mm]}] (148,78)--(236,78)--(236,27);
+\labelat{191}{69}{19}{sea}{B waits}
+\draw[ink,line width=2pt,-{Stealth[length=3mm]}] (39,102)--(258,102);
+\labelat{11}{102}{20}{ink}{Time}}
+% Linux hot-file geometric means from results/eval/figures/depth.csv
+\newcommand{\depthplot}{
+\labelat{129}{5}{20}{ink}{Linux frequent edits · Speedup by depth (commits)}
+\foreach \y/\v in {91/1.0,61/1.4,31/1.8}{
+\draw[ruleline,line width=1.4pt] (24,\y)--(181,\y);
+\labelat{10}{\y}{18}{graytext}{\v×}}
+\foreach \x/\v in {30/8,66/16,102/64,138/256,174/{1,024}}{\labelat{\x}{103}{19}{ink}{\v}}
+\draw[sea,line width=3pt] (30,60.49)--(66,51.45)--(102,37.02)--(138,36.72)--(174,42.09);
+\draw[rust,line width=3pt] (30,66.33)--(66,62.81)--(102,63.42)--(138,79.41)--(174,87.74);
+\foreach \x/\a/\b in {30/60.49/66.33,66/51.45/62.81,102/37.02/63.42,138/36.72/79.41,174/42.09/87.74}{
+\fill[sea] (\x,\a) circle[radius=2.3mm];
+\fill[rust] (\x-2,\b-2) rectangle (\x+2,\b+2);}
+\labelat{138}{24}{20}{sea}{1.72×}
+\labelat{66}{74}{20}{rust}{1.38×}
+\labelat{138}{89}{19}{rust}{1.15×}
+\puttext{185}{38}{76}{19}{sea}{\textbf{Bloom filters}}
+\puttext{185}{83}{76}{19}{rust}{\textbf{No commit-graph}}}
+% Default-depth Bloom results from results/eval/figures/conditions.csv
+\newcommand{\resultsplot}{
+\labelat{130}{6}{21}{ink}{Speedup over stock Git with Bloom filters}
+\labelat{115}{27}{20}{sea}{Frequent edits}
+\labelat{220}{27}{20}{blue}{Random files}
+\foreach \y/\repo/\a/\b/\w/\v in {46/SQLite/1.92/1.09/69/39,71/Linux/1.72/0.96/62/35,96/LLVM/1.30/0.96/47/35}{
+\block{0}{\y-4}{45}{22}{\textbf{\repo}}
+\fill[sea] (57,\y-5) rectangle (57+\w,\y+5);
+\fill[blue] (178,\y-5) rectangle (178+\v,\y+5);
+\labelat{149}{\y}{22}{sea}{\a×}
+\labelat{245}{\y}{22}{blue}{\b×}}}
+\newcommand{\verification}{\fill[wash] (0,684) rectangle (594,735);
+\puttext{24}{701}{546}{24}{sea}{\verifytext}}

@@ -97,13 +97,13 @@ such as a merge whose parents hold the same version.
 \subsection{In-Order Replay}
 \label{sec:design-replay}
 
-When the main loop needs a diff, in \texttt{pass\_blame\_to\_parent}, it looks
-up the job. If it is \textbf{done}, its changed regions are replayed through
-Git's unchanged callback \texttt{blame\_chunk\_cb} in the order xdiff emits
-them. If it is \textbf{still queued}, the main thread takes it and runs it
-itself. If it is \textbf{running}, the main thread waits (it could expand
-further instead; \sys{} does not, which keeps the lookahead independent of
-worker timing). If it is \textbf{missing} or was cancelled
+The main loop looks up each job in \texttt{pass\_blame\_to\_parent}.
+For a \textbf{completed} job, it replays changed regions in xdiff order
+through Git's unchanged \texttt{blame\_chunk\_cb} callback. The main
+thread takes over a \textbf{queued} job and waits for a \textbf{running}
+job. Extending the window during a wait would let worker timing
+determine which commits the main thread explores. If a job is
+\textbf{missing} or cancelled
 (\S\ref{sec:design-safety}), the stock inline diff runs.
 
 For eligible blames, line attribution is identical because xdiff's result is a deterministic function
@@ -151,6 +151,5 @@ include the lookahead's queries. The patch adds about 600 lines to Git v2.54.0, 
 \texttt{blame.c}. As with Git's other \texttt{-{}-threads} options, $n$ counts worker threads:
 0 means one per CPU, and 1 means no threading, which here runs the stock
 code path. A single worker gains little (\S\ref{sec:eval-threads})
-and is reachable only through a test variable. Idle workers wait on the queue. Going from four to eight workers changed speedups by between 1\% slower
-and 6\% faster in our measurements. Test variables set the default thread count
+and is reachable only through a test variable. Idle workers wait on the queue. Test variables set the default thread count
 (to run Git's tests multithreaded), the depth, and the worker count.

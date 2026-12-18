@@ -1,3 +1,7 @@
+## NTU PP-MiniConf 2026 最終版
+
+目前 `main.tex` 使用具名最終版。課程繳交用的學號存放於本機 `student-ids.tex`，定義 `\patrickID`、`\howardID`、`\danielID`。公開版本不含此檔案，編譯時會省略學號。繳交前請核對首頁三人的姓名、學號、電子郵件及參考文獻前的 Workload Distribution。請勿將含有學號的 PDF 或學號檔推送至公開儲存庫。
+
 # PPoPP 論文 LaTeX 範本
 
 ACM SIGPLAN 雙欄格式（`acmart` + `sigplan` + `10pt`），依 PPoPP 2027 Call for Papers 規範設定。

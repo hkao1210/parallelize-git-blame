@@ -17,8 +17,8 @@
 %%   true  = 投稿版（匿名、有行號、有頁碼、不印 CCS/ACM Reference）
 %%   false = Camera-ready 最終版（錄取後使用）
 \newif\ifsubmission
-\submissiontrue
-%\submissionfalse
+%\submissiontrue
+\submissionfalse
 %% --------------------------------------------------------
 
 \ifsubmission
@@ -26,32 +26,15 @@
   \documentclass[sigplan,10pt,anonymous,review]{acmart}
   \settopmatter{printfolios=true,printccs=false,printacmref=false}
 \else
-  %% Camera-ready：ACM 寄來的 rights 資訊請填在下方
   \documentclass[sigplan,10pt]{acmart}
+  \settopmatter{printfolios=false,printccs=false,printacmref=false}
 \fi
-
-%% ---------------- 會議資訊 ----------------
-%% 投稿時保持預設即可；錄取後依 ACM rights 確認信修改
-\acmConference[PPoPP '27]{The 32nd ACM SIGPLAN Annual Symposium on
-  Principles and Practice of Parallel Programming}{March 20--24, 2027}
-  {Salt Lake City, UT, USA}
-\acmYear{2027}
-
-\ifsubmission
-  \setcopyright{none}
-  \acmISBN{}
-  \acmDOI{}
-\else
-  %% ↓↓↓ 以下請換成 ACM rights 表單完成後提供的內容 ↓↓↓
-  \setcopyright{cc}
-  \setcctype{by}
-  \copyrightyear{2027}
-  \acmBooktitle{The 32nd ACM SIGPLAN Annual Symposium on Principles and
-    Practice of Parallel Programming (PPoPP '27), March 20--24, 2027,
-    Salt Lake City, UT, USA}
-  \acmISBN{978-x-xxxx-xxxx-x/2027/03}
-  \acmDOI{10.1145/nnnnnnn.nnnnnnn}
-\fi
+\acmConference[NTU-PP-MiniConf '26]{NTU Parallel Programming MiniConf}{December 2026}{Taipei, Taiwan}
+\acmYear{2026}
+\setcopyright{none}
+\acmISBN{}
+\acmDOI{}
+\renewcommand\footnotetextcopyrightpermission[1]{}
 
 %% ---------------- 常用套件 ----------------
 %% acmart 已載入 graphicx, xcolor, hyperref, amsmath 等，勿重複設定版面
@@ -84,6 +67,9 @@
 \bibliographystyle{ACM-Reference-Format}
 %\citestyle{acmauthoryear}   % 若要改用 author-year 引用格式
 
+% The public source omits student IDs. The course copy reads them locally.
+\IfFileExists{student-ids.tex}{\input{student-ids.tex}}{}
+\newcommand{\courseID}[1]{\ifdefined#1\department{#1}\fi}
 \begin{document}
 
 \title{Pblame: Speeding Up Git Blame with Speculative Lookahead}
@@ -93,28 +79,28 @@
 %% 錄取後切換為 camera-ready 即會顯示。
 \author{Patrick Lin}
 \affiliation{%
-  \institution{National Taiwan University}
-  \department{CSIE (Visiting)}
-  \city{}
-  \country{}
+  \courseID{\patrickID}
+  \institution{University of Waterloo}
+  \city{Waterloo}
+  \country{Canada}
 }
 \email{pz2lin@uwaterloo.ca}
 
 \author{Howard Kao}
 \affiliation{%
-  \institution{National Taiwan University}
-  \department{CSIE (Visiting)}
-  \city{}
-  \country{}
+  \courseID{\howardID}
+  \institution{University of Waterloo}
+  \city{Waterloo}
+  \country{Canada}
 }
 \email{hkao@uwaterloo.ca}
 
 \author{Daniel Zhang}
 \affiliation{%
+  \courseID{\danielID}
   \institution{National Taiwan University}
-  \department{CSIE (Visiting)}
-  \city{}
-  \country{}
+  \city{Taipei}
+  \country{Taiwan}
 }
 \email{t15902152@ntu.edu.tw}
 
@@ -149,13 +135,21 @@
 
 %% 致謝：投稿版會自動隱藏（anonymous）。
 %% PPoPP 規定：若使用生成式 AI 協助撰寫文字、程式、圖表，須在此揭露。
+\section*{Workload Distribution}
+Patrick Lin prepared the references and submission and revised/edited various drafts
+for the paper and rebuttal. Howard Kao developed the prototype and benchmarks, fixed
+compatibility issues and prepared the poster. Daniel Zhang implemented
+the Git patch, evaluated it and prepared the first draft.
+
+Actual workload was evenly distributed among the authors, and each author made contributions to all
+aspects of the project. 
+
 \begin{acks}
 %% Funding, if any: agency and grant number go here (camera-ready only).
 %% Generative-AI disclosure (PPoPP policy). Confirm the wording before submitting.
 Generative AI (Anthropic's Claude) assisted with writing the benchmark
 scripts, running and analyzing the experiments, and drafting and editing the
-text. The authors reviewed the code, results, and text and take
-responsibility for them.
+text. The authors take responsibility for the code, results, and text.
 \end{acks}
 
 \bibliography{references}

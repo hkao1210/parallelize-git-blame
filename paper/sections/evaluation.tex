@@ -9,7 +9,7 @@ repository (RQ3), and what the worker count and the main thread contribute
 \subsection{Experimental Setup}
 \label{sec:eval-setup}
 
-\paragraph{Platform.} We ran all experiments on an Apple M4 laptop with four performance and six
+\paragraph{Platform.} Unless stated otherwise, we ran on an Apple M4 laptop with four performance and six
 efficiency cores and 16\,GB of memory, running macOS 26.6. Stock Git and
 \sys{} are built from the same Git v2.54.0 source with Apple clang 21.0 at
 \texttt{-O2}. All runs ignore system and global Git configuration and use
@@ -158,6 +158,36 @@ runs at $0.86\times$ at the default of 256, the worst result of any file at its
 default depth. Peak memory on hot files grows from 1.03--1.11$\times$ stock
 Git at depth 8 to 1.15--1.44$\times$ at 1,024.
 
+\begin{table}[t]
+  \caption{Geometric-mean speedup over stock Git on hot files in a
+    separate four-worker run. Each cell gives default / eager.}
+  \label{tab:eager}
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Repository & None & Plain & Bloom \\
+    \midrule
+    Linux        & 1.40 / 1.02 & 1.46 / 1.25 & 1.77 / 1.57 \\
+    llvm-project & 1.06 / 0.75 & 1.07 / 0.81 & 1.29 / 0.78 \\
+    SQLite       & 1.40 / 1.32 & 1.43 / 1.39 & 1.95 / 1.66 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{What if we queue every diff?}
+We reran the same binary with four workers at the default depth,
+at 1,024 and at $10^9$, which exceeds every history in our study.
+At the last setting, workers diff while the main thread expands the
+entire history before replay begins. All 459 outputs matched stock Git
+byte for byte. The default outperformed eager by 3--64\% across the nine hot-file
+groups (Table~\ref{tab:eager}). Even depth 1,024 beat eager in every group.
+On llvm-project, eager lost to stock Git in all three states. For
+\texttt{ReleaseNotes.md} it visited 464,000 commits where blame needed
+265,000. Recursive cleanup exhausted the stack on the first attempt,
+so we raised the stack limit to about 64\,MiB to complete the sweep.
+On random files eager came within 2\% of the default on SQLite and
+llvm-project and trailed it by 7--15\% on Linux.
+
 \subsection{RQ3: Repository Conditions}
 \label{sec:eval-conditions}
 
@@ -280,8 +310,8 @@ $1.04\times$ on Linux with Bloom filters; two give at least 63\% of the gain of
 four, and going from four to eight workers changes speedups by between
 1\% slower and 6\% faster (the most for Linux with Bloom filters, in the
 grid of Figure~\ref{fig:heatmap}). With one worker the main thread
-waited for 29--65\% of the diffs it needed, against 1--3\% with four workers
-and Bloom filters. With four workers, \sys{} uses $1.03$--$1.45\times$ stock Git's CPU time on hot files and $1.00$--$1.12\times$ on random files; eight
+waited for 29--65\% of the diffs it needed, compared with 0.9--3.2\% for four
+workers with Bloom filters and 12--50\% for four without filters. With four workers, \sys{} uses $1.03$--$1.45\times$ stock Git's CPU time on hot files and $1.00$--$1.12\times$ on random files; eight
 workers raise it to up to $1.64\times$ for at most 3\% more speed in this sweep.
 
 \begin{figure*}[t]
@@ -307,22 +337,84 @@ worker count the best depth is 13--54\% faster than the worst. In the
 fourth condition, Linux without a commit-graph (not shown), the best depth
 is 16 for every worker count.
 
-\paragraph{What bounds the speedup.} The idealized ceiling is $1/(1-p)$,
-where $p$ is the share of a stock blame spent in diffs
-(\S\ref{sec:bg-profile}); Table~\ref{tab:hotfiles} lists $p$ and this cap.
-The cap, not how often a file changes, explains which files gain. With
-Bloom filters, on llvm-project's three files with cheap diffs and on Linux's
-\texttt{bpf\_verifier.h}, diffs take 20\% or less of the time, so the cap is
-below $1.3\times$, and these files run at $0.86$--$1.11\times$ although they
-change often. On Linux's and SQLite's other hot files, diffs take 49--76\%, so the cap is
-2.0--4.1$\times$. Even some large random files gain: with Bloom filters, SQLite's
-\texttt{os\_win.c} runs $1.75\times$ faster. \sys{} stays below the cap;
-Linux's \texttt{verifier.c} could reach $4.1\times$ and reaches
-$2.4\times$.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{diff_share}
+  \caption{Four-worker speedup at default depth for 15 hot files in
+    two states. The dashed curve gives $1/(1-p)$ if diffs were free.
+    Points below $1\times$ indicate slowdowns.}
+  \Description{The 30 measurements cluster near parity at low diff
+    shares and reach up to 2.4 times stock speed at high shares.}
+  \label{fig:share}
+\end{figure}
+
+\paragraph{Which files benefit?}
+We selected hot files by change count before timing. A developer can
+observe this count without profiling, and it includes files for which
+diffs are cheap. For example, with Bloom filters, xdiff accounts for
+only 6\% of stock time on \texttt{bpf\_verifier.h}, which slows to
+$0.86\times$. Even a random file can benefit, as SQLite's
+\texttt{os\_win.c} does at $1.75\times$.
+
+The diff share $p$ sets an ideal ceiling of $1/(1-p)$
+(\S\ref{sec:bg-profile}). Across the 30 file--state pairs in
+Figure~\ref{fig:share}, Spearman's rank correlation between $p$ and
+speedup is 0.95. All 12 cases with $p\geq 0.5$ reach
+$1.47$--$2.40\times$. The seven with $p<0.1$ reach $0.86$--$1.03\times$.
+
+\paragraph{Where the time goes.}
+With Bloom filters, lookahead takes 39--88\% of hot-file wall time.
+On \texttt{verifier.c}, the ceiling is $4.08\times$ and the observed
+speedup is $2.40\times$ (Table~\ref{tab:hotfiles}). Stock Git spends
+344 of 1,406\,ms outside xdiff. With four workers, \sys{} spends 351\,ms in lookahead and
+237\,ms in the rest of the loop. Lookahead includes work that stock
+Git also performs, such as finding origins, parsing commits and reading
+file versions. The gap above the ideal is thus $588-344=244$\,ms.
+
+We estimate the components from differences across runs. Increasing
+depth from 8 to 256 adds 87\,ms of lookahead and about 27,700 dead
+origins. Applying that cost per origin to the 30,457 dead origins at
+depth 256 gives about 95\,ms. At fixed depth, doubling workers from
+four to eight cuts waits from 82 to 28 and runtime by 65\,ms in the
+worker sweep. The grid shows a 77\,ms reduction. Using 70\,ms as an
+estimate of avoidable waiting leaves about 80\,ms for queue management,
+replay and other effects. These differences cannot isolate individual
+costs as direct timers would.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{hardware}
+  \caption{SQLite hot files at default depth. Solid lines show the M4
+    and dashed lines the Xeon allocation of four physical cores.
+    Speedups are geometric means relative to stock Git on the same
+    machine in the same commit-graph state.}
+  \Description{Speedup levels off earlier on the Xeon. The largest
+    difference between machines occurs with Bloom filters.}
+  \label{fig:hardware}
+\end{figure}
+
+\paragraph{Homogeneous cores.}
+We repeated the SQLite worker sweep on four physical Xeon 8352V cores
+with GCC 15.2, the same Git source, patch, options and output checks
+(Figure~\ref{fig:hardware}). Across all three states on hot files,
+two workers reached 96--98\% of the four-worker speedup. Seven or
+eight workers reduced speedup by 2--4\% relative to four.
+With four workers, CPU time divided by wall time averaged 1.4--2.2
+busy CPUs per file. With Bloom filters, the main thread waited for
+90 of 10,565 needed diffs on the M4 and 83 of 10,565 on the Xeon.
+A few long waits can still cost substantial time.
+
+With Bloom filters, stock Git's file reads took $3.8\times$ as long
+as on the M4 while xdiff took $2.0\times$ as long. The diff share fell
+from 61\% to 51\%, consistent with the 22\% lower four-worker speedup.
+On random files the Xeon reached only $0.95$--$1.00\times$ at four workers.
 
 \paragraph{Memory.} At the default depth, peak memory is 1.05--1.22$\times$
 stock Git's on hot files and 1.01--1.10$\times$ on random files; with Bloom
-filters, 240--1,342\,MB against 210--1,121\,MB on the hot files.
+filters, 240--1,342\,MiB against 210--1,121\,MiB on the hot files.
+In the eager sweep, hot-file geometric means were $2.0$--$4.0\times$
+stock for eager and $1.1$--$1.2\times$ for default. Across all files,
+peak usage reached 7.9\,GiB and 1.5\,GiB respectively on the 16\,GB M4.
 
 \subsection{Threats to Validity}
 \label{sec:eval-threats}
@@ -330,5 +422,14 @@ filters, 240--1,342\,MB against 210--1,121\,MB on the hot files.
 The default depths were fixed on git.git before these measurements; the best
 depths in Table~\ref{tab:conditions} were chosen afterwards and are
 optimistic. Five hot and twelve size-stratified random files per repository,
-at one revision each, are few. We did not compare against eagerly diffing every commit that touches the
-file (\S\ref{sec:bg-why}). All runs are on one laptop (where runs above four threads spill onto efficiency cores), so servers with many homogeneous cores or cold caches may differ.
+at one revision each, are few. A bounded window still retains origin
+records and hunk lists as history grows. Longer histories may induce
+swapping. We did not measure swap activity. All runs used warm caches.
+Cold reads could increase serial I/O and reduce $p$. We compare only
+with stock Git, whose diff options and semantics we preserve.
+
+Only SQLite ran on both platforms. The Xeon allocation exposed eight
+logical CPUs on four physical cores. With four or more workers plus
+the main thread, simultaneous multithreading and core sharing could
+affect timings. Limited CPU use and rare waits on SQLite with Bloom filters suggest little headroom, but scaling to eight workers on dedicated
+homogeneous cores remains untested.

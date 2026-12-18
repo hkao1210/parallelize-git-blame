@@ -1,0 +1,348 @@
+\documentclass[12pt]{article}
+
+\usepackage{fix-cm}
+\usepackage[paperwidth=594mm, paperheight=841mm, margin=18mm]{geometry}
+\usepackage{libertine}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[skins]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{qrcode}
+\usepackage{enumitem}
+
+% Palette matched to paper figures
+\definecolor{navy}{HTML}{0F2544}
+\definecolor{navysoft}{HTML}{1B3B6B}
+\definecolor{pblue}{HTML}{257DE0}
+\definecolor{pteal}{HTML}{009E7A}
+\definecolor{pteallight}{HTML}{E6F7F3}
+\definecolor{porange}{HTML}{E66424}
+\definecolor{porangelight}{HTML}{FFF3EC}
+\definecolor{ink}{HTML}{1A1D21}
+\definecolor{muted}{HTML}{525A65}
+\definecolor{canvas}{HTML}{F4F6F9}
+\definecolor{cardbg}{HTML}{FFFFFF}
+\definecolor{border}{HTML}{D6DFE8}
+\definecolor{calloutbg}{HTML}{EEF5FC}
+
+\pagecolor{canvas}
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Typography helpers (A1 poster scale)
+\newcommand{\ptitle}[1]{{\fontsize{42}{48}\selectfont\bfseries #1}}
+\newcommand{\psub}[1]{{\fontsize{18}{23}\selectfont #1}}
+\newcommand{\pbody}{\fontsize{13.5}{17.8}\selectfont}
+\newcommand{\psmall}{\fontsize{12}{15.8}\selectfont}
+\newcommand{\ptiny}{\fontsize{11}{14.5}\selectfont}
+\newcommand{\kpinum}[1]{{\fontsize{29}{33}\selectfont\bfseries #1}}
+\newcommand{\kpilabel}[1]{{\fontsize{12}{15.5}\selectfont\color{muted} #1}}
+\newcommand{\sys}{Pblame}
+
+% Reusable poster card
+\newtcolorbox{postercard}[2][]{
+  enhanced,
+  colback=cardbg,
+  colframe=border,
+  boxrule=1.1pt,
+  arc=3.5mm,
+  colbacktitle=navy,
+  coltitle=white,
+  fonttitle=\fontsize{17}{21}\selectfont\bfseries,
+  title={#2},
+  top=4.5mm,
+  bottom=5mm,
+  left=5.5mm,
+  right=5.5mm,
+  toptitle=3.5mm,
+  bottomtitle=3.5mm,
+  lefttitle=5.5mm,
+  #1
+}
+
+\setlist[itemize]{leftmargin=5.5mm, itemsep=2.6mm, topsep=1.8mm, parsep=0pt}
+
+\begin{document}
+\pbody
+
+% ==================== HEADER BANNER ====================
+\begin{tcolorbox}[
+  enhanced,
+  colback=navy,
+  colframe=navy,
+  arc=4mm,
+  boxrule=0pt,
+  left=7mm, right=7mm, top=6mm, bottom=6mm,
+  borderline south={2.5mm}{0mm}{pteal},
+]
+  \begin{minipage}[c]{0.82\textwidth}
+    {\colorbox{pteal}{\color{white}\fontsize{12.5}{15.5}\selectfont\bfseries\hspace{2.5mm}NTU-PP-MiniConf 2026 \;\textbullet\; Paper \#37 \;\textbullet\; Accepted Poster\hspace{2.5mm}}}
+    \vspace{3mm}
+
+    {\color{white}\ptitle{Pblame: Speeding Up Git Blame with Speculative Lookahead}}
+    \vspace{3mm}
+
+    {\color{white!92}\psub{\textbf{Patrick Lin} \quad \textbf{Howard Kao} \quad \textbf{Daniel Zhang} \qquad{\color{white!75}\textbar\quad Department of CSIE, National Taiwan University}}}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.15\textwidth}
+    \raggedleft
+    \begin{tcolorbox}[colback=white, colframe=white, arc=2.5mm, boxrule=0pt, left=2.5mm, right=2.5mm, top=2.5mm, bottom=2mm, width=38mm]
+      \centering
+      \qrcode[height=29mm]{https://github.com/hkao1210/parallelize-git-blame}\\[1.4mm]
+      {\fontsize{10}{11.5}\selectfont\bfseries\color{navy}Code \& Artifact}
+    \end{tcolorbox}
+  \end{minipage}
+\end{tcolorbox}
+
+\vspace{6mm}
+
+% ==================== 4 HERO KPI CARDS ====================
+\noindent
+\begin{minipage}[t]{0.241\textwidth}
+  \begin{tcolorbox}[enhanced, equal height group=kpi, colback=cardbg, colframe=border, boxrule=1pt, arc=3mm, borderline north={1.8mm}{0mm}{pteal}, left=4.5mm, right=4.5mm, top=4.5mm, bottom=4.2mm]
+    \kpinum{\color{pteal}1.30--1.92$\times$}\\[1.5mm]
+    \kpilabel{\textbf{Hot-file speedup} w/ Bloom filters (up to \textbf{2.40$\times$} on \texttt{verifier.c})}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.241\textwidth}
+  \begin{tcolorbox}[enhanced, equal height group=kpi, colback=cardbg, colframe=border, boxrule=1pt, arc=3mm, borderline north={1.8mm}{0mm}{pblue}, left=4.5mm, right=4.5mm, top=4.5mm, bottom=4.2mm]
+    \kpinum{\color{pblue}19.5\,s $\rightarrow$ 10.1\,s}\\[1.5mm]
+    \kpilabel{LLVM \texttt{X86ISelLowering.cpp} via a \textbf{$\sim$600\,LOC} patch to Git v2.54.0}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.241\textwidth}
+  \begin{tcolorbox}[enhanced, equal height group=kpi, colback=cardbg, colframe=border, boxrule=1pt, arc=3mm, borderline north={1.8mm}{0mm}{navy}, left=4.5mm, right=4.5mm, top=4.5mm, bottom=4.2mm]
+    \kpinum{\color{navy}100\% Exact}\\[1.5mm]
+    \kpilabel{Byte-identical on eligible blames (\textbf{1,537} configs, \textbf{16} Git tests, ASan/TSan)}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.241\textwidth}
+  \begin{tcolorbox}[enhanced, equal height group=kpi, colback=cardbg, colframe=border, boxrule=1pt, arc=3mm, borderline north={1.8mm}{0mm}{porange}, left=4.5mm, right=4.5mm, top=4.5mm, bottom=4.2mm]
+    \kpinum{\color{porange}Depth $>$ Threads}\\[1.5mm]
+    \kpilabel{Best vs.\ worst depth: \textbf{+11--49\%}; 4 $\rightarrow$ 8 workers adds \textbf{$\le$6\%}}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{6mm}
+
+% ==================== ROW 1: PROBLEM & DESIGN ====================
+\noindent
+\begin{minipage}[t]{0.489\textwidth}
+  \begin{postercard}[equal height group=row1]{1. Problem \& Serial Bottleneck}
+    \textbf{Why \texttt{git blame} is hard to parallelize:} Git walks history newest-first, tracking suspect line ranges across commits. Which commits and diffs are needed next depends on earlier results, and Git's object store and tree-diff machinery are \textbf{not thread-safe}. Yet each file diff (\texttt{xdiff}) is a pure function of two blobs.
+
+    \vspace{3.5mm}
+    \textbf{Where stock time goes} (\texttt{git.git/diff.c}, 1,713 touching commits):
+    \vspace{2mm}
+    \begin{center}
+      \psmall
+      \setlength{\tabcolsep}{7pt}
+      \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Phase} & \textbf{None} & \textbf{Plain} & \textbf{Bloom} \\
+        \midrule
+        Wall time & 571\,ms & 506\,ms & 325\,ms \\
+        Parse commits & 17\% & 2\% & 2\% \\
+        Find file in parents & 34\% & 40\% & 14\% \\
+        Read file versions & 4\% & 4\% & 6\% \\
+        \textbf{Diff (\texttt{xdiff})} & \textbf{39\%} & \textbf{45\%} & \textbf{68\%} \\
+        Bookkeeping, setup \& output & 6\% & 9\% & 10\% \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \vspace{2.5mm}
+
+    \begin{tcolorbox}[colback=calloutbg, colframe=pblue!55, boxrule=0.8pt, arc=2.5mm, left=4mm, right=4mm, top=3mm, bottom=3mm]
+      \textbf{Bloom filters + \sys{} are complementary:} Commit-graphs make parsing cheap and Bloom filters skip most tree diffs, leaving \texttt{xdiff} as the dominant cost ($p$). Moving only \texttt{xdiff} off the main thread yields an idealized ceiling of:
+      \[
+        S_{\max} = \min\!\left(\frac{1}{1 - p},\; w + 1\right) \qquad \text{(up to } 4.08\times \text{ on Linux \texttt{verifier.c})}
+      \]
+    \end{tcolorbox}
+  \end{postercard}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.489\textwidth}
+  \begin{postercard}[equal height group=row1]{2. Speculative Lookahead Design (\texttt{-{}-threads=<n>})}
+    \begin{center}
+      \begin{tikzpicture}[
+        x=1.52cm, y=1.30cm, >={Stealth[length=6pt]},
+        commit/.style={circle, draw=navy!70, minimum size=15pt, inner sep=0pt, line width=1pt},
+        done/.style={commit, draw=muted!50, fill=muted!20},
+        skip/.style={commit, fill=white},
+        change/.style={commit, fill=navy, draw=navy},
+        found/.style={commit, dashed, fill=white, draw=pblue},
+        dead/.style={commit, draw=porange!75, fill=porangelight},
+        box/.style={draw=navy!80, fill=white, rounded corners=3pt, line width=1pt, align=center, inner sep=4pt, font=\psmall},
+        job/.style={draw=pblue!80, fill=calloutbg, minimum width=0.95cm, minimum height=0.45cm, inner sep=0pt, line width=0.9pt},
+        note/.style={align=center, inner sep=2pt, font=\psmall},
+      ]
+        % Lookahead window
+        \fill[pteallight, draw=pteal!50, rounded corners=4pt, line width=0.8pt] (1.68, 2.66) rectangle (5.96, 3.34);
+        \node[note, color=pteal!85!black] at (3.85, 3.62) {\textbf{lookahead ($\le D$ commits)}};
+
+        % Commit history
+        \draw[navy!45, line width=1.1pt] (0.55, 3.0) -- (7.15, 3.0);
+        \node[done]   (c0) at (0.55, 3.0) {};
+        \node[change, fill=pblue, draw=pblue] (c1) at (1.30, 3.0) {};
+        \node[skip]   (c2) at (2.05, 3.0) {};
+        \node[change] (c3) at (2.80, 3.0) {};
+        \node[skip]   (c4) at (3.55, 3.0) {};
+        \node[skip]   (c5) at (4.30, 3.0) {};
+        \node[skip]   (c6) at (5.05, 3.0) {};
+        \node[change] (c7) at (5.80, 3.0) {};
+        \node[found]  (c8) at (6.48, 3.0) {};
+        \node[found]  (c9) at (7.15, 3.0) {};
+        \node[note, color=pblue!90!black] at (1.00, 3.62) {\textbf{main loop}};
+        \node[note, color=pblue] at (6.82, 3.62) {frontier};
+
+        % Dead merge side branch
+        \node[note, anchor=north east, inner sep=1pt] at (c3.south west) {$M$};
+        \draw[navy!45, line width=1pt] (c3) -- (3.12, 2.34) -- (3.42, 2.34);
+        \draw[porange!65, line width=1pt] (3.42, 2.34) -- (4.88, 2.34);
+        \node[change] (s3) at (3.42, 2.34) {};
+        \node[note, anchor=north west, inner sep=1pt] at (s3.south east) {$S_3$};
+        \foreach \x/\n/\l in {4.12/s2/S_2, 4.82/s1/S_1} {
+          \node[dead] (\n) at (\x, 2.34) {};
+          \draw[porange!90, line width=1pt] (\n.north west) -- (\n.south east) (\n.north east) -- (\n.south west);
+          \node[note, anchor=north, text=porange!90!black] at (\n.south) {$\l$};
+        }
+        \node[note, text=porange!90!black, anchor=west] at (5.06, 2.34) {\textbf{dead}};
+
+        % Job queue
+        \node[box, minimum width=6.1cm, minimum height=0.72cm] (queue) at (4.25, 1.32) {};
+        \node[note, anchor=west] at (queue.east) {\textbf{job queue}};
+        \node[job] (j1) at (2.80, 1.32) {};
+        \node[job] (j2) at (3.42, 1.32) {};
+        \node[job] (j3) at (5.80, 1.32) {};
+        \draw[->, navy!80, line width=1pt] (c3) -- node[note, left, pos=0.58] {diff} (j1);
+        \draw[->, navy!80, line width=1pt] (s3) -- node[note, right, pos=0.50] {diff} (j2);
+        \draw[->, navy!80, line width=1pt] (c7) -- node[note, right, pos=0.45] {diff} (j3);
+
+        % Workers
+        \foreach \i/\x in {1/2.30, 2/3.65, 3/5.00, 4/6.35} {
+          \node[box, fill=calloutbg, draw=pblue!80, minimum width=1.65cm] (w\i) at (\x, 0.28) {worker\\\texttt{xdiff}};
+          \draw[->, navy!80, line width=1pt] (\x, 1.04) -- (w\i.north);
+          \draw[navy!80, line width=1pt] (w\i.south) -- (\x, -0.38);
+        }
+
+        % Finished diffs
+        \node[box, fill=pteallight, draw=pteal!80, minimum width=1.65cm] (store) at (0.95, 0.28) {\textbf{finished}\\diffs};
+        \draw[->, pteal!90!black, line width=1.1pt] (6.35, -0.38) -- (0.95, -0.38) -- (store.south);
+        \node[note, anchor=north, color=muted] at (4.30, -0.40) {store precomputed hunk lists in memory};
+
+        % In-order replay
+        \draw[->, pblue, line width=1.5pt] (store.north -| c1) -- (c1.south);
+        \node[note, anchor=east, color=pblue!90!black] at (1.22, 1.50) {\textbf{look up,}\\\textbf{replay}\\\textbf{in order}};
+      \end{tikzpicture}
+    \end{center}
+    \vspace{1mm}
+    \begin{itemize}
+      \item \textbf{Main-thread lookahead:} Runs ahead in commit-date order via \texttt{find\_origin}, keeping all object-store reads and tree diffs on the main thread.
+      \item \textbf{Dead-branch tracking:} Counts pending children; when a merge side branch ($S_2, S_1$) receives zero lines, dead slots are reclaimed and blobs freed.
+      \item \textbf{In-order replay \& safety:} Replays cached hunks via \texttt{blame\_chunk\_cb}; pins buffers while queued/running. Falls back to stock Git for \texttt{-M/-C}, \texttt{-{}-reverse}, \texttt{-{}-ignore-rev}, partial clones, and external \texttt{textconv}.
+      \item \textbf{Out-of-sample default ($D$):} Tuned on \texttt{git.git} --- \textbf{$D{=}256$} with Bloom filters (faster walk needs deeper horizon) and \textbf{$D{=}16$} without.
+    \end{itemize}
+  \end{postercard}
+\end{minipage}
+
+\vspace{6mm}
+
+% ==================== ROW 2: DEPTH SWEEP (FULL WIDTH) ====================
+\begin{postercard}{3. Central Finding: Lookahead Depth Governs Performance}
+  \begin{minipage}[t]{0.575\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=\textwidth]{../paper/figures/eval_depth.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.402\textwidth}
+    \vspace{0pt}
+    \includegraphics[width=\textwidth]{../paper/figures/eval_mechanism.pdf}
+    \vspace{3.5mm}
+
+    \begin{tcolorbox}[colback=canvas, colframe=border, boxrule=0.8pt, arc=2.5mm, left=4mm, right=4mm, top=3mm, bottom=3mm]
+      \begin{itemize}
+        \item \textbf{Faster walks need deeper lookahead:} With Bloom filters, commits pass quickly during one diff, so raising $D$ from $8 \rightarrow 256$ lifts ready diffs (e.g.\ LLVM $16\% \rightarrow 98\%$) and speeds hot files up by \textbf{22--49\%}.
+        \item \textbf{Dead branches punish deep lookahead without Bloom:} On merge-heavy Linux (\texttt{none}), $D{=}256$ grows dead origins $12\text{k} \rightarrow 89\text{k}$ ($1.38\times \rightarrow 1.15\times$); $D{=}16$ avoids the drop.
+        \item \textbf{Combined end-to-end gain vs.\ fresh clone:} \textbf{2.5$\times$} (Linux), \textbf{2.8$\times$} (SQLite), \textbf{4.8$\times$} (LLVM) when combining commit-graph ($1.15$--$1.71\times$), Bloom ($1.21$--$2.17\times$), and \sys{}.
+        \item \textbf{Low-$p$ \& random files:} High-churn \texttt{bpf\_verifier.h} ($p{=}0.06$, $\approx$100 steps/diff) slows to $0.86\times$; random files run at \textbf{0.96--1.09$\times$}.
+      \end{itemize}
+    \end{tcolorbox}
+  \end{minipage}
+\end{postercard}
+
+\vspace{6mm}
+
+% ==================== ROW 3: WORKERS / XEON & EAGER / TAKEAWAYS ====================
+\noindent
+\begin{minipage}[t]{0.489\textwidth}
+  \begin{postercard}[equal height group=row3]{4. Workers, Serial Bound \& Cross-Hardware Check}
+    \begin{center}
+      \includegraphics[width=0.98\textwidth]{../paper/figures/eval_heatmap.pdf}
+    \end{center}
+    \vspace{3mm}
+
+    \begin{minipage}[t]{0.525\textwidth}
+      \vspace{0pt}
+      \includegraphics[width=\textwidth]{figures/hardware_poster.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.455\textwidth}
+      \vspace{0pt}
+      \psmall
+      \begin{itemize}
+        \item \textbf{Two workers capture $\ge$63\% of 4-worker gain;} $4 \rightarrow 8$ workers adds $\le$6\% across the grid.
+        \item \textbf{Homogeneous Xeon 8352V} (4 physical cores/job): plateaus like M4, keeping only \textbf{1.4--2.2 CPUs} busy at 4 workers --- proving the serial main thread is the bound, not M4 E-cores.
+        \item \textbf{\texttt{verifier.c} gap:} 588\,ms vs.\ 344\,ms idealized bound ($4.08\times$); estimated 244\,ms gap is $\approx$100\,ms dead origins, $\approx$70\,ms waits, $\approx$75\,ms queueing/replay.
+      \end{itemize}
+    \end{minipage}
+  \end{postercard}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.489\textwidth}
+  \begin{postercard}[equal height group=row3]{5. Bounded vs.\ Eager Diffing \& Takeaways}
+    \textbf{Bounded lookahead vs.\ true eager diffing} (4 workers, hot files, speedup over stock):
+    \vspace{2.5mm}
+    \begin{center}
+      \psmall
+      \setlength{\tabcolsep}{9pt}
+      \begin{tabular}{lccc}
+        \toprule
+        \textbf{Repository} & \textbf{None (Def / Eager)} & \textbf{Plain (Def / Eager)} & \textbf{Bloom (Def / Eager)} \\
+        \midrule
+        Linux        & \textbf{1.40} / 1.02 & \textbf{1.46} / 1.25 & \textbf{1.77} / 1.57 \\
+        llvm-project & \textbf{1.06} / 0.75 & \textbf{1.07} / 0.81 & \textbf{1.29} / 0.78 \\
+        SQLite       & \textbf{1.40} / 1.32 & \textbf{1.43} / 1.39 & \textbf{1.95} / 1.66 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \vspace{3mm}
+    \begin{itemize}
+      \item \textbf{Default beats eager in all 9 conditions (by 3--64\%):} On LLVM \texttt{ReleaseNotes.md}, eager walks 464k commits where blame needs 265k.
+      \item \textbf{Eager hurts LLVM below stock ($0.75$--$0.81\times$):} \texttt{X86ISelLowering.cpp} loads all 10k versions up front and stalls on memory ($0.27$--$0.37\times$).
+      \item \textbf{Memory bounded:} Hot files peak at \textbf{1.05--1.22$\times$} stock (\textbf{1.5\,GB} max) vs.\ eager's \textbf{2.0--4.0$\times$} mean and \textbf{7.9\,GB (7.2$\times$)} peak.
+    \end{itemize}
+
+    \vspace{4mm}
+    \begin{tcolorbox}[colback=pteallight, colframe=pteal!75, boxrule=1pt, arc=2.5mm, left=4.5mm, right=4.5mm, top=4mm, bottom=4mm]
+      {\fontsize{14.5}{18}\selectfont\bfseries\color{pteal!80!black} Practical Rule \& Future Directions}\\[2mm]
+      \begin{itemize}
+        \item \textbf{Use \texttt{git blame -{}-threads=4} opt-in} in repositories with Bloom filters on files taking $>1$\,s (all 4 in our set gained \textbf{1.6--2.4$\times$}).
+        \item \textbf{Rigorous correctness:} 483 + 686 option sweeps, 1,537 benchmark configs, 459 eager checks, 16 Git test scripts (\texttt{t8001}--\texttt{t8016}), and ASan/TSan.
+        \item \textbf{Next:} Runtime adaptive depth, \texttt{-{}-ignore-rev} support, and parallelizing \texttt{find\_origin} tree diffs.
+      \end{itemize}
+    \end{tcolorbox}
+  \end{postercard}
+\end{minipage}
+
+\vspace{6mm}
+
+% ==================== FOOTER BAR ====================
+\begin{tcolorbox}[colback=navy, colframe=navy, arc=3mm, boxrule=0pt, left=6mm, right=6mm, top=3.2mm, bottom=3.2mm]
+  \color{white!90}\ptiny
+  \textbf{Evaluated Repositories (pinned 2026-11-30):} Linux \texttt{19cc08c} (1.51M commits, 5\% main line, 97k files) \;\textbar\; llvm-project \texttt{6b87a43} (611k commits, 99\% main line, 193k files) \;\textbar\; SQLite \texttt{7177fbb} (33k commits, 73\% main line, 2.3k files) \hfill \textbf{Patch:} Git v2.54.0 (\texttt{blame.c})
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,33 @@
+\input{common}
+\startposter{Pblame: How far ahead should Git blame look?}
+\para{24}{105}{545}{Pblame compares file versions in parallel while Git traces lines in order. Looking further ahead gives workers more time, but Git may never need the comparisons they make.}
+\fill[ink] (0,160) rectangle (594,265);
+\puttext{24}{176}{265}{58}{mint}{\textbf{11--49\% faster}}
+\puttext{24}{213}{250}{25}{white}{Best versus worst lookahead depth with four workers, across nine repository and commit-graph combinations.}
+\puttext{306}{176}{260}{58}{white}{\textbf{At most 6\% faster}}
+\puttext{307}{213}{257}{25}{white}{Doubling the worker count from four to eight at a fixed depth in the Bloom filter experiments. Both results use frequently changed files.}
+\head{24}{284}{Bloom filters change the best depth on Linux}
+\puttext{24}{311}{550}{24}{graytext}{Five frequently changed files, four workers. Each line compares Pblame with stock Git using the same commit-graph settings.}
+% results/eval/figures/depth.csv, linux hot. y = 535 - 210*(speedup - 1).
+\foreach \y/\v in {535/1.0,493/1.2,451/1.4,409/1.6,367/1.8}{
+\draw[ruleline,line width=1.6pt] (70,\y)--(405,\y);
+\labelat{44}{\y}{23}{graytext}{\v×}}
+\foreach \x/\v in {78/8,157/16,236/64,315/256,394/{1,024}}{
+\labelat{\x}{552}{24}{ink}{\v}}
+\draw[sea,line width=5pt] (78,449.57)--(157,424.27)--(236,383.86)--(315,383)--(394,397.06);
+\draw[rust,line width=5pt] (78,465.91)--(157,456.06)--(236,457.78)--(315,502.53)--(394,525.87);
+\foreach \x/\a/\b in {78/449.57/465.91,157/424.27/456.06,236/383.86/457.78,315/383/502.53,394/397.06/525.87}{
+\fill[sea] (\x,\a) circle[radius=4mm];
+\fill[rust] (\x-3.6,\b-3.6) rectangle (\x+3.6,\b+3.6);}
+\labelat{315}{368}{26}{sea}{1.72×}
+\labelat{157}{474}{26}{rust}{1.38×}
+\labelat{315}{518}{26}{rust}{1.15×}
+\puttext{420}{392}{155}{26}{sea}{\textbf{With Bloom filters}}
+\puttext{420}{516}{155}{26}{rust}{\textbf{No commit-graph}}
+\labelat{236}{575}{23}{graytext}{Lookahead depth in commits}
+\draw[ruleline,line width=2pt] (24,594)--(570,594);
+\head{24}{609}{Why deeper helps}
+\para{24}{635}{253}{Bloom filters let Git skip commits faster. At depth 8, workers had finished 57\% of the required same-path diffs in time. At 256, that rose to 97\% across all 17 Linux files.}
+\head{307}{609}{Why deeper hurts}
+\para{307}{635}{264}{Without a commit-graph, looking 256 commits ahead instead of 16 meant exploring more unused merge branches. Pblame tracked 89,327 unused commit and path pairs, up from 12,327.}
+\finishposter

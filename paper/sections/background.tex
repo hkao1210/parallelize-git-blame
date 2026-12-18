@@ -4,15 +4,9 @@
 \subsection{How \texttt{git blame} Works}
 \label{sec:bg-blame}
 
-Git stores history as a graph of commits. Each
-commit records its \emph{parents}, the commits it was made on top of (one,
-or two or more for a merge), and a \emph{tree}: a snapshot of the
-repository's directories, in which each file's contents are stored as a
-\emph{blob}. Every directory and blob is named by the hash of its contents,
-and a directory lists the names and hashes of its entries. Two versions of a
-file are therefore identical exactly when their hashes are equal, and a
-directory's hash changes whenever anything below it changes.
-Blame computes its answer backwards from the starting commit.
+A Git commit records its parents and a tree of directories and files.
+Each directory and file (a \emph{blob}) has a content hash. Matching
+directory hashes let Git skip entire subtrees.
 An \emph{origin} is the file as it exists in one commit: a (commit, path)
 pair, where the path is the file's name in that commit, such as
 \texttt{src/select.c}. The path can differ between commits because blame
@@ -24,14 +18,9 @@ starts with one origin that holds every line, and repeats:
   \item Take the newest commit that still has suspects, from a priority queue
     ordered by commit date.
   \item For each parent, \texttt{find\_origin} finds the file in that
-    parent with a \emph{tree diff} limited to the file's path. It walks the
-    path from the root one directory at a time and compares the next
-    entry's hash in the two commits. For \texttt{src/select.c} it first
-    compares the hashes of \texttt{src}: if they are equal, nothing below
-    changed and the walk stops; otherwise it reads both versions of
-    \texttt{src} and compares the hashes of \texttt{select.c}. Each level
-    reads two directory listings, and blame does this at almost every commit
-    it visits, though most did not touch the file. If
+    parent with a \emph{tree diff} limited to the file's path. It compares hashes along the path until it finds a match
+    or reaches the file. Each level can require two directory reads
+    even for commits that never touched the file. If
     the parent has the identical blob, all suspects pass to it and the
     remaining parents are skipped.
   \item For each parent whose version differs, load both versions, diff them
@@ -129,16 +118,12 @@ which are not thread-safe. \sys{} therefore moves only xdiff.
 \label{sec:bg-why}
 
 The diffs blame needs depend on which commits the walk visits, which depends
-on earlier results. One alternative is to eagerly diff every commit that touches the file, as a
-path-limited \texttt{git log} lists them. Eager diffing would do work blame
-never needs, because blame often stops before the oldest commit and skips
-branches that receive no lines. It would also have to load every version of
-the file first, on the main thread, since Git's object store is not
-thread-safe. We did not measure such an eager baseline. The deepest
-lookahead we evaluate, 1,024 commits, comes closest to it: that depth loses on Linux, especially without a commit-graph ($1.04\times$
-against $1.38\times$ at depth 16), but is within 3\% of the best tested
-depth on llvm-project and SQLite in every state, where eager diffing might do
-as well (\S\ref{sec:eval-depth}).
+on earlier results. An eager implementation can walk the entire history up front,
+queueing diffs as it loads file versions on the main thread. Workers can
+start immediately, but the walk cannot use line attribution to skip
+branches or stop early. Even a depth of 1,024 still allows such pruning
+as the window advances. We measure both approaches in
+\S\ref{sec:eval-depth}.
 Diffing only when the walk arrives leaves only the parallelism inside one
 step. \sys{} sits between the two: it predicts the walk's next steps by
 running the same walk ahead. It speculates only about \emph{which} work will

@@ -1,0 +1,32 @@
+\input{common}
+\startposter{Pblame speeds up Git blame on frequently edited files}
+\fill[ink] (0,100) rectangle (594,245);
+\puttext{23}{118}{550}{103}{mint}{\textbf{19.5 s → 10.1 s}}
+\puttext{25}{165}{545}{32}{white}{\textbf{Time to trace each line of LLVM's X86ISelLowering.cpp}}
+\puttext{25}{193}{537}{26}{white}{Both builds used Bloom filters to skip commits. Compared with stock Git, Pblame saved 9.4 seconds by comparing file versions in parallel.}
+\head{24}{265}{Which files benefit?}
+\para{24}{289}{540}{With four workers and Bloom filters, Pblame ran \textbf{1.30--1.92×} as fast as stock Git on frequently changed files. Random files stayed close to stock speed.}
+\tagline{24}{334}{Speedup over stock Git \quad / \quad 1× means equal time}
+\foreach \x/\v in {169/1,259/1.25,349/1.5,439/1.75,529/2}{
+\draw[ruleline,line width=1.6pt] (\x,360)--(\x,494);
+\labelat{\x}{507}{21}{graytext}{\v×}}
+\draw[graytext,line width=2pt,dashed] (169,360)--(169,494);
+\foreach \y/\repo/\a/\b/\ra/\rb in {377/SQLite/201.4/500.2/1.09/1.92,427/Linux/154.6/428.2/0.96/1.72,477/LLVM/154.6/277/0.96/1.30}{
+\puttext{24}{\y-5}{73}{28}{ink}{\textbf{\repo}}
+\draw[ruleline,line width=6pt] (\a,\y)--(\b,\y);
+\fill[blue] (\a-4,\y-4) rectangle (\a+4,\y+4);
+\fill[sea] (\b,\y) circle[radius=5mm];
+\node[fill=white,inner sep=2pt,text=blue,font=\fontsize{24}{24}\selectfont\bfseries] at (\a-25,\y) {\ra×};
+\labelat{\b+26}{\y}{26}{sea}{\rb×}}
+\fill[blue] (120,533) rectangle (128,541);
+\labelat{171}{537}{23}{blue}{Random files}
+\fill[sea] (289,537) circle[radius=5mm];
+\labelat{391}{537}{23}{sea}{Frequently changed files}
+\draw[ruleline,line width=2pt] (24,564)--(570,564);
+\head{24}{582}{How Pblame works}
+\para{24}{608}{253}{Git must trace lines in order. Pblame looks ahead up to 256 commits with Bloom filters. Workers compare file versions while Git walks the history. Git applies their results in its original order.}
+\head{308}{582}{When it slows down}
+\para{308}{608}{262}{On Linux's bpf\_verifier.h, file comparisons took only 6\% of stock Git's time. Looking ahead cost more than it saved, so speed fell to \textbf{0.86×} stock Git's speed.}
+\fill[wash] (24,685) rectangle (570,722);
+\puttext{35}{696}{530}{23}{sea}{\textbf{Output matched stock Git byte for byte across 1,537 benchmark configurations.}}
+\finishposter
